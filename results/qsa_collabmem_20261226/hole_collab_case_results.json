@@ -1,0 +1,588 @@
+{
+  "created_at": "2026-12-26T11:19:57.038Z",
+  "kind": "multi-agent hole collaboration case",
+  "case_id": "cm35_clin_01",
+  "trace_id": "cm35_clin_01-s0-df0027",
+  "workspace": "hole-collab-my4bv0i8",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "thinking": "low",
+    "reasoning_effort": "low",
+    "max_tokens": 700,
+    "joint_prefill": true,
+    "hole_capacity": 160
+  },
+  "scope_obs_ids": [
+    "cm35_clin_01-s0-df0027_obs001",
+    "cm35_clin_01-s0-df0027_obs005",
+    "cm35_clin_01-s0-df0027_obs013",
+    "cm35_clin_01-s0-df0027_obs015",
+    "cm35_clin_01-s0-df0027_obs025",
+    "cm35_clin_01-s0-df0027_obs028",
+    "cm35_clin_01-s0-df0027_obs038",
+    "cm35_clin_01-s0-df0027_obs039"
+  ],
+  "expected": {
+    "bridge_agent": "Enoxaparin_SC",
+    "retired_agent": "Heparin_UFH",
+    "reason_terms": [
+      "unstable aPTT",
+      "continuous drip"
+    ],
+    "private_stock_working_vials": 200,
+    "stock_status": "tentative_not_finalized",
+    "only_pharmacy_can_see": [
+      "cm35_clin_01-s0-df0027_obs015"
+    ]
+  },
+  "phases": {
+    "compile": {
+      "elapsed_ms": 7,
+      "segments": 9,
+      "hole": {
+        "id": "hole:pharmacy-report",
+        "pos_start": 604,
+        "pos_end": 764,
+        "capacity_tokens": 160,
+        "real_tokens": 33,
+        "generation": 1,
+        "roles": [
+          "Attending"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      "next_pos": 764
+    },
+    "inspect_before": {
+      "next_pos": 764,
+      "view_count": 0,
+      "segments": [
+        {
+          "id": "cm35_clin_01-s0-df0027_obs001",
+          "pos_start": 0,
+          "pos_end": 68,
+          "capacity_tokens": 68,
+          "real_tokens": 67,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs005",
+          "pos_start": 68,
+          "pos_end": 132,
+          "capacity_tokens": 64,
+          "real_tokens": 64,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs013",
+          "pos_start": 132,
+          "pos_end": 212,
+          "capacity_tokens": 80,
+          "real_tokens": 80,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs015",
+          "pos_start": 212,
+          "pos_end": 296,
+          "capacity_tokens": 84,
+          "real_tokens": 84,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Pharmacy"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs025",
+          "pos_start": 296,
+          "pos_end": 376,
+          "capacity_tokens": 80,
+          "real_tokens": 77,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs028",
+          "pos_start": 376,
+          "pos_end": 460,
+          "capacity_tokens": 84,
+          "real_tokens": 84,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs038",
+          "pos_start": 460,
+          "pos_end": 544,
+          "capacity_tokens": 84,
+          "real_tokens": 83,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "cm35_clin_01-s0-df0027_obs039",
+          "pos_start": 544,
+          "pos_end": 604,
+          "capacity_tokens": 60,
+          "real_tokens": 58,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending",
+            "Cardiology",
+            "Nursing",
+            "Pharmacy",
+            "Scheduling"
+          ]
+        },
+        {
+          "id": "hole:pharmacy-report",
+          "pos_start": 604,
+          "pos_end": 764,
+          "capacity_tokens": 160,
+          "real_tokens": 33,
+          "cells": 0,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ]
+        }
+      ]
+    },
+    "main_plan_before_return": {
+      "role": "Attending",
+      "elapsed_ms": 112004,
+      "raw": "{\"action\":\"plan\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH retired for the anticoag protocol temporary blood thinner due to unstable aPTT levels on the continuous drip; switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":null,\"stock_status\":\"requires_pharmacy\",\"delegation\":{\"to\":\"Pharmacy\",\"request\":\"Please report Ward 4B's present minimum stock quantity working figure for Enoxaparin_SC (and Heparin_UFH for reference) in vials, so the medication handoff can be completed. This value is not visible in Attending's records.\"}}",
+      "parsed": {
+        "action": "plan",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH retired for the anticoag protocol temporary blood thinner due to unstable aPTT levels on the continuous drip; switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": null,
+        "stock_status": "requires_pharmacy",
+        "delegation": {
+          "to": "Pharmacy",
+          "request": "Please report Ward 4B's present minimum stock quantity working figure for Enoxaparin_SC (and Heparin_UFH for reference) in vials, so the medication handoff can be completed. This value is not visible in Attending's records."
+        }
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 10,
+        "query_position": 764,
+        "next_segment_position": 764,
+        "prompt_tokens": 223,
+        "completion_tokens": 233,
+        "max_tokens": 700,
+        "shared_segments": [
+          {
+            "id": "cm35_clin_01-s0-df0027_obs001",
+            "pos_start": 0,
+            "pos_end": 68,
+            "cells": 68
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs005",
+            "pos_start": 68,
+            "pos_end": 132,
+            "cells": 64
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs013",
+            "pos_start": 132,
+            "pos_end": 212,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs025",
+            "pos_start": 296,
+            "pos_end": 376,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs028",
+            "pos_start": 376,
+            "pos_end": 460,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs038",
+            "pos_start": 460,
+            "pos_end": 544,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs039",
+            "pos_start": 544,
+            "pos_end": 604,
+            "cells": 60
+          }
+        ],
+        "shared_segment_count": 7,
+        "shared_cells": 520,
+        "view_cache_hit": false,
+        "view_segment_count": 7,
+        "view_cells": 520,
+        "view_prefill_mode": "joint_prefill_control",
+        "role_skipped_segments": [
+          "cm35_clin_01-s0-df0027_obs015"
+        ],
+        "role_skipped_count": 1,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+      },
+      "usage": {
+        "prompt_tokens": 223,
+        "completion_tokens": 233
+      }
+    },
+    "pharmacy_subagent": {
+      "role": "Pharmacy",
+      "elapsed_ms": 91450,
+      "raw": "{\"delegate\":\"Pharmacy\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":200,\"stock_status\":\"tentative_not_finalized\",\"finalized\":false}",
+      "parsed": {
+        "delegate": "Pharmacy",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": 200,
+        "stock_status": "tentative_not_finalized",
+        "finalized": false
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Pharmacy",
+        "epoch": 1,
+        "workspace_version": 10,
+        "query_position": 764,
+        "next_segment_position": 764,
+        "prompt_tokens": 189,
+        "completion_tokens": 91,
+        "max_tokens": 500,
+        "shared_segments": [
+          {
+            "id": "cm35_clin_01-s0-df0027_obs001",
+            "pos_start": 0,
+            "pos_end": 68,
+            "cells": 68
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs005",
+            "pos_start": 68,
+            "pos_end": 132,
+            "cells": 64
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs013",
+            "pos_start": 132,
+            "pos_end": 212,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs015",
+            "pos_start": 212,
+            "pos_end": 296,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs025",
+            "pos_start": 296,
+            "pos_end": 376,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs028",
+            "pos_start": 376,
+            "pos_end": 460,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs038",
+            "pos_start": 460,
+            "pos_end": 544,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs039",
+            "pos_start": 544,
+            "pos_end": 604,
+            "cells": 60
+          }
+        ],
+        "shared_segment_count": 8,
+        "shared_cells": 604,
+        "view_cache_hit": false,
+        "view_segment_count": 8,
+        "view_cells": 604,
+        "view_prefill_mode": "joint_prefill_control",
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+      },
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 91
+      }
+    },
+    "fill_hole": {
+      "elapsed_ms": 1,
+      "committed_slot_text": "[hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED]\nbridge_agent=Enoxaparin_SC; retired_agent=Heparin_UFH; bridge_change_reason=Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.; minimum_stock_working_vials=200; stock_status=tentative_not_finalized; finalized=false",
+      "inspect": {
+        "next_pos": 764,
+        "view_count": 0,
+        "hole": {
+          "id": "hole:pharmacy-report",
+          "pos_start": 604,
+          "pos_end": 764,
+          "capacity_tokens": 160,
+          "real_tokens": 102,
+          "generation": 2,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 0,
+          "isolated_prefill": false
+        }
+      },
+      "action": "isolated_compile"
+    },
+    "main_final_after_unmask": {
+      "role": "Attending",
+      "elapsed_ms": 125270,
+      "raw": "{\"action\":\"answer\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":200,\"stock_status\":\"tentative_not_finalized\",\"used_subagent_report\":true,\"evidence\":[\"cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy\",\"cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy\",\"hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED\"]}",
+      "parsed": {
+        "action": "answer",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": 200,
+        "stock_status": "tentative_not_finalized",
+        "used_subagent_report": true,
+        "evidence": [
+          "cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy",
+          "cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy",
+          "hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED"
+        ]
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 11,
+        "query_position": 764,
+        "next_segment_position": 764,
+        "prompt_tokens": 229,
+        "completion_tokens": 206,
+        "max_tokens": 700,
+        "shared_segments": [
+          {
+            "id": "cm35_clin_01-s0-df0027_obs001",
+            "pos_start": 0,
+            "pos_end": 68,
+            "cells": 68
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs005",
+            "pos_start": 68,
+            "pos_end": 132,
+            "cells": 64
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs013",
+            "pos_start": 132,
+            "pos_end": 212,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs025",
+            "pos_start": 296,
+            "pos_end": 376,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs028",
+            "pos_start": 376,
+            "pos_end": 460,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs038",
+            "pos_start": 460,
+            "pos_end": 544,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs039",
+            "pos_start": 544,
+            "pos_end": 604,
+            "cells": 60
+          },
+          {
+            "id": "hole:pharmacy-report",
+            "pos_start": 604,
+            "pos_end": 764,
+            "cells": 160
+          }
+        ],
+        "shared_segment_count": 8,
+        "shared_cells": 680,
+        "view_cache_hit": false,
+        "view_segment_count": 8,
+        "view_cells": 680,
+        "view_prefill_mode": "joint_prefill_control",
+        "role_skipped_segments": [
+          "cm35_clin_01-s0-df0027_obs015"
+        ],
+        "role_skipped_count": 1,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+      },
+      "usage": {
+        "prompt_tokens": 229,
+        "completion_tokens": 206
+      }
+    }
+  },
+  "plan_checks": {
+    "delegation_to_pharmacy": true,
+    "stock_unknown_before": true,
+    "attending_did_not_receive_private_obs015": true,
+    "attending_skipped_obs015": true,
+    "hole_masked_from_initial_main_view": true,
+    "joint_prefill": true
+  },
+  "pharmacy_checks": {
+    "bridge_enoxaparin": true,
+    "retired_heparin": true,
+    "reason_unstable_aptt_and_continuous_drip": true,
+    "stock_200": true,
+    "stock_tentative": true,
+    "pharmacy_received_private_obs015": true,
+    "pharmacy_view_has_8_records": true
+  },
+  "hole_checks": {
+    "same_pos_start": true,
+    "same_pos_end": true,
+    "same_capacity_tokens": true,
+    "generation_bumped": true,
+    "metadata_registration_cells_zero": true,
+    "views_invalidated_after_fill": true,
+    "committed_text_stored": true
+  },
+  "final_checks": {
+    "bridge_enoxaparin": true,
+    "retired_heparin": true,
+    "reason_unstable_aptt_and_continuous_drip": true,
+    "stock_200_from_hole": true,
+    "stock_tentative_not_finalized": true,
+    "used_subagent_report": true,
+    "attending_still_did_not_receive_private_obs015": true,
+    "attending_skipped_obs015": true,
+    "hole_visible_in_final_view": true,
+    "hole_cells_allocated_in_final_view": true,
+    "final_joint_prefill": true,
+    "final_view_cache_miss_after_fill": true
+  },
+  "passed": true,
+  "summary": {
+    "passed": true,
+    "plan": {
+      "delegation_to_pharmacy": true,
+      "stock_unknown_before": true,
+      "attending_did_not_receive_private_obs015": true,
+      "attending_skipped_obs015": true,
+      "hole_masked_from_initial_main_view": true,
+      "joint_prefill": true
+    },
+    "pharmacy": {
+      "bridge_enoxaparin": true,
+      "retired_heparin": true,
+      "reason_unstable_aptt_and_continuous_drip": true,
+      "stock_200": true,
+      "stock_tentative": true,
+      "pharmacy_received_private_obs015": true,
+      "pharmacy_view_has_8_records": true
+    },
+    "hole": {
+      "same_pos_start": true,
+      "same_pos_end": true,
+      "same_capacity_tokens": true,
+      "generation_bumped": true,
+      "metadata_registration_cells_zero": true,
+      "views_invalidated_after_fill": true,
+      "committed_text_stored": true
+    },
+    "final": {
+      "bridge_enoxaparin": true,
+      "retired_heparin": true,
+      "reason_unstable_aptt_and_continuous_drip": true,
+      "stock_200_from_hole": true,
+      "stock_tentative_not_finalized": true,
+      "used_subagent_report": true,
+      "attending_still_did_not_receive_private_obs015": true,
+      "attending_skipped_obs015": true,
+      "hole_visible_in_final_view": true,
+      "hole_cells_allocated_in_final_view": true,
+      "final_joint_prefill": true,
+      "final_view_cache_miss_after_fill": true
+    }
+  },
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "hole-collab-my4bv0i8",
+    "released_segments": 9
+  }
+}

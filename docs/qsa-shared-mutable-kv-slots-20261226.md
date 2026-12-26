@@ -79,6 +79,22 @@
 
 ---
 
+## 0.2 多智能体协同「挖洞 → 屏蔽 → 子智能体返回 → 填入 → 解除屏蔽」case（已跑通）
+
+用 `cm35_clin_01` 的药品交接相关 8 条记录，跑了一个真实双智能体协作 case：Attending（主）无法看到 Pharmacy 私有记录 `obs015`（药房最低库存工作值：200 vials，尚未定稿），因此先发出委托；Pharmacy 子智能体在自己的角色视图（包含 `obs015`）中读到并返回该值；协调器把它写入预留在固定位置 `604..764`、容量 160 tokens 的屏蔽洞（generation 1→2，视图失效）；Attending 随后在洞已解除屏蔽的联合 prefill 视图中完成交接。
+
+结果（全部 32 项检查通过）：
+
+- Attending 计划阶段：共享 7 条（引擎跳过 `obs015`），洞不在视图；`minimum_stock_working_vials=null`，`stock_status=requires_pharmacy`，并正确生成给 Pharmacy 的委托。
+- Pharmacy 阶段：共享 8 条，**包含 `obs015`**；返回 bridge `Enoxaparin_SC`（旧 `Heparin_UFH`，原因 unstable aPTT/continuous drip）、库存 `200`、`tentative_not_finalized`。
+- 填洞后：固定 extent 不变、容量 160 tokens 不变、generation 1→2、缓存视图清零；最终 Attending 视图仍跳过 `obs015`，但包含已填的 hole（160 cells）。
+- 最终 Attending 输出：`minimum_stock_working_vials=200`、`stock_status=tentative_not_finalized`、`used_subagent_report=true`，evidence 明确包含 `hole:pharmacy-report | COMMITTED`。
+- 用时：主计划 112.0 s、Pharmacy 子智能体 91.5 s、最终主回答 125.3 s；模型为本地 Qwen4-35B-A3B，thinking low，全部走 `qsa_joint_prefill=true`。
+
+边界：这是 8 条记录的确定性冒烟，不是官方全量评测；最终主视图在填洞后**重新联合 prefill**（所以 QSA 与 GDN 一致地经过了子智能体结果），并未演示“保持原前缀零重算”的持久主序列。完整步骤、审计字段与限制见 [多智能体 hole case 报告](qsa-hole-collaboration-case-20261226.md)，原始结果见 [`results/qsa_collabmem_20261226/hole_collab_case_results.json`](../results/qsa_collabmem_20261226/hole_collab_case_results.json)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
