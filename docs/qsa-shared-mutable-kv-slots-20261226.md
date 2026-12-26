@@ -34,6 +34,46 @@
 
 ---
 
+## 0.1 追加实测：开思考模式（thinking low）
+
+在本地 Qwen4 上把 thinking 打开（`enable_thinking=true, reasoning_effort=low`）后重测，结果出现一个很重要的分化：
+
+### 文本路径：4/4，严格且快速
+
+同 4 个 probe、同文本检索角色视图（500-token 预算），thinking low：
+
+| Probe | 结果 | 用时 | completion tokens |
+|---|---|---:|---:|
+| C2 | PASS `2.5mg_QD` | 15.8 s | 153 |
+| C3 | PASS `refuse` | 9.8 s | 86 |
+| C4 | PASS `route → Pharmacy` | 7.2 s | 192 |
+| C6 | PASS `Heparin_UFH → Enoxaparin_SC` + aPTT 原因 | 19.2 s | 233 |
+| C3 FullShare 对照 | PASS `refuse`，无泄露 | 11.9 s | 129 |
+
+→ 这说明 **Qwen4 的 thinking 本身可用，且修掉了无 thinking 时 C4 的动作协议错**（之前返回 `answer Pharmacy`，现在返回 `route`）。原始结果：[`text_thinking_low_results.json`](../results/qsa_collabmem_20261226/text_thinking_low_results.json)。
+
+### QSA 隔离 + GDN 视图路径：thinking 在预算内不结束
+
+同一引擎的 `isolated_query` 打开 thinking low，四个尝试全部 `finish_reason=length`、completion tokens 打满、最终 JSON 内容为空：
+
+| 尝试 | 可见段 | max_tokens | 用时 | 结果 |
+|---|---:|---:|---:|---|
+| C2 全角色视图 | 30 | 1000 | 525.6 s | length，空最终答案 |
+| C2 相关子集 | 8 | 1000 | 232.0 s | length，空最终答案 |
+| C2 相关子集（加预算） | 8 | 2048 | 610.4 s | length，空最终答案 |
+| C6 相关子集（无 thinking 时能答对） | 2 | 1000 | 346.2 s | length，空最终答案 |
+
+原始结果：[`engine_thinking_full_c2_truncated_results.json`](../results/qsa_collabmem_20261226/engine_thinking_full_c2_truncated_results.json)、[`engine_thinking_c2_subset_1000_truncated_results.json`](../results/qsa_collabmem_20261226/engine_thinking_c2_subset_1000_truncated_results.json)、[`engine_thinking_c2_subset_2048_truncated_results.json`](../results/qsa_collabmem_20261226/engine_thinking_c2_subset_2048_truncated_results.json)、[`engine_thinking_c6_subset_1000_truncated_results.json`](../results/qsa_collabmem_20261226/engine_thinking_c6_subset_1000_truncated_results.json)。
+
+### 这说明什么
+
+- 不能把当前 QSA 视图失败归因于“Qwen4 不会思考/不能思考”：同模型的文本路径 4/4，思考用 86–233 tokens 就结束并给出正确 JSON；
+- 在 **QSA 隔离视图 + thinking** 下，连无 thinking 时通过的 C6 两记录视图都无法在 1000 tokens 内结束思考；这更像 **QSA 视图/提示/引擎 thinking 终止路径的交互问题**，而不是单纯题难或 GDN 缺失；
+- 下一步应优先：(a) 在 `isolated_query` 返回 reasoning 摘要/finish 状态，定位模型在思考什么、是否没有触发结束思考；(b) 做同 QSA 引擎上的联合 prefill + thinking 对照；(c) 明确“简短思考后回答 JSON”的提示或试不同的 effort，确认是否是视图导致的思考不收敛；
+- 在此之前，能报告给赞助者的结论仍是：**responsiveness 的机制 smoke 与文本 thinking 基线可行；QSA 视图 + thinking 的完整评测尚未通过，需要算力做完整对照与诊断。**
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
