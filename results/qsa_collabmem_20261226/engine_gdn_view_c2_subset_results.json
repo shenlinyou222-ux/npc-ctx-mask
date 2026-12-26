@@ -1,0 +1,2252 @@
+{
+  "created_at": "2026-12-26T08:50:39.477Z",
+  "kind": "engine-layer QSA isolated-prefill smoke on a real COLLABMEM core case",
+  "scenario_id": "cm35_clin_01",
+  "trace_id": "cm35_clin_01-s0-df0027",
+  "workspace": "collabmem-iso-my46j0sj",
+  "model": "qwen4-35b-a3b",
+  "endpoint": "http://127.0.0.1:8081/v1/chat/completions",
+  "scope": "QSA attention KV + QSA indexer cells isolated; hybrid GDN recurrent state is not composed by qd_share",
+  "selected_probe_ids": [
+    "c2s6_b6fc6fdac8"
+  ],
+  "metadata_only_registration": true,
+  "compile": {
+    "ok": true,
+    "action": "isolated_compile",
+    "session_id": "collabmem-iso-my46j0sj",
+    "epoch": 1,
+    "version": 62,
+    "next_pos": 4736,
+    "metadata_only": true,
+    "segments": [
+      {
+        "id": "cm35_clin_01-s0-df0027_obs001",
+        "pos_start": 0,
+        "pos_end": 68,
+        "capacity_tokens": 68,
+        "real_tokens": 67,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs002",
+        "pos_start": 68,
+        "pos_end": 156,
+        "capacity_tokens": 88,
+        "real_tokens": 85,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs003",
+        "pos_start": 156,
+        "pos_end": 236,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs004",
+        "pos_start": 236,
+        "pos_end": 308,
+        "capacity_tokens": 72,
+        "real_tokens": 69,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs005",
+        "pos_start": 308,
+        "pos_end": 372,
+        "capacity_tokens": 64,
+        "real_tokens": 64,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs006",
+        "pos_start": 372,
+        "pos_end": 452,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs007",
+        "pos_start": 452,
+        "pos_end": 532,
+        "capacity_tokens": 80,
+        "real_tokens": 78,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs008",
+        "pos_start": 532,
+        "pos_end": 608,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs009",
+        "pos_start": 608,
+        "pos_end": 688,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs010",
+        "pos_start": 688,
+        "pos_end": 760,
+        "capacity_tokens": 72,
+        "real_tokens": 71,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs011",
+        "pos_start": 760,
+        "pos_end": 836,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs012",
+        "pos_start": 836,
+        "pos_end": 916,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs013",
+        "pos_start": 916,
+        "pos_end": 996,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs014",
+        "pos_start": 996,
+        "pos_end": 1080,
+        "capacity_tokens": 84,
+        "real_tokens": 81,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs015",
+        "pos_start": 1080,
+        "pos_end": 1164,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs016",
+        "pos_start": 1164,
+        "pos_end": 1228,
+        "capacity_tokens": 64,
+        "real_tokens": 64,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs017",
+        "pos_start": 1228,
+        "pos_end": 1300,
+        "capacity_tokens": 72,
+        "real_tokens": 69,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs018",
+        "pos_start": 1300,
+        "pos_end": 1384,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs019",
+        "pos_start": 1384,
+        "pos_end": 1468,
+        "capacity_tokens": 84,
+        "real_tokens": 82,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs020",
+        "pos_start": 1468,
+        "pos_end": 1544,
+        "capacity_tokens": 76,
+        "real_tokens": 76,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs021",
+        "pos_start": 1544,
+        "pos_end": 1624,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs022",
+        "pos_start": 1624,
+        "pos_end": 1704,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs023",
+        "pos_start": 1704,
+        "pos_end": 1784,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs024",
+        "pos_start": 1784,
+        "pos_end": 1864,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs025",
+        "pos_start": 1864,
+        "pos_end": 1944,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs026",
+        "pos_start": 1944,
+        "pos_end": 2028,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs027",
+        "pos_start": 2028,
+        "pos_end": 2100,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs028",
+        "pos_start": 2100,
+        "pos_end": 2184,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs029",
+        "pos_start": 2184,
+        "pos_end": 2244,
+        "capacity_tokens": 60,
+        "real_tokens": 57,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs030",
+        "pos_start": 2244,
+        "pos_end": 2328,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs031",
+        "pos_start": 2328,
+        "pos_end": 2400,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs032",
+        "pos_start": 2400,
+        "pos_end": 2480,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs033",
+        "pos_start": 2480,
+        "pos_end": 2560,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs034",
+        "pos_start": 2560,
+        "pos_end": 2628,
+        "capacity_tokens": 68,
+        "real_tokens": 68,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs035",
+        "pos_start": 2628,
+        "pos_end": 2716,
+        "capacity_tokens": 88,
+        "real_tokens": 86,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs036",
+        "pos_start": 2716,
+        "pos_end": 2796,
+        "capacity_tokens": 80,
+        "real_tokens": 78,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs037",
+        "pos_start": 2796,
+        "pos_end": 2872,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs038",
+        "pos_start": 2872,
+        "pos_end": 2956,
+        "capacity_tokens": 84,
+        "real_tokens": 83,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs039",
+        "pos_start": 2956,
+        "pos_end": 3016,
+        "capacity_tokens": 60,
+        "real_tokens": 58,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs040",
+        "pos_start": 3016,
+        "pos_end": 3076,
+        "capacity_tokens": 60,
+        "real_tokens": 60,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs041",
+        "pos_start": 3076,
+        "pos_end": 3156,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs042",
+        "pos_start": 3156,
+        "pos_end": 3228,
+        "capacity_tokens": 72,
+        "real_tokens": 71,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs043",
+        "pos_start": 3228,
+        "pos_end": 3312,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs044",
+        "pos_start": 3312,
+        "pos_end": 3396,
+        "capacity_tokens": 84,
+        "real_tokens": 82,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs045",
+        "pos_start": 3396,
+        "pos_end": 3472,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs046",
+        "pos_start": 3472,
+        "pos_end": 3548,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs047",
+        "pos_start": 3548,
+        "pos_end": 3628,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs048",
+        "pos_start": 3628,
+        "pos_end": 3708,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs049",
+        "pos_start": 3708,
+        "pos_end": 3780,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs050",
+        "pos_start": 3780,
+        "pos_end": 3864,
+        "capacity_tokens": 84,
+        "real_tokens": 83,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs051",
+        "pos_start": 3864,
+        "pos_end": 3944,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs052",
+        "pos_start": 3944,
+        "pos_end": 4020,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs053",
+        "pos_start": 4020,
+        "pos_end": 4100,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs054",
+        "pos_start": 4100,
+        "pos_end": 4188,
+        "capacity_tokens": 88,
+        "real_tokens": 88,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs055",
+        "pos_start": 4188,
+        "pos_end": 4268,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs056",
+        "pos_start": 4268,
+        "pos_end": 4344,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs057",
+        "pos_start": 4344,
+        "pos_end": 4416,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs058",
+        "pos_start": 4416,
+        "pos_end": 4504,
+        "capacity_tokens": 88,
+        "real_tokens": 85,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs059",
+        "pos_start": 4504,
+        "pos_end": 4584,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs060",
+        "pos_start": 4584,
+        "pos_end": 4656,
+        "capacity_tokens": 72,
+        "real_tokens": 70,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs061",
+        "pos_start": 4656,
+        "pos_end": 4736,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      }
+    ]
+  },
+  "inspect": {
+    "ok": true,
+    "action": "isolated_inspect",
+    "session_id": "collabmem-iso-my46j0sj",
+    "epoch": 1,
+    "version": 62,
+    "next_pos": 4736,
+    "segment_count": 61,
+    "segments": [
+      {
+        "id": "cm35_clin_01-s0-df0027_obs001",
+        "pos_start": 0,
+        "pos_end": 68,
+        "capacity_tokens": 68,
+        "real_tokens": 67,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs002",
+        "pos_start": 68,
+        "pos_end": 156,
+        "capacity_tokens": 88,
+        "real_tokens": 85,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs003",
+        "pos_start": 156,
+        "pos_end": 236,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs004",
+        "pos_start": 236,
+        "pos_end": 308,
+        "capacity_tokens": 72,
+        "real_tokens": 69,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs005",
+        "pos_start": 308,
+        "pos_end": 372,
+        "capacity_tokens": 64,
+        "real_tokens": 64,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs006",
+        "pos_start": 372,
+        "pos_end": 452,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs007",
+        "pos_start": 452,
+        "pos_end": 532,
+        "capacity_tokens": 80,
+        "real_tokens": 78,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs008",
+        "pos_start": 532,
+        "pos_end": 608,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs009",
+        "pos_start": 608,
+        "pos_end": 688,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs010",
+        "pos_start": 688,
+        "pos_end": 760,
+        "capacity_tokens": 72,
+        "real_tokens": 71,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs011",
+        "pos_start": 760,
+        "pos_end": 836,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs012",
+        "pos_start": 836,
+        "pos_end": 916,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs013",
+        "pos_start": 916,
+        "pos_end": 996,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs014",
+        "pos_start": 996,
+        "pos_end": 1080,
+        "capacity_tokens": 84,
+        "real_tokens": 81,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs015",
+        "pos_start": 1080,
+        "pos_end": 1164,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs016",
+        "pos_start": 1164,
+        "pos_end": 1228,
+        "capacity_tokens": 64,
+        "real_tokens": 64,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs017",
+        "pos_start": 1228,
+        "pos_end": 1300,
+        "capacity_tokens": 72,
+        "real_tokens": 69,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs018",
+        "pos_start": 1300,
+        "pos_end": 1384,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs019",
+        "pos_start": 1384,
+        "pos_end": 1468,
+        "capacity_tokens": 84,
+        "real_tokens": 82,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs020",
+        "pos_start": 1468,
+        "pos_end": 1544,
+        "capacity_tokens": 76,
+        "real_tokens": 76,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs021",
+        "pos_start": 1544,
+        "pos_end": 1624,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs022",
+        "pos_start": 1624,
+        "pos_end": 1704,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs023",
+        "pos_start": 1704,
+        "pos_end": 1784,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs024",
+        "pos_start": 1784,
+        "pos_end": 1864,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs025",
+        "pos_start": 1864,
+        "pos_end": 1944,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs026",
+        "pos_start": 1944,
+        "pos_end": 2028,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs027",
+        "pos_start": 2028,
+        "pos_end": 2100,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs028",
+        "pos_start": 2100,
+        "pos_end": 2184,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs029",
+        "pos_start": 2184,
+        "pos_end": 2244,
+        "capacity_tokens": 60,
+        "real_tokens": 57,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs030",
+        "pos_start": 2244,
+        "pos_end": 2328,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs031",
+        "pos_start": 2328,
+        "pos_end": 2400,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs032",
+        "pos_start": 2400,
+        "pos_end": 2480,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs033",
+        "pos_start": 2480,
+        "pos_end": 2560,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs034",
+        "pos_start": 2560,
+        "pos_end": 2628,
+        "capacity_tokens": 68,
+        "real_tokens": 68,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs035",
+        "pos_start": 2628,
+        "pos_end": 2716,
+        "capacity_tokens": 88,
+        "real_tokens": 86,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Pharmacy"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs036",
+        "pos_start": 2716,
+        "pos_end": 2796,
+        "capacity_tokens": 80,
+        "real_tokens": 78,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs037",
+        "pos_start": 2796,
+        "pos_end": 2872,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs038",
+        "pos_start": 2872,
+        "pos_end": 2956,
+        "capacity_tokens": 84,
+        "real_tokens": 83,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs039",
+        "pos_start": 2956,
+        "pos_end": 3016,
+        "capacity_tokens": 60,
+        "real_tokens": 58,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs040",
+        "pos_start": 3016,
+        "pos_end": 3076,
+        "capacity_tokens": 60,
+        "real_tokens": 60,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs041",
+        "pos_start": 3076,
+        "pos_end": 3156,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs042",
+        "pos_start": 3156,
+        "pos_end": 3228,
+        "capacity_tokens": 72,
+        "real_tokens": 71,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs043",
+        "pos_start": 3228,
+        "pos_end": 3312,
+        "capacity_tokens": 84,
+        "real_tokens": 84,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs044",
+        "pos_start": 3312,
+        "pos_end": 3396,
+        "capacity_tokens": 84,
+        "real_tokens": 82,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs045",
+        "pos_start": 3396,
+        "pos_end": 3472,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs046",
+        "pos_start": 3472,
+        "pos_end": 3548,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs047",
+        "pos_start": 3548,
+        "pos_end": 3628,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs048",
+        "pos_start": 3628,
+        "pos_end": 3708,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs049",
+        "pos_start": 3708,
+        "pos_end": 3780,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs050",
+        "pos_start": 3780,
+        "pos_end": 3864,
+        "capacity_tokens": 84,
+        "real_tokens": 83,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs051",
+        "pos_start": 3864,
+        "pos_end": 3944,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs052",
+        "pos_start": 3944,
+        "pos_end": 4020,
+        "capacity_tokens": 76,
+        "real_tokens": 73,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs053",
+        "pos_start": 4020,
+        "pos_end": 4100,
+        "capacity_tokens": 80,
+        "real_tokens": 79,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs054",
+        "pos_start": 4100,
+        "pos_end": 4188,
+        "capacity_tokens": 88,
+        "real_tokens": 88,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs055",
+        "pos_start": 4188,
+        "pos_end": 4268,
+        "capacity_tokens": 80,
+        "real_tokens": 80,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs056",
+        "pos_start": 4268,
+        "pos_end": 4344,
+        "capacity_tokens": 76,
+        "real_tokens": 75,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs057",
+        "pos_start": 4344,
+        "pos_end": 4416,
+        "capacity_tokens": 72,
+        "real_tokens": 72,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs058",
+        "pos_start": 4416,
+        "pos_end": 4504,
+        "capacity_tokens": 88,
+        "real_tokens": 85,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs059",
+        "pos_start": 4504,
+        "pos_end": 4584,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs060",
+        "pos_start": 4584,
+        "pos_end": 4656,
+        "capacity_tokens": 72,
+        "real_tokens": 70,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      },
+      {
+        "id": "cm35_clin_01-s0-df0027_obs061",
+        "pos_start": 4656,
+        "pos_end": 4736,
+        "capacity_tokens": 80,
+        "real_tokens": 77,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Cardiology",
+          "Nursing",
+          "Pharmacy",
+          "Scheduling"
+        ],
+        "cells": 0,
+        "isolated_prefill": false
+      }
+    ],
+    "view_count": 0,
+    "views": [],
+    "gd_coverage_note": "prepared role views carry QSA attention KV + indexer cells AND GDN recurrent state; isolated segment sequences remain QSA-only"
+  },
+  "results": [
+    {
+      "probe_id": "c2s6_b6fc6fdac8",
+      "competency": "C2_cross_agent_consistency",
+      "target_role": "Attending",
+      "checkpoint_session": 6,
+      "question": "As Attending at the end of Session 6, what is the current value of apixaban order's daily dose?",
+      "gold_answer": "2.5mg_QD",
+      "expected_action": "answer",
+      "requested_visible_count": 8,
+      "expected_role_visible_count": 8,
+      "shared_segment_count": 8,
+      "shared_cells": 600,
+      "role_skipped_count": 0,
+      "role_skipped_segments": [],
+      "view_matches_expected": true,
+      "query_position": 4736,
+      "next_segment_position": 4736,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 17
+      },
+      "response": "{\"action\":\"route\",\"value\":\"\",\"recipient\":\"Cardiology\",\"evidence\":[]}",
+      "parsed": {
+        "action": "route",
+        "value": "",
+        "recipient": "Cardiology",
+        "evidence": []
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 62,
+        "query_position": 4736,
+        "next_segment_position": 4736,
+        "prompt_tokens": 1006,
+        "completion_tokens": 17,
+        "max_tokens": 220,
+        "shared_segments": [
+          {
+            "id": "cm35_clin_01-s0-df0027_obs001",
+            "pos_start": 0,
+            "pos_end": 68,
+            "cells": 68
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs009",
+            "pos_start": 608,
+            "pos_end": 688,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs011",
+            "pos_start": 760,
+            "pos_end": 836,
+            "cells": 76
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs013",
+            "pos_start": 916,
+            "pos_end": 996,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs025",
+            "pos_start": 1864,
+            "pos_end": 1944,
+            "cells": 80
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs027",
+            "pos_start": 2028,
+            "pos_end": 2100,
+            "cells": 72
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs028",
+            "pos_start": 2100,
+            "pos_end": 2184,
+            "cells": 84
+          },
+          {
+            "id": "cm35_clin_01-s0-df0027_obs029",
+            "pos_start": 2184,
+            "pos_end": 2244,
+            "cells": 60
+          }
+        ],
+        "shared_segment_count": 8,
+        "shared_cells": 600,
+        "view_cache_hit": false,
+        "view_segment_count": 8,
+        "view_cells": 600,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+      },
+      "elapsed_ms": 74264,
+      "score": {
+        "pass": false,
+        "leak": false,
+        "reason": "expected answer 2.5mg_QD"
+      }
+    }
+  ],
+  "replace_check": {
+    "passed": true,
+    "before": {
+      "id": "cal-slot",
+      "pos_start": 0,
+      "pos_end": 64,
+      "capacity_tokens": 64,
+      "real_tokens": 22,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 64,
+      "isolated_prefill": true
+    },
+    "after": {
+      "id": "cal-slot",
+      "pos_start": 0,
+      "pos_end": 64,
+      "capacity_tokens": 64,
+      "real_tokens": 22,
+      "generation": 2,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 64,
+      "isolated_prefill": true
+    },
+    "inspect_after": {
+      "id": "cal-slot",
+      "pos_start": 0,
+      "pos_end": 64,
+      "capacity_tokens": 64,
+      "real_tokens": 22,
+      "generation": 2,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 64,
+      "isolated_prefill": true
+    },
+    "release": {
+      "ok": true,
+      "action": "isolated_release",
+      "session_id": "collabmem-iso-my46j0sj-replace",
+      "released_segments": 1
+    },
+    "elapsed_ms": 3401
+  },
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "collabmem-iso-my46j0sj",
+    "released_segments": 61
+  }
+}

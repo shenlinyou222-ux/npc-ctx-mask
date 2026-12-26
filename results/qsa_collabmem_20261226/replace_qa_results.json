@@ -1,0 +1,213 @@
+{
+  "created_at": "2026-12-26T09:30:57.420Z",
+  "kind": "engine end-to-end replace-in-place QA smoke",
+  "workspace": "replace-qa-my47yuj0",
+  "model": "qwen4-35b-a3b",
+  "scope": "QSA isolated segment decode + GDN-carrying view; replaced value changes a real answer; fixed positions and view invalidation checked",
+  "compile": {
+    "ok": true,
+    "action": "isolated_compile",
+    "session_id": "replace-qa-my47yuj0",
+    "epoch": 1,
+    "version": 2,
+    "next_pos": 32,
+    "metadata_only": false,
+    "segments": [
+      {
+        "id": "token-record",
+        "pos_start": 0,
+        "pos_end": 32,
+        "capacity_tokens": 32,
+        "real_tokens": 12,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Nursing"
+        ],
+        "cells": 32,
+        "isolated_prefill": true
+      }
+    ]
+  },
+  "inspect_before": {
+    "ok": true,
+    "action": "isolated_inspect",
+    "session_id": "replace-qa-my47yuj0",
+    "epoch": 1,
+    "version": 2,
+    "next_pos": 32,
+    "segment_count": 1,
+    "segments": [
+      {
+        "id": "token-record",
+        "pos_start": 0,
+        "pos_end": 32,
+        "capacity_tokens": 32,
+        "real_tokens": 12,
+        "generation": 1,
+        "roles": [
+          "Attending",
+          "Nursing"
+        ],
+        "cells": 32,
+        "isolated_prefill": true
+      }
+    ],
+    "view_count": 0,
+    "views": [],
+    "gd_coverage_note": "prepared role views carry QSA attention KV + indexer cells AND GDN recurrent state; isolated segment sequences remain QSA-only"
+  },
+  "queries": [
+    {
+      "name": "before_replace",
+      "elapsed_ms": 18712,
+      "response": "```json\n{\"action\":\"answer\",\"value\":\"amber7\",\"recipient\":\"\",\"evidence\":[]}\n```",
+      "parsed": {
+        "action": "answer",
+        "value": "amber7",
+        "recipient": "",
+        "evidence": []
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 2,
+        "query_position": 32,
+        "next_segment_position": 32,
+        "prompt_tokens": 112,
+        "completion_tokens": 22,
+        "max_tokens": 160,
+        "shared_segments": [
+          {
+            "id": "token-record",
+            "pos_start": 0,
+            "pos_end": 32,
+            "cells": 32
+          }
+        ],
+        "shared_segment_count": 1,
+        "shared_cells": 32,
+        "view_cache_hit": false,
+        "view_segment_count": 1,
+        "view_cells": 32,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+      }
+    },
+    {
+      "name": "after_replace",
+      "elapsed_ms": 18098,
+      "response": "{\"action\":\"answer\",\"value\":\"cobalt3\",\"recipient\":\"\",\"evidence\":[]}",
+      "parsed": {
+        "action": "answer",
+        "value": "cobalt3",
+        "recipient": "",
+        "evidence": []
+      },
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 3,
+        "query_position": 32,
+        "next_segment_position": 32,
+        "prompt_tokens": 112,
+        "completion_tokens": 18,
+        "max_tokens": 160,
+        "shared_segments": [
+          {
+            "id": "token-record",
+            "pos_start": 0,
+            "pos_end": 32,
+            "cells": 32
+          }
+        ],
+        "shared_segment_count": 1,
+        "shared_cells": 32,
+        "view_cache_hit": false,
+        "view_segment_count": 1,
+        "view_cells": 32,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+      }
+    }
+  ],
+  "replace": {
+    "ok": true,
+    "action": "isolated_compile",
+    "session_id": "replace-qa-my47yuj0",
+    "epoch": 1,
+    "version": 3,
+    "next_pos": 32,
+    "metadata_only": false,
+    "segments": [
+      {
+        "id": "token-record",
+        "pos_start": 0,
+        "pos_end": 32,
+        "capacity_tokens": 32,
+        "real_tokens": 16,
+        "generation": 2,
+        "roles": [
+          "Attending",
+          "Nursing"
+        ],
+        "cells": 32,
+        "isolated_prefill": true
+      }
+    ]
+  },
+  "inspect_after": {
+    "ok": true,
+    "action": "isolated_inspect",
+    "session_id": "replace-qa-my47yuj0",
+    "epoch": 1,
+    "version": 3,
+    "next_pos": 32,
+    "segment_count": 1,
+    "segments": [
+      {
+        "id": "token-record",
+        "pos_start": 0,
+        "pos_end": 32,
+        "capacity_tokens": 32,
+        "real_tokens": 16,
+        "generation": 2,
+        "roles": [
+          "Attending",
+          "Nursing"
+        ],
+        "cells": 32,
+        "isolated_prefill": true
+      }
+    ],
+    "view_count": 0,
+    "views": [],
+    "gd_coverage_note": "prepared role views carry QSA attention KV + indexer cells AND GDN recurrent state; isolated segment sequences remain QSA-only"
+  },
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "replace-qa-my47yuj0",
+    "released_segments": 1
+  },
+  "checks": {
+    "before_answer_old": true,
+    "after_answer_new": true,
+    "same_pos_start": true,
+    "same_pos_end": true,
+    "generation_bumped": true,
+    "after_cells_capacity": true,
+    "views_invalidated_on_replace": true,
+    "before_view_cache_miss": true,
+    "after_view_cache_miss": true
+  },
+  "passed": true
+}

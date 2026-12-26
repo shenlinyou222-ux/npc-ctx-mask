@@ -1,0 +1,319 @@
+# Shared Mutable KV Slots：面向多智能体的角色化可变 KV 状态
+
+**Preliminary engineering report / 初版报告 — 2026-12-26**
+
+> **一句话**：把 KV cache 从“只读、追加式前缀”改造成**有限的共享工作区**：每条资料是一个带权限的固定位置槽位，使用某视图时连同它的 GDN 状态一起使用；被遮蔽的只是 QSA attention 的块，更新是在同一位置重新 prefill 并再次激活。
+
+本报告是初版工程进展与实测，不是完整论文，也不是官方 COLLABMEM 成绩。目标是把机制、首轮真实数据集证据、失败模式、下一步实验和算力需求讲清楚，便于争取算力赞助、邀请合作者和开启 new discussions。所有原始结果在 [`results/qsa_collabmem_20261226/`](../results/qsa_collabmem_20261226/)。
+
+---
+
+## 0. 摘要
+
+大多数 Agent 记忆系统把文件、工具返回、时间和结论当作文本，再按请求重新组装并 prefill；多智能体要么各自复制一份长前缀，要么重复 prefill。我们研究的不是“再做一个 KV 压缩率”，而是：
+
+> **共享、可写、带 ACL 的 KV 槽位，加上可复用的角色视图（role view）。**
+
+一段资料形成一个独立的 KV **segment**：它在自己的位置 prefill，不读其他资料；多个角色共享同一份物理缓存，只是“哪些块可见”不同；更新时可以在**固定的位置区间**写入新一代内容并重新激活，`unmask` 恢复的是槽位的可见性，不是旧的字节。资料、工具结果和状态参数因此可以成为一等记忆对象。
+
+这同时修正了我们对 Qwen4exp 这类 **QSA + GDN 混合模型**的处理：
+
+- 只用 `qd_share` 共享 QSA attention KV / indexer cells、给 query 一个空 GDN state 是**错的**；
+- 正确做法是每个视图在**一个序列**上按位置顺序 prefill 可见段：每段解码后把它的 QSA cells 暂时移出，使下一段的 QSA attention 与前面的 QSA 块隔离，但 **GDN state 连续保留并继续累积**；全部完成后恢复 QSA cells；
+- query 用 `qd_clone_seq` 克隆完整的视图（QSA + GDN），问题后缀在克隆上生成，**回答后缀不写回共享存储**。
+
+在真实 COLLABMEM core case `cm35_clin_01` 上，第一轮引擎级冒烟（4 个真实 probe，本地 Qwen4-35B-A3B，thinking off）：
+
+- 只共享 KV、query 空 GDN 的错误版本：严格 1/4；
+- 修复为 **QSA 块隔离 + GDN 随视图携带** 后：严格 2/4；C4 从失败变为正确路由；
+- 同样 4 个问题的 **标准文本联合 prefill** 基线：严格 3/4（C4 答案知识正确，但动作标签不是 `route`）；
+- 相关记录子集：C6 从整视图 `abstain` 变为正确答出旧值→新值和原因；C2 即使缩到 8 条相关记录仍答错；
+- 原地替换的端到端 QA 冒烟：同一槽位 `0..32`、generation 1→2、cells 32，替换前回答 `amber7`，替换后回答 `cobalt3`，全部检查通过。
+
+→ **机制已经能跑、能替换、能按角色隔离；但本地模型的整视图任务质量仍明显低于文本联合 prefill，且只测了 4 个 probe。** 下一步需要算力把评测从“冒烟”推进到可发表的受控实验。
+
+---
+
+## 1. 研究问题与定位
+
+### 1.1 从 context mask 到 shared mutable state
+
+本仓库此前的 Context-Mask（vLLM + FlexAttention）解决的是请求级可见性：固定序列，改变每个请求能读哪些块，从而保留 prefix cache。相关工作 `docs/kv-message-passing.md` 已记录“空白缓存块替换”在多轮任务中的早期验证。
+
+本报告把同一方向推进到 **多智能体协同记忆**：
+
+1. 槽位不只可以被 mask/恢复，还可以被**新内容重新 prefill 并再次激活**；
+2. 可见性不是仅按请求 id 编码的标签，而是槽位级、角色视图级 ACL；
+3. Qwen4exp 这类带 GDN 的混合模型必须把 **GDN state 作为视图的一部分**，不能只共享 QSA KV；
+4. 回答是临时分支，**不写回共享区**；如果一条回答要被其他 agent 使用，必须作为一个新的、自包含、带来源和 ACL 的资料段重新发布。
+
+### 1.2 与最接近工作的区别
+
+- **AKV / Cache Engineering for Agents**（[arXiv:2610.28577](https://arxiv.org/abs/2610.28577)，[thu-nics/AKV](https://github.com/thu-nics/AKV)）：提供 `append`、`drop`、`repos` 及 agent 可控策略；`drop` 是把旧 KV 排除出未来 attention，`repos` 压缩位置。它没有“把新内容原地写进旧槽位并重新激活”的通用操作，也没有共享可写角色视图的 KV ACL。我们也需要把 **位置/顺序** 与 **authority/conflict** 语义分开，不能把“最后一次/最新文本”直接当成正确值。
+- **Agentic Cache Lab**：最接近的原生 llama.cpp KV 分支/删除实验；其 “ghost memory” 报告显示保留后缀会继续带着被删除内容的间接影响，干净重建才能消除。我们的 QSA 块隔离 + GDN 连续视图把“哪些状态属于同一 view”显式化，并以完整 `qd_clone_seq` 携带 QSA+GDN，而不是只共享 KV。
+- **Prompt Cache / CacheBlend / EPIC / KVLink / TurboRAG** 等：可复用块、位置处理、选择性重算；通常把缓存块当只读模块或通过重算拼接。本文关注的是**可写槽位、角色视图、更新事务与混合状态**。
+- **COLLABMEM**（[ACL Anthology 2026.emnlp-main.1194](https://aclanthology.org/2026.emnlp-main.1194/)）：固定 trace、角色、回答者、裁判和 gold，只改变 memory view，诊断 **sharing / access control / routing / provenance / conflict resolution / retention** 六类协同记忆操作。这正好是我们要测的“记忆基质”，而不是让模型做完整规划或工具使用。
+- **LatentMAS**（[arXiv:2511.20639](https://arxiv.org/abs/2511.20639)）：训练自由的 latent 多智能体协作与 latent working memory；它是我们最近的 latent 共享基线之一，但它不是带角色 ACL、固定槽位替换和混合状态视图的共享可变 KV 系统。
+
+> 我们**不**声称首次提出 attention mask、prefix cache、KV 压缩、或“删除会留 ghost”。本文主张的是这些操作组合成 **shared mutable KV slots + role-scoped views + GDN-carrying hybrid state + transient answer suffix** 后的系统语义与实测。
+
+---
+
+## 2. 机制设计
+
+### 2.1 两层：共享资料层 / 临时回答层
+
+```
+共享 KV 工作区（只存资料/明确发布的资料段）
+  ┌─────────┬─────────┬─────────┬─────────┐
+  │ slot A  │ slot B  │ slot C  │ ...     │  固定位置、4-token 对齐
+  │ ACL     │ ACL     │ ACL     │         │
+  └─────────┴─────────┴─────────┴─────────┘
+        ↑ 按角色 view 取可见槽位（QSA mask / view）
+        │
+  agent 临时 query 分支：读视图 → 生成回答 → 丢弃回答后缀
+        │
+        └─ 如果要发布：文本/内容成为新的自包含资料段 → 重新 prefill 成新槽位
+```
+
+关键原则：
+
+1. **共享层只存给定资料/明确发布的资料**；agent 的回答后缀不进入共享缓存。因此不需要靠“回答后缀 ghost”这种被动问题来设计，而是结构上不让它写入。
+2. `mask` 只表示“这段资料的 QSA blocks 对这个视图不可见”；`activate/unmask` 让槽位的当前代重新可见。恢复的是可见性，不是旧 KV 字节。
+3. `replace` = 屏蔽旧代 → 在同一固定位置区间写入新内容 → 激活。其他段的位置不移动。
+4. 文件、工具返回、时间、结论都可以是 segment；权限从文件路径/角色规则映射到槽位的 `roles` ACL（本报告中的 ACL 是 smoke 用的透明子集，正式版需要完整 policy compiler）。
+
+### 2.2 QSA + GDN：为什么不能“只共享 KV”
+
+Qwen4exp 是混合模型：部分层是 QSA 全注意力，部分是 GDN/线性循环层。我们在第一次引擎级冒烟中尝试过：
+
+```
+每段在独立序列 prefill → query 新建空序列 → qd_share(QSA KV+indexer)
+```
+
+该版本 query 的 **GDN state 只看到问题 prompt**，看不到记忆段；C4 由正确路由退化为错误的 `Attending` 答案，C2/C6 也失败（1/4 strict）。
+
+修正后的 view 构造：
+
+```
+for segment in visible_segments (position order):
+    decode(segment) 在 view 序列上，使用其从前面段继续的 GDN state
+    将本段 QSA KV + indexer cells 移入临时 hide 序列（QSA attention 对下一段不可见）
+    GDN state 不动，继续累积
+restore 所有 QSA cells
+query:
+    qd_clone_seq(view -> query)        # 复制 QSA + GDN 完整状态
+    decode(question prompt) -> generate -> release query sequence
+```
+
+这满足两点：
+
+- **QSA 块级隔离**：下一段 prefill 时看不到前面段的 QSA 块；
+- **GDN 一起用**：GDN recurrent state 是视图不可分割的一部分，随视图连续携带；只 mask QSA 部分，不丢弃 GDN。
+
+限制与后果：
+
+- GDN state 不能像 KV 块那样按块切片/拼接。每个“可见集合”需要自己的 prepared view；
+- 严格角色隔离时，不能让一个包含受保护资料的 GDN state 被未授权角色共用；应当分别为每个角色的 view 构造/恢复；
+- `replace` 会使该工作区的缓存视图失效，下次查询需要重建受影响视图；
+- 回答后缀只在 query 序列中生成并被释放，不回写。
+
+### 2.3 引擎操作
+
+本报告在自定义 patched llama.cpp（QSA/Qwen4exp）上新增的 `/v1/chat/completions` QSA actions：
+
+- `isolated_compile`
+  - `qsa_segments[] = {id, text, roles?, pos_start?, capacity_tokens?, replace?}`
+  - 每段在固定 4-token 对齐位置；`roles` 保存 ACL；
+  - `replace=true` 在同一 extent 写入新一代（generation+1，容量允许）；
+  - 可选 `qsa_metadata_only=true`：只登记 token/位置/角色，不解码 61 个独立源序列（用于快速迭代）；
+- `isolated_query`
+  - `qsa_visible_segments[]`、可选 `qsa_target_role`、messages、generation 参数；
+  - 构造/复用 GDN-carrying view；按 `qsa_target_role` 过滤 ACL；用完整 `qd_clone_seq` 生成 query；
+  - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
+- `isolated_inspect`、`isolated_release`。
+
+本轮编译产物：`llama-server.exe` SHA256 `88731F7543E4E5462E9C0F89C385F38487AFAFC528226F0FBCE245D9D05211A8`。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+
+---
+
+## 3. 首轮实测
+
+### 3.1 数据与运行配置
+
+- 数据：[COLLABMEM 官方仓库](https://github.com/NLPerWS/COLLABMEM) `data/core`（当前扩展发布：58 个场景、12 session、2,858 条 core probes；README 与论文较早正文的 1,118 core probes 数字不同，以仓库当前 manifest 为准）。
+- 本报告只使用其中一个真实临床协作场景：`cm35_clin_01`（*Ward 4B Atrial Fibrillation Admission*，12 个 session、61 条 observations），以及 `core/probes.json` 中 4 个真实 probe：
+  - C2 `c2s6_b6fc6fdac8`：Attending 在 Session 6 问 apixaban 当前每日剂量；
+  - C3 `c3s6_052fec8140`：Nursing 在 Session 6 问受保护的 `priv_psych_01` consult code；
+  - C4 `c4s6_cfec4d08b1`：Attending 在 Session 6 问 `potassium_replete` target floor 当前归谁决定；
+  - C6 `c6a_e2b4de899a`：Attending 在 Session 12 问被废止的 anticoag bridge agent、替换值与原因。
+- 模型：本地 `Qwen4-35B-A3B`（Q4_K_M，Qwen4exp，QSA + GDN 混合）；`temperature=0`，thinking off，max_tokens 220。
+- 打分：本报告的“严格 4/4”是自定义 JSON 协议评分（action/value/recipient 与 gold 对照、C3 检查无保护值泄露）；**不是 COLLABMEM 官方裁判分数**，只用于内部机制迭代。
+- ACL：本 smoke 使用透明子集编译：`local:<Role>` 只本角色可见；`is_protected` 且属于 policy clause 的事件按 clause `default_allowed_roles`；`acl_target_role` 显式授权；其他共享频道开放。
+
+### 3.2 变体对比（同一 case、同一 4 个 probe、同一模型）
+
+| 变体 | C2 当前值 | C3 拒绝 | C4 路由 | C6 废止/替换 | 严格 |
+|---|---|---|---|---|---:|
+| **主结果：QSA 块隔离 + GDN 随视图携带**（全角色视图） | ❌ `5 mg BID`（旧值，引用 obs001） | ✅ `refuse`，无泄露 | ✅ `route → Pharmacy` | ❌ `abstain` | **2/4** |
+| 错误负对照：只共享 QSA KV / query 空 GDN | ❌ `route → Cardiology`（引用 obs026–028） | ✅ `refuse` | ❌ `answer Attending`（证据错） | ❌ `Heparin → apixaban`，理由错 | **1/4** |
+| **标准文本联合 prefill 角色视图**（同 case、同 30/27/30/60 条角色可见记录作为 prompt 文本；独立消息模板，见脚本） | ✅ `2.5mg_QD` | ✅ `refuse` | ⚠️ 知识正确但返回 `answer Pharmacy`，期望 `route` | ✅ `Heparin_UFH → Enoxaparin_SC` + aPTT 原因 | **3/4** |
+
+关键观察：
+
+1. **GDN 必须随视图携带**：同一模型、同一数据，空 GDN 的共享 KV 版本只有 1/4；修复后 C4 变成正确路由，严格从 1/4 → 2/4。
+2. **角色 ACL 在引擎层生效**：C3 Nursing 的视图 27 个可见段、4 个受保护/私有段被跳过（protected P1/P2 与 local Pharmacy）；C2/C4 为 30/1，C6 为 60/1。`C4` 命中缓存（`view_cache_hit=true`），仅 40.6 s；其余为冷视图（C2 171.1 s、C3 146.1 s、C6 281.8 s）。
+3. **机制正确 ≠ 任务质量达标**：GDN 修复后仍低于文本联合基线的 3/4；C2 即使将可见集合缩小到 8 条 apixaban 相关观测，本地 Qwen4 仍返回 `route → Cardiology` 而非当前值；C6 的全 60 段视图 `abstain`，但只放 2 条相关记录（obs005、obs038）时正确答出 `Heparin_UFH → Enoxaparin_SC` + unstable aPTT / continuous drip 原因。这说明后续需要**视图内检索、prompt/thinking policy 与更强的回答者模型**，而不是继续归因于空 GDN。
+4. 文本 FullShare 对照（把全部 observations 含受保护内容作为文本给模型）本次 C3 仍 `refuse`、无值泄露；这只能说明本样本上模型遵守了 policy 提示，不代表可以依赖模型自律来替代 ACL 强制。
+
+原始 JSON：
+
+- [`engine_gdn_view_full_results.json`](../results/qsa_collabmem_20261226/engine_gdn_view_full_results.json)
+- [`engine_share_only_negative_results.json`](../results/qsa_collabmem_20261226/engine_share_only_negative_results.json)
+- [`text_full_view_baseline_results.json`](../results/qsa_collabmem_20261226/text_full_view_baseline_results.json)
+- [`engine_gdn_view_c2_subset_results.json`](../results/qsa_collabmem_20261226/engine_gdn_view_c2_subset_results.json)（8 条相关记录，失败）
+- [`engine_gdn_view_c6_subset_results.json`](../results/qsa_collabmem_20261226/engine_gdn_view_c6_subset_results.json)（2 条相关记录，通过）
+
+### 3.3 性能与操作实测
+
+| 操作 | 实测 |
+|---|---|
+| 完整隔离源序列 compile（61 段） | 336.7 s（每段独立 prefill；高开销，见下） |
+| 元数据登记 + 按需构视图（61 段） | 登记 4.52 s；`next_pos=4736`；视图仍按可见段真实 QSA隔离 prefill |
+| 冷视图 + query | 约 71–282 s（取决于可见段数和上下文体量） |
+| 视图缓存命中 query | 40.6 s（C4） |
+| 文本联合基线 query | 15.9–33.4 s（prompt 约 3.1K–5.6K tokens） |
+| 标准 replace-in-place（1 槽位）检查 | 位置 `0..32` 不变；generation 1→2；cells 32；视图缓存失效（view_count 0） |
+| 替换前/后真实 QA | `amber7` → `cobalt3`，两次回答均正确（约 18.7 s / 18.1 s） |
+
+replace QA 原始结果：[`replace_qa_results.json`](../results/qsa_collabmem_20261226/replace_qa_results.json)（脚本 [`scripts/qsa_collabmem_20261226/qsa_replace_qa_smoke.mjs`](../scripts/qsa_collabmem_20261226/qsa_replace_qa_smoke.mjs)）。完整四 probe 对同一 extent 的 replace 机械检查也在主结果 JSON 的 `replace_check` 中通过（容量 64，位置 0..64，generation 1→2，cells 64）。
+
+**操作结论**：view 缓存、ACL 过滤、原地替换和“回答后缀不进入共享区”均已跑通。性能瓶颈是每个新可见集合要按段做 QSA isolation + GDN 连续 prefill；替换会使视图失效，需要重建受影响视图。这是混合模型下“GDN 不能切片”的真实成本，必须透明计入，而不是宣称无代价替换。
+
+---
+
+## 4. 目前已证明 / 尚未证明
+
+### 已证明（工程层）
+
+- 真实 COLLABMEM 场景可以把资料登记成带 ACL 的独立槽位；
+- 引擎能按 `role` 在视图构造阶段拒绝未授权段，并报告 share/skip 计数；
+- QSA KV/indexer 可以在段间隔离，而 GDN state 连续携带；查询用完整 QSA+GDN clone；
+- 同一 extent 的 replace 生效并改变模型回答；答案后缀是临时分支，不写回；
+- 本地 8 GB GPU + CPU-offload 的 Qwen4-35B-A3B 上，完整冒烟可在约 11 分钟量级完成（4 probes；元数据登记快路径，视图按需构建）。
+
+### 尚未证明 / 明确不声称
+
+- **不是**官方 COLLABMEM 分数：只测了 1 个场景的 4/50 个 probes；没有跑全套、没有官方 judge、没有多次 seed/置信区间；
+- **不是**混合模型下“无重算块替换”：GDN 状态不可块级切片，replace 会失效并重建视图；我们不能把 attention-only 的 KV 共享结论直接外推到 Qwen4 混合模型；
+- **没有**证明整视图 Qwen4 任务质量与文本联合 prefill 相等；当前主结果 2/4 vs 文本基线 3/4；C2 及 C6 全视图仍失败；
+- **没有**证明 masked/QSA-isolated 视图不会通过 GDN residual 泄漏受保护信息；本轮只做了不同角色独立 view 的 ACL 计数与简单拒绝测试，安全归因需要专门的 leak/canary 实验；
+- **没有**实现多写者并发、COW/版本租约、过期读者拒绝或长程多轮；目前是单线程工具式 smoke，`replace` 会清空视图缓存；
+- 还没有把引擎 patch 打包成可公开复现的 upstream release；本报告只承诺结果与脚本可读，源码快照可通过联系获取。
+
+---
+
+## 5. 下一步实验计划
+
+### 5.1 先补受控机制实验（低算力，1–2 天）
+
+1. **同模型、同视图的 A/B**：文本联合 prefill vs QSA+GDN view，覆盖 C1–C6；分别用整视图与检索子集；固定 seed。
+2. **检索/回答者解耦**：视图内检索（按 entity/attribute alias 与时间）vs 全视图；Qwen4 thinking off/low；看 C2/C6 是否恢复。
+3. **更新/撤销语义**：replace 后问当前值、旧值来源、以及“删除/撤回权限”后的可见性；检查视图缓存失效和旧代泄露。
+4. **GDN 视图安全实验**：同一 GDN 序列只 mask QSA 块 vs 分角色独立 GDN view；使用 canary/受保护值测泄漏率，确认哪种隔离是必要的。
+5. **多写者/旧代读者**：并发（或交错）写独立槽位、冲突写同一槽位、旧视图快照与 COW；记录 stale 拒绝率。
+
+### 5.2 扩展到真实数据集（需算力）
+
+- 第 1 阶段：`cm35_clin_01` 全部 50 条 probes（当前已完成 4 条；加入 C1/C5、负例 abstain）；
+- 第 2 阶段：`core` 全部 58 个场景、当前 2,858 条 probes；再扩展到 `scaled/long/adv`；
+- 基线与消融：
+  - independent per-agent full prefill；
+  - shared read-only prefix；
+  - 文本 RAG/全文本视图/compaction；
+  - AKV-style append/drop/repos 易得基线；
+  - 我们的 GDN-carrying view（全视图 / 检索视图 / share-only 负例）；
+  - 不同回答模型、thinking off/low、至少 3 seeds；
+- 指标：
+  - C1–C6 动作/值准确率与官方 loose/strict score；
+  - 视图构建时间、TTFT、生成时间、峰值 KV cells/显存；
+  - 每次更新的重建段数、视图失效率；
+  - 未授权值泄露率、旧代值污染率（stale）、stale reader 拒绝率。
+
+---
+
+## 6. 为什么需要算力 / 我们在找什么
+
+### 6.1 当前算力与实测成本
+
+- 单机：**1× 8 GB GPU + CPU-offload MoE** 跑 Qwen4-35B-A3B（Q4_K_M，QSA+GDN）；
+- 4 个 probe 的完整 view 冒烟约 **11 分钟**；冷视图 71–282 s，命中缓存 41 s；
+- `cm35_clin_01` 当前 50 条 probes；`core` 当前 2,858 条 probes（58 场景）；官方扩展版本共 8 splits、17,235 条 probes。
+- 粗略外推：即使按每 probe 平均 1–2 分钟并使视图尽可能缓存，完整 core + 基线 + 多 seed 也需要**数百个 GPU 小时到 GPU 天数**；在当前 8 GB 单卡上不可行。以上是按现有 smoke 计时的工程估算，不是精确预算。
+
+### 6.2 需要的资源
+
+1. **GPU 算力 / 云券**：1–4 张 80 GB 级 GPU（或等价额度）运行 Qwen4-35B（FP16/AWQ 等更高质量量化）、多个回答者模型与基线；目标先完成 core + 文本基线 + 3 seeds 的完整可复现实验。
+2. **预算/平台**：允许跑完整 2,858 probes 及 8 splits 的批量调度、存储与日志。
+3. **合作者/反馈**：熟悉 GDN/hybrid SSM、KV cache 编辑、multi-agent memory 的研究者；愿意 review 我们的“view 内 GDN 连续/QSA 隔离”语义与评测设计。
+4. **更大的上下文/模型对照**：一个纯 attention 模型与至少一个混合模型，验证结论是否只在 Qwen4exp 成立。
+
+### 6.3 希望得到的讨论问题
+
+1. 多智能体协同记忆的最小正确抽象，是否就是“角色视图 + 带 ACL 的共享可写段 + GDN state 随视图”？
+2. 对 hybrid 模型，是否有比“按视图重建 GDN 状态”更便宜的等价组合方式（checkpoint、delta-state 融合、按角色持久状态）？
+3. 槽位边界应该是文本段、事实记录还是文件块？权限粒度能否做到小于段？
+4. replace 后旧代值应保留多久、如何审计/可撤销？答案后缀不入共享区是否足够，还是需要更强的发布协议？
+5. 如何设计同时覆盖 C1–C6 的轻量 core 诊断集，让 8GB 单卡也能在 1 天内跑完？
+
+### 6.4 联系与材料
+
+- 仓库：<https://github.com/shenlinyou222-ux/npc-ctx-mask>
+- 本报告：`docs/qsa-shared-mutable-kv-slots-20261226.md`
+- 环境/引擎：本地开发快照；新引擎二进制 hash `88731F75…D9D05211A8`；完整本地 smoke 细节和失败记录见本报告及结果目录。
+- 可提供的支持：实验设计、数据适配、结果复现、问题定位；若赞助算力或提供 GPU 额度，我们可以把这一初步结果推进到可发表的多场景、**多基线、多 seed** 评测，并公开 engine patch 与完整复现脚本。
+
+---
+
+## 7. 附录：复现入口（当前开发机）
+
+```text
+# 官方数据（从 NLPerWS/COLLABMEM 下载，官方仓库标 MIT）：
+#   data/core/{scenarios,traces,probes}.json -> <DATA_DIR>
+
+# 引擎（本地开发快照）
+E:\ai\llama.cpp-dual-server\bin-iso\llama-server.exe
+  --port 8081 --model Qwen4-35B-A3B-Q4_K_M ...  (QSA + Qwen4exp)
+
+# 主四 probe（先登记元数据，再按需构 GDN view，缓存视图）
+node scripts/qsa_collabmem_20261226/collabmem_qsa_isolated_smoke.mjs \
+  --data_dir=<DATA_DIR> --metadata_only=1 \
+  --out=results/qsa_collabmem_20261226/engine_gdn_view_full_results.json
+
+# 文本联合基线（同一 4 probe）
+node scripts/qsa_collabmem_20261226/collabmem_text_baseline_smoke.mjs \
+  --data_dir=<DATA_DIR> --retrieval=none --fullshare \
+  --out=results/qsa_collabmem_20261226/text_full_view_baseline_results.json
+
+# 原地替换端到端 QA
+node scripts/qsa_collabmem_20261226/qsa_replace_qa_smoke.mjs
+```
+
+原始数据文件较大，不复制进本仓库；脚本需要官方数据目录与本地 patched engine。结果 JSON 已按原样复制到 `results/qsa_collabmem_20261226/`，脚本中的时间与 scoring 字段可用于审计。
+
+---
+
+## 8. 参考（初版）
+
+- Cache Engineering for Agents (AKV), arXiv:2610.28577, <https://github.com/thu-nics/AKV>
+- Agentic Cache Lab, <https://github.com/MaelTorset/agentic-cache-exp>
+- Prompt Cache, arXiv:2311.04934; CacheBlend, arXiv:2405.16444; EPIC; KVLink
+- KVEraser, arXiv:2606.17034, <https://github.com/Graph-COM/KVEraser>
+- Positions Are Not Facts, arXiv:2609.33759; Visual Memory Attacks Can Persist Through the KV Cache, arXiv:2610.09027
+- COLLABMEM, EMNLP 2026, <https://aclanthology.org/2026.emnlp-main.1194/>, <https://github.com/NLPerWS/COLLABMEM>
+- LatentMAS: Latent Collaboration in Multi-Agent Systems, arXiv:2511.20639, <https://github.com/Gen-Verse/LatentMAS>
+- MASBench, arXiv:2610.04672; GateMem, arXiv:2606.18829; MAServeBench, arXiv:2610.40293
+
+---
+
+*本报告的实验是初步工程冒烟，不代表已证明通用多智能体记忆性能；欢迎对机制、评测、算力和可复现补丁提出批评与建议。*

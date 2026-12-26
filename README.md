@@ -6,6 +6,9 @@ A small patch for **vLLM 0.30 + FlexAttention** that lets each request declare *
 > 已知知识库上的「标签匹配 + 重旋转」：按标签选块 → 用紧凑坐标重旋转 → 正常 decode。
 > 含全部脚本入口、实测数字（Qwen3-1.7B）和踩过的四个坑。
 
+> **New (2026-12-26): [Shared Mutable KV Slots for multi-agent memory](docs/qsa-shared-mutable-kv-slots-20261226.md) — 初版工程报告。**
+> 把 KV 槽位做成带角色 ACL、可原地替换的共享状态；实测 Qwen4exp（QSA + GDN）上“QSA 块隔离 + GDN 随视图携带”，含真实 COLLABMEM 四 probe 冒烟、文本联合 prefill 对照、替换端到端 QA、失败模式与算力需求。
+
 > Status: **engineering report / work in progress**. Numbers below are reproducible on a single 8 GB GPU.
 > We are looking for an arXiv endorser and for feedback from engine maintainers — see [CALL_FOR_FEEDBACK.md](docs/CALL_FOR_FEEDBACK.md).
 
