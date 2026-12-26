@@ -286,7 +286,7 @@ async function callModel(messages) {
       max_tokens: MAX_TOKENS,
       ...(THINKING === 'off'
         ? { chat_template_kwargs: { enable_thinking: false, reasoning_effort: 'off' } }
-        : {}),
+        : { chat_template_kwargs: { enable_thinking: true, reasoning_effort: THINKING === 'on' ? 'low' : THINKING } }),
     }),
     signal: AbortSignal.timeout(300000),
   });
@@ -391,7 +391,10 @@ const out = {
   scenario_id: SCENARIO,
   session: `role-view smoke (${RETRIEVAL} retrieval, ${CONTEXT_TOKENS}-token budget); QSA isolated prefill NOT exercised`,
   model: MODEL,
-  chat_template_kwargs: THINKING === 'off' ? { enable_thinking: false, reasoning_effort: 'off' } : null,
+  chat_template_kwargs: THINKING === 'off'
+    ? { enable_thinking: false, reasoning_effort: 'off' }
+    : { enable_thinking: true, reasoning_effort: THINKING === 'on' ? 'low' : THINKING },
+  thinking: THINKING,
   endpoint: ENDPOINT,
   data_files: {
     scenarios: pathFor('COLLABMEM_data_core_scenarios.json'),

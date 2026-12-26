@@ -30,11 +30,14 @@ const ENDPOINT = args.endpoint ?? 'http://127.0.0.1:8081/v1/chat/completions';
 const MODEL = args.model ?? 'qwen4-35b-a3b';
 const DATA_DIR = args.data_dir ?? 'C:/tmp';
 const MAX_TOKENS = Number(args.max_tokens ?? 220);
+const THINKING = args.thinking ?? 'off';
+const REASONING_EFFORT = args.reasoning_effort ?? (THINKING === 'off' ? 'off' : 'low');
 const WORKSPACE = args.workspace ?? `collabmem-iso-${Date.now().toString(36)}`;
 const SKIP_COMPILE = args.skip_compile === '1' || args.skip_compile === true;
 const NO_CLEANUP = args.no_cleanup === '1' || args.no_cleanup === true;
 const VISIBLE_SUBSET = args.visible_ids ? String(args.visible_ids).split(',').filter(Boolean) : null;
 const METADATA_ONLY = args.metadata_only === '1' || args.metadata_only === true;
+const JOINT_PREFILL = args.joint_prefill === '1' || args.joint_prefill === true;
 const OUT_JSON = args.out ?? path.resolve('experiments/collabmem_qsa_isolated_smoke_results.json');
 const pathFor = (name) => path.join(DATA_DIR, name);
 
@@ -243,9 +246,13 @@ const out = {
   workspace: WORKSPACE,
   model: MODEL,
   endpoint: ENDPOINT,
+  thinking: THINKING,
+  reasoning_effort: REASONING_EFFORT,
+  max_tokens: MAX_TOKENS,
   scope: 'QSA attention KV + indexer cells isolated per segment during view prefill; GDN recurrent state carried continuously per view; query uses full qd_clone_seq (QSA + GDN) and ephemeral answer suffix',
   selected_probe_ids: RUN_IDS,
   metadata_only_registration: METADATA_ONLY,
+  joint_prefill_control: JOINT_PREFILL,
   compile: null,
   inspect: null,
   results: [],
@@ -298,9 +305,10 @@ try {
     const q = await engineAction('isolated_query', {
       qsa_visible_segments: visibleRequest,
       qsa_target_role: probe.target_role,
+      qsa_joint_prefill: JOINT_PREFILL,
       messages: queryMessages(probe),
-      qsa_enable_thinking: false,
-      qsa_reasoning_effort: 'off',
+      qsa_enable_thinking: THINKING !== 'off' && THINKING !== 'false',
+      qsa_reasoning_effort: REASONING_EFFORT,
       max_tokens: MAX_TOKENS,
       temperature: 0,
       top_k: 1,

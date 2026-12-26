@@ -69,8 +69,13 @@
 
 - 不能把当前 QSA 视图失败归因于“Qwen4 不会思考/不能思考”：同模型的文本路径 4/4，思考用 86–233 tokens 就结束并给出正确 JSON；
 - 在 **QSA 隔离视图 + thinking** 下，连无 thinking 时通过的 C6 两记录视图都无法在 1000 tokens 内结束思考；这更像 **QSA 视图/提示/引擎 thinking 终止路径的交互问题**，而不是单纯题难或 GDN 缺失；
-- 下一步应优先：(a) 在 `isolated_query` 返回 reasoning 摘要/finish 状态，定位模型在思考什么、是否没有触发结束思考；(b) 做同 QSA 引擎上的联合 prefill + thinking 对照；(c) 明确“简短思考后回答 JSON”的提示或试不同的 effort，确认是否是视图导致的思考不收敛；
-- 在此之前，能报告给赞助者的结论仍是：**responsiveness 的机制 smoke 与文本 thinking 基线可行；QSA 视图 + thinking 的完整评测尚未通过，需要算力做完整对照与诊断。**
+- **匹配对照（同一引擎 / 同一模型 / 同一可见记录 / 同一 prompt / 同一 thinking low）**：新增 `qsa_joint_prefill=true`，把同一批可见 segment 在一个序列里**普通联合 prefill**（不做每段 QSA 隔离，不移动 QSA cells），仍用 query 克隆 + GDN。结果：
+  - C2 8 条相关记录：joint prefill + thinking **PASS**，`answer 2.5mg_QD`，`finish_reason=stop`，completion **43** tokens，总 97.0 s；隔离视图则 1000/2048 tokens 被截断、无最终答案（232.0 s / 610.4 s）。
+  - C6 2 条相关记录：joint prefill + thinking **PASS**，`finish_reason=stop`，completion **290** tokens，总 105.9 s；隔离视图 1000 tokens 被截断、无最终答案（346.2 s）。
+  - 这两条把模型能力、KV-only prompt 形式、引擎 thinking 封装、GDN 缺失排除为充分原因：**在同一套引擎和提示下，仅取消每段 QSA 隔离就恢复正常思考并答对**。因此剩余问题定位到 **当前“段隔离 QSA + 连续 GDN”视图构造的具体实现**（要分清楚是 QSA cells hide/restore、indexer/pool 边界、位置与稀疏选块，还是隔离 prefill 的 QSA KV 与联合 GDN 前缀不匹配）；尚未证明“隔离”这一抽象本身对所有模型不可行。
+  - 结果：[`engine_joint_control_c2_subset_thinking_results.json`](../results/qsa_collabmem_20261226/engine_joint_control_c2_subset_thinking_results.json)、[`engine_joint_control_c6_subset_thinking_results.json`](../results/qsa_collabmem_20261226/engine_joint_control_c6_subset_thinking_results.json)。
+- 下一步应优先：(a) 在 `isolated_query` 返回 reasoning 摘要/finish 状态，定位隔离视图下模型为何不触发结束思考；(b) 消融隔离构造的环节（不做 QSA hide/restore 但保留 GDN 连续、只改变 indexer/pool 或段边界、dense vs 稀疏）；(c) 检查非 thinking 模式下 C2 的错误（旧值/路由）是否也随这些消融消失。
+- 在此之前，能报告给赞助者的结论是：**文本 thinking 4/4 和同引擎联合 prefill + thinking 的 C2/C6 对照通过；当前隔离视图构造在 thinking 下不收敛、无 thinking 下也有任务质量损失；需要算力把它从 4-probe 冒烟推进到完整对照和发布级评测。**
 
 ---
 
@@ -170,10 +175,11 @@ query:
 - `isolated_query`
   - `qsa_visible_segments[]`、可选 `qsa_target_role`、messages、generation 参数；
   - 构造/复用 GDN-carrying view；按 `qsa_target_role` 过滤 ACL；用完整 `qd_clone_seq` 生成 query；
+  - `qsa_joint_prefill=true` 是匹配的联合 prefill 对照：同一批可见段在一个序列中普通联合 prefill（不做 QSA 段隔离），其余（GDN、clone、prompt、thinking）保持不变；
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-本轮编译产物：`llama-server.exe` SHA256 `88731F7543E4E5462E9C0F89C385F38487AFAFC528226F0FBCE245D9D05211A8`。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `0637FA6D0964B8B3298FDB42F6D30780493C3C5431CB8FE6DD1DFF983075DE84`（加入 joint-prefill 对照后的 build；此前 GDN-view build SHA256 为 `88731F75…D9D05211A8`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
@@ -310,7 +316,7 @@ replace QA 原始结果：[`replace_qa_results.json`](../results/qsa_collabmem_2
 
 - 仓库：<https://github.com/shenlinyou222-ux/npc-ctx-mask>
 - 本报告：`docs/qsa-shared-mutable-kv-slots-20261226.md`
-- 环境/引擎：本地开发快照；新引擎二进制 hash `88731F75…D9D05211A8`；完整本地 smoke 细节和失败记录见本报告及结果目录。
+- 环境/引擎：本地开发快照；最新引擎二进制 hash `0637FA6D…983075DE84`（含 joint-prefill 对照；GDN-view build 为 `88731F75…D9D05211A8`）；完整本地 smoke 细节和失败记录见本报告及结果目录。
 - 可提供的支持：实验设计、数据适配、结果复现、问题定位；若赞助算力或提供 GPU 额度，我们可以把这一初步结果推进到可发表的多场景、**多基线、多 seed** 评测，并公开 engine patch 与完整复现脚本。
 
 ---
