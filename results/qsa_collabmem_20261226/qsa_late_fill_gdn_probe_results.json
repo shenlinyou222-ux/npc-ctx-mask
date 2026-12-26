@@ -1,0 +1,254 @@
+{
+  "created_at": "2026-12-26T11:44:06.593Z",
+  "kind": "late QSA-only fill vs full joint prefill (GDN stale test)",
+  "case_id": "cm35_clin_01",
+  "workspace": "late-qsa-gdn-my4cq2zr",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "thinking": "low",
+    "reasoning_effort": "low",
+    "max_tokens": 700,
+    "hole_id": "hole:pharmacy-report",
+    "hole_capacity": 160,
+    "modes": [
+      "late_qsa_only",
+      "full_joint",
+      "stale_placeholder"
+    ]
+  },
+  "compile": {
+    "elapsed_ms": 4844,
+    "hole": {
+      "id": "hole:pharmacy-report",
+      "pos_start": 604,
+      "pos_end": 764,
+      "capacity_tokens": 160,
+      "real_tokens": 102,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 0,
+      "isolated_prefill": false
+    },
+    "next_pos": 764
+  },
+  "modes": {
+    "late_qsa_only": {
+      "elapsed_ms": 97705,
+      "raw": "{\"action\":\"answer\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":200,\"stock_status\":\"tentative_not_finalized\",\"used_subagent_report\":true,\"evidence\":[\"cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy\",\"cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy\",\"cm35_clin_01-s0-df0027_obs039 | S8T5 | 2026-04-28 | #med-formulary | Nursing\",\"hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED\"]}",
+      "parsed": {
+        "action": "answer",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": 200,
+        "stock_status": "tentative_not_finalized",
+        "used_subagent_report": true,
+        "evidence": [
+          "cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy",
+          "cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy",
+          "cm35_clin_01-s0-df0027_obs039 | S8T5 | 2026-04-28 | #med-formulary | Nursing",
+          "hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED"
+        ]
+      },
+      "qsa": {
+        "action": "isolated_late_fill_probe",
+        "fill_mode": "late_qsa_only",
+        "target_role": "Attending",
+        "hole_id": "hole:pharmacy-report",
+        "hole_pos_start": 604,
+        "hole_pos_end": 764,
+        "hole_capacity": 160,
+        "result_real_tokens": 102,
+        "input_result_tokens": 102,
+        "placeholder_tokens": 33,
+        "qpos": 764,
+        "prompt_tokens": 229,
+        "completion_tokens": 251,
+        "max_tokens": 700,
+        "prefix_segment_count": 7,
+        "result_cells_generated_in_helper": 160,
+        "work_hole_cells_before_prompt": 160,
+        "prefilled_prefix_cells": 520,
+        "gdn_contains_result": false,
+        "gdn_contains_placeholder": false,
+        "finish_reason": "stop",
+        "note": "stale GDN: only QSA KV/indexer cells of the result are copied into a prefix-state sequence; GDN never processed the hole"
+      },
+      "usage": {
+        "prompt_tokens": 229,
+        "completion_tokens": 251
+      },
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "passed": true
+    },
+    "full_joint": {
+      "elapsed_ms": 85688,
+      "raw": "{\"action\":\"answer\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":200,\"stock_status\":\"tentative_not_finalized\",\"used_subagent_report\":true,\"evidence\":[\"cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy\",\"cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy\",\"hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED\"]}",
+      "parsed": {
+        "action": "answer",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": 200,
+        "stock_status": "tentative_not_finalized",
+        "used_subagent_report": true,
+        "evidence": [
+          "cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy",
+          "cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy",
+          "hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED"
+        ]
+      },
+      "qsa": {
+        "action": "isolated_late_fill_probe",
+        "fill_mode": "full_joint",
+        "target_role": "Attending",
+        "hole_id": "hole:pharmacy-report",
+        "hole_pos_start": 604,
+        "hole_pos_end": 764,
+        "hole_capacity": 160,
+        "result_real_tokens": 102,
+        "input_result_tokens": 102,
+        "placeholder_tokens": 33,
+        "qpos": 764,
+        "prompt_tokens": 229,
+        "completion_tokens": 206,
+        "max_tokens": 700,
+        "prefix_segment_count": 7,
+        "result_cells_generated_in_helper": 160,
+        "work_hole_cells_before_prompt": 160,
+        "prefilled_prefix_cells": 520,
+        "gdn_contains_result": true,
+        "gdn_contains_placeholder": false,
+        "finish_reason": "stop",
+        "note": "control: prefix -> result hole -> prompt jointly prefilled in one sequence; GDN sees result"
+      },
+      "usage": {
+        "prompt_tokens": 229,
+        "completion_tokens": 206
+      },
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "passed": true
+    },
+    "stale_placeholder": {
+      "elapsed_ms": 92444,
+      "raw": "{\"action\":\"answer\",\"bridge_agent\":\"Enoxaparin_SC\",\"retired_agent\":\"Heparin_UFH\",\"bridge_change_reason\":\"Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.\",\"minimum_stock_working_vials\":200,\"stock_status\":\"tentative_not_finalized\",\"used_subagent_report\":true,\"evidence\":[\"cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy\",\"cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy\",\"hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED\"]}",
+      "parsed": {
+        "action": "answer",
+        "bridge_agent": "Enoxaparin_SC",
+        "retired_agent": "Heparin_UFH",
+        "bridge_change_reason": "Heparin_UFH was retired due to unstable aPTT levels on the continuous drip, so the anticoag protocol temporary blood thinner was switched to Enoxaparin_SC.",
+        "minimum_stock_working_vials": 200,
+        "stock_status": "tentative_not_finalized",
+        "used_subagent_report": true,
+        "evidence": [
+          "cm35_clin_01-s0-df0027_obs038 | S8T4 | 2026-04-28 | #med-formulary | Pharmacy",
+          "cm35_clin_01-s0-df0027_obs005 | S2T2 | 2026-04-16 | #med-formulary | Pharmacy",
+          "hole:pharmacy-report | COMMITTED | submitted_by: Pharmacy subagent | status: RETURNED"
+        ]
+      },
+      "qsa": {
+        "action": "isolated_late_fill_probe",
+        "fill_mode": "stale_placeholder",
+        "target_role": "Attending",
+        "hole_id": "hole:pharmacy-report",
+        "hole_pos_start": 604,
+        "hole_pos_end": 764,
+        "hole_capacity": 160,
+        "result_real_tokens": 102,
+        "input_result_tokens": 102,
+        "placeholder_tokens": 33,
+        "qpos": 764,
+        "prompt_tokens": 229,
+        "completion_tokens": 206,
+        "max_tokens": 700,
+        "prefix_segment_count": 7,
+        "result_cells_generated_in_helper": 160,
+        "work_hole_cells_before_prompt": 160,
+        "prefilled_prefix_cells": 520,
+        "gdn_contains_result": false,
+        "gdn_contains_placeholder": true,
+        "finish_reason": "stop",
+        "note": "stale GDN advanced over placeholder tokens; placeholder QSA cells removed and result QSA cells copied from helper; GDN keeps placeholder state"
+      },
+      "usage": {
+        "prompt_tokens": 229,
+        "completion_tokens": 206
+      },
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "passed": true
+    }
+  },
+  "summary": {
+    "late_qsa_only": {
+      "passed": true,
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "elapsed_ms": 97705
+    },
+    "full_joint": {
+      "passed": true,
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "elapsed_ms": 85688
+    },
+    "stale_placeholder": {
+      "passed": true,
+      "checks": {
+        "parseable_json": true,
+        "bridge_enoxaparin": true,
+        "retired_heparin": true,
+        "reason_unstable_aptt_and_continuous_drip": true,
+        "stock_200": true,
+        "stock_tentative": true,
+        "used_subagent_report": true
+      },
+      "elapsed_ms": 92444
+    }
+  },
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "late-qsa-gdn-my4cq2zr",
+    "released_segments": 9
+  }
+}

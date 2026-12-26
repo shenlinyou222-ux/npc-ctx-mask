@@ -95,6 +95,25 @@
 
 ---
 
+## 0.3 GDN stale 实测：填洞只补 QSA 缓存块，不动 GDN 会怎样？
+
+在同一药品交接 case 的最终问题上加了 `isolated_late_fill_probe`：同一 7 条 Attending 记录 + Pharmacy 返回的 102-token 结果洞（位置 604..764、容量 160 cells）、同一 prompt、同一 seed、thinking low，只改变“GDN 是否处理过返回内容”：
+
+| 模式 | GDN 状态 | 结果 |
+|---|---|---|
+| `full_joint` 对照 | prefix → 返回结果洞 → prompt，GDN 包含结果 | PASS；206 completion tokens；85.7 s |
+| `late_qsa_only` | GDN **只有 prefix 状态**，从未看过返回洞；只把 helper 生成的结果 160 个 QSA KV/indexer cells 复制到 stale sequence（prompt at qpos=764） | **PASS**；251 completion tokens；97.7 s |
+| `stale_placeholder` | GDN 先经过旧 placeholder，再移除 placeholder QSA cells、复制结果 QSA cells；GDN 保留 placeholder 状态 | **PASS**；206 completion tokens；92.4 s |
+
+三种模式都输出 `minimum_stock_working_vials=200`、`tentative_not_finalized`，证据包含 `hole:pharmacy-report | COMMITTED`，`finish_reason=stop`。
+
+**结论**：对这类“从返回报告直接取字段”的任务，**只补 QSA cells、GDN 完全不动没有出问题**：QSA attention 可以看到迟填的结果，GDN 不需要为这次直接查找更新。  
+**边界**：这不等于 GDN 可忽略。① 之前空 GDN 的 share-only 版本全量 1/4，带 GDN 的版本 2/4（C4 翻正），GDN 对组合/路由类任务仍重要；② 本实验只测一个直接查找型 case、一个 prompt、一个 seed；③ 多步推理、计算/条件决策、状态更新、后续多轮生成可能需要 GDN 纳入结果；④ `late_qsa_only` 的 GDN 只覆盖 prefix 520 cells 而 prompt 从 qpos=764 开始，位置/时钟不一致在本例未造成问题，但不能外推到长序列或其他模型；⑤ placeholder 是无害文本，若含旧值/错误值会否污染 GDN 尚未测试。
+
+完整表格与边界见 [late QSA-only fill / GDN stale probe](qsa-late-fill-gdn-probe-20261226.md)，原始结果见 [`results/qsa_collabmem_20261226/qsa_late_fill_gdn_probe_results.json`](../results/qsa_collabmem_20261226/qsa_late_fill_gdn_probe_results.json)。当前最新 build（含该探针）SHA256 `2dfde85D6F537516B791976FBD9208EE904F5F0DD1AB19CDA93F28AD27811266`。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -195,7 +214,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `0637FA6D0964B8B3298FDB42F6D30780493C3C5431CB8FE6DD1DFF983075DE84`（加入 joint-prefill 对照后的 build；此前 GDN-view build SHA256 为 `88731F75…D9D05211A8`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `2DFDE85D6F537516B791976FBD9208EE904F5F0DD1AB19CDA93F28AD27811266`（加入 late-fill GDN stale 探针后的 build；GDN-view build 为 `88731F75…D9D05211A8`，joint-prefill 对照 build 为 `0637FA6D…983075DE84`，两者均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
