@@ -19,6 +19,8 @@ const OUT = args.out ?? path.resolve('experiments/qsa_late_fill_gdn_more_cases_r
 const MAX_TOKENS = Number(args.max_tokens ?? 600);
 const THINKING = args.thinking ?? 'low';
 const EFFORT = args.reasoning_effort ?? 'low';
+const THINK_BUDGET = Number(args.think_budget ?? -1);
+const ANSWER_BUDGET = Number(args.answer_budget ?? -1);
 const MODES = args.modes ? String(args.modes).split(',').filter(Boolean) : ['full_joint', 'late_qsa_only'];
 const ONLY = args.only ? String(args.only).split(',').filter(Boolean) : null;
 
@@ -150,7 +152,7 @@ const out = {
   created_at: new Date().toISOString(),
   kind: 'late QSA-only fill vs full-joint: multiple other questions',
   model: MODEL,
-  config: { thinking: THINKING, reasoning_effort: EFFORT, max_tokens: MAX_TOKENS, modes: MODES },
+  config: { thinking: THINKING, reasoning_effort: EFFORT, max_tokens: MAX_TOKENS, think_budget: THINK_BUDGET, answer_budget: ANSWER_BUDGET, modes: MODES },
   tasks: {},
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -182,6 +184,8 @@ for (const task of TASKS) {
         qsa_placeholder_text: placeholder,
         qsa_enable_thinking: THINKING !== 'off',
         qsa_reasoning_effort: EFFORT,
+        ...(THINK_BUDGET > 0 ? { qsa_think_budget: THINK_BUDGET } : {}),
+        ...(ANSWER_BUDGET > 0 ? { qsa_answer_budget: ANSWER_BUDGET } : {}),
         temperature: 0, top_k: 1, top_p: 1, seed: 1234,
         max_tokens: MAX_TOKENS,
         messages: [
@@ -193,7 +197,7 @@ for (const task of TASKS) {
       const parsed = parseJsonObject(raw);
       const passed = !!parsed && task.check(parsed, norm);
       record.modes[mode] = { elapsed_ms: res.elapsed_ms, raw, parsed, qsa: res.body.qsa, usage: res.body.usage, passed };
-      console.log(`${mode}: ${res.elapsed_ms}ms; finish=${res.body.qsa?.finish_reason}; completion=${res.body.usage?.completion_tokens}; passed=${passed}; raw=${raw.slice(0, 500)}`);
+      console.log(`${mode}: ${res.elapsed_ms}ms; finish=${res.body.qsa?.finish_reason}; completion=${res.body.usage?.completion_tokens}; forced=${res.body.qsa?.thinking_forced}; answer_tokens=${res.body.qsa?.visible_answer_tokens}; passed=${passed}; raw=${raw.slice(0, 500)}`);
       fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
     }
     record.all_passed = MODES.every((m) => record.modes[m]?.passed);

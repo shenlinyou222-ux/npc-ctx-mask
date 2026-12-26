@@ -126,6 +126,27 @@
 
 ---
 
+## 0.5 长思考 + 短结论：thinking budget 与 answer budget 分离，固定长度强制收敛
+
+之前失败题表明：`max_tokens` 同时限制“思考 + 结论”时，模型可能耗尽全部预算仍在思考（`finish_reason=length`、无最终 JSON）。单把总预算从 600 调到 2048，`conflict_update` / `late_qsa_only` 仍耗尽 2048 tokens、无最终答案（407.3 s）。
+
+因此引擎新增两个独立参数（当前 build SHA256 `BFCA1F4595B0F7382F2064E13727172174BD7F53017D570F4C1C98DEA06C25B5`）：
+
+- `qsa_think_budget`：思考 token 上限；达到上限时引擎**强制写入对齐 pads + thinking 结束标记**，不依赖模型自行结束；
+- `qsa_answer_budget`：思考结束后允许生成的最多可见答案 tokens；
+- `choices[0].message.content` 只返回最终可见结论（长思考不放入结论/不写入洞）；`qsa.thinking_forced=true`、`qsa.visible_answer_tokens` 可审计。
+
+重测两个此前失败的任务（`qsa_think_budget=1024`, `qsa_answer_budget=192`, thinking low）：
+
+| 任务 / 模式 | 之前（总上限 600） | 固定思考 1024 + 答案 192 |
+|---|---|---|
+| `conflict_update` / `late_qsa_only` | length 600，无答案 | **PASS** `{"value":"NEW-777"}`，forced=true，completion=1034，**visible_answer_tokens=9**，218.3 s |
+| `escalation_revoked` / `full_joint` | length 600，无答案 | **PASS** `{"first_page":"Pharmacy"}`，forced=true，completion=1032，**visible_answer_tokens=7**，187.3 s |
+
+→ **可以做到“思考链很长、结论很短、洞只保留结论”**：两题结论分别仅 9 / 7 tokens，远小于洞容量 128 tokens；长思考留在临时查询分支，不写入洞、不进共享区。洞容量只需按结论最大长度预留，无需按思考链长度扩容。注意强制结束是工程保证收敛的手段，不是模型自然收敛；预算耗尽时推理未完成可能影响质量，需在多题/多模型/不同预算上继续验证。详见 [强制收敛报告](qsa-forced-thinking-conclusion-20261226.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -226,7 +247,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `2DFDE85D6F537516B791976FBD9208EE904F5F0DD1AB19CDA93F28AD27811266`（加入 late-fill GDN stale 探针后的 build；GDN-view build 为 `88731F75…D9D05211A8`，joint-prefill 对照 build 为 `0637FA6D…983075DE84`，两者均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `BFCA1F4595B0F7382F2064E13727172174BD7F53017D570F4C1C98DEA06C25B5`（加入独立 thinking / answer budget 与强制收敛后的 build；GDN-view build 为 `88731F75…D9D05211A8`，joint-prefill 对照 build 为 `0637FA6D…983075DE84`，late-fill probe build 为 `2DFDE85D…27811266`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
