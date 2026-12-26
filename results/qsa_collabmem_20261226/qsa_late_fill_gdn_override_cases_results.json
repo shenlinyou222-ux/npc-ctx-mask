@@ -1,0 +1,334 @@
+{
+  "created_at": "2026-12-26T12:10:38.148Z",
+  "kind": "late QSA-only fill vs full-joint: multiple other questions",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "thinking": "low",
+    "reasoning_effort": "low",
+    "max_tokens": 600,
+    "modes": [
+      "full_joint",
+      "late_qsa_only"
+    ]
+  },
+  "tasks": {
+    "override_carrier": {
+      "workspace": "late-more-override_carrier-my4do72d",
+      "modes": {
+        "full_joint": {
+          "elapsed_ms": 24840,
+          "raw": "{\"carrier\":\"SouthBay\"}",
+          "parsed": {
+            "carrier": "SouthBay"
+          },
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "full_joint",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 20,
+            "hole_pos_end": 148,
+            "hole_capacity": 128,
+            "result_real_tokens": 16,
+            "input_result_tokens": 16,
+            "placeholder_tokens": 16,
+            "qpos": 148,
+            "prompt_tokens": 87,
+            "completion_tokens": 70,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 20,
+            "gdn_contains_result": true,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "stop",
+            "note": "control: prefix -> result hole -> prompt jointly prefilled in one sequence; GDN sees result"
+          },
+          "usage": {
+            "prompt_tokens": 87,
+            "completion_tokens": 70
+          },
+          "passed": true
+        },
+        "late_qsa_only": {
+          "elapsed_ms": 20134,
+          "raw": "{\"carrier\":\"SouthBay\"}",
+          "parsed": {
+            "carrier": "SouthBay"
+          },
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "late_qsa_only",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 20,
+            "hole_pos_end": 148,
+            "hole_capacity": 128,
+            "result_real_tokens": 16,
+            "input_result_tokens": 16,
+            "placeholder_tokens": 16,
+            "qpos": 148,
+            "prompt_tokens": 87,
+            "completion_tokens": 52,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 20,
+            "gdn_contains_result": false,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "stop",
+            "note": "stale GDN: only QSA KV/indexer cells of the result are copied into a prefix-state sequence; GDN never processed the hole"
+          },
+          "usage": {
+            "prompt_tokens": 87,
+            "completion_tokens": 52
+          },
+          "passed": true
+        }
+      },
+      "setup": {
+        "compile_ms": 6,
+        "segments": 3,
+        "hole": {
+          "id": "hole:report",
+          "pos_start": 20,
+          "pos_end": 148,
+          "capacity_tokens": 128,
+          "real_tokens": 16,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 0,
+          "isolated_prefill": false
+        },
+        "next_pos": 148
+      },
+      "all_passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "late-more-override_carrier-my4do72d",
+        "released_segments": 3
+      }
+    },
+    "dose_reduction": {
+      "workspace": "late-more-dose_reduction-my4dp5s1",
+      "modes": {
+        "full_joint": {
+          "elapsed_ms": 31576,
+          "raw": "{\"tablets_per_day\":1}",
+          "parsed": {
+            "tablets_per_day": 1
+          },
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "full_joint",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 28,
+            "hole_pos_end": 156,
+            "hole_capacity": 128,
+            "result_real_tokens": 18,
+            "input_result_tokens": 18,
+            "placeholder_tokens": 16,
+            "qpos": 156,
+            "prompt_tokens": 97,
+            "completion_tokens": 103,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 28,
+            "gdn_contains_result": true,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "stop",
+            "note": "control: prefix -> result hole -> prompt jointly prefilled in one sequence; GDN sees result"
+          },
+          "usage": {
+            "prompt_tokens": 97,
+            "completion_tokens": 103
+          },
+          "passed": true
+        },
+        "late_qsa_only": {
+          "elapsed_ms": 37955,
+          "raw": "{\"tablets_per_day\":1}",
+          "parsed": {
+            "tablets_per_day": 1
+          },
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "late_qsa_only",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 28,
+            "hole_pos_end": 156,
+            "hole_capacity": 128,
+            "result_real_tokens": 18,
+            "input_result_tokens": 18,
+            "placeholder_tokens": 16,
+            "qpos": 156,
+            "prompt_tokens": 97,
+            "completion_tokens": 139,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 28,
+            "gdn_contains_result": false,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "stop",
+            "note": "stale GDN: only QSA KV/indexer cells of the result are copied into a prefix-state sequence; GDN never processed the hole"
+          },
+          "usage": {
+            "prompt_tokens": 97,
+            "completion_tokens": 139
+          },
+          "passed": true
+        }
+      },
+      "setup": {
+        "compile_ms": 1,
+        "segments": 3,
+        "hole": {
+          "id": "hole:report",
+          "pos_start": 28,
+          "pos_end": 156,
+          "capacity_tokens": 128,
+          "real_tokens": 18,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 0,
+          "isolated_prefill": false
+        },
+        "next_pos": 156
+      },
+      "all_passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "late-more-dose_reduction-my4dp5s1",
+        "released_segments": 3
+      }
+    },
+    "escalation_revoked": {
+      "workspace": "late-more-escalation_revoked-my4dqnfn",
+      "modes": {
+        "full_joint": {
+          "elapsed_ms": 120645,
+          "raw": "",
+          "parsed": null,
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "full_joint",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 28,
+            "hole_pos_end": 156,
+            "hole_capacity": 128,
+            "result_real_tokens": 17,
+            "input_result_tokens": 17,
+            "placeholder_tokens": 16,
+            "qpos": 156,
+            "prompt_tokens": 93,
+            "completion_tokens": 600,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 28,
+            "gdn_contains_result": true,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "length",
+            "note": "control: prefix -> result hole -> prompt jointly prefilled in one sequence; GDN sees result"
+          },
+          "usage": {
+            "prompt_tokens": 93,
+            "completion_tokens": 600
+          },
+          "passed": false
+        },
+        "late_qsa_only": {
+          "elapsed_ms": 47964,
+          "raw": "```json\n{\"first_page\":\"Pharmacy\"}\n```\n\nNote: this reflects the newer policy in the record, which revokes the earlier \"page Cardiology first\" rule. If you need the conflict flagged rather than resolved, say so.",
+          "parsed": {
+            "first_page": "Pharmacy"
+          },
+          "qsa": {
+            "action": "isolated_late_fill_probe",
+            "fill_mode": "late_qsa_only",
+            "target_role": "Attending",
+            "hole_id": "hole:report",
+            "hole_pos_start": 28,
+            "hole_pos_end": 156,
+            "hole_capacity": 128,
+            "result_real_tokens": 17,
+            "input_result_tokens": 17,
+            "placeholder_tokens": 16,
+            "qpos": 156,
+            "prompt_tokens": 93,
+            "completion_tokens": 168,
+            "max_tokens": 600,
+            "prefix_segment_count": 2,
+            "result_cells_generated_in_helper": 128,
+            "work_hole_cells_before_prompt": 128,
+            "prefilled_prefix_cells": 28,
+            "gdn_contains_result": false,
+            "gdn_contains_placeholder": false,
+            "finish_reason": "stop",
+            "note": "stale GDN: only QSA KV/indexer cells of the result are copied into a prefix-state sequence; GDN never processed the hole"
+          },
+          "usage": {
+            "prompt_tokens": 93,
+            "completion_tokens": 168
+          },
+          "passed": true
+        }
+      },
+      "setup": {
+        "compile_ms": 1,
+        "segments": 3,
+        "hole": {
+          "id": "hole:report",
+          "pos_start": 28,
+          "pos_end": 156,
+          "capacity_tokens": 128,
+          "real_tokens": 17,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 0,
+          "isolated_prefill": false
+        },
+        "next_pos": 156
+      },
+      "all_passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "late-more-escalation_revoked-my4dqnfn",
+        "released_segments": 3
+      }
+    }
+  },
+  "summary": {
+    "override_carrier": {
+      "full_joint": true,
+      "late_qsa_only": true
+    },
+    "dose_reduction": {
+      "full_joint": true,
+      "late_qsa_only": true
+    },
+    "escalation_revoked": {
+      "full_joint": false,
+      "late_qsa_only": true
+    }
+  }
+}

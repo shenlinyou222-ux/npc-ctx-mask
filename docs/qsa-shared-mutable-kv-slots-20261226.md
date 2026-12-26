@@ -114,6 +114,18 @@
 
 ---
 
+## 0.4 追加 8 道其他题目后：没有发现 GDN stale 的稳定劣势
+
+在 cm35 case 之前/之外，又用同一 `isolated_late_fill_probe` 测了 8 道短题（冲突更新、条件计算、规则组合、账本算术、承运商覆盖、剂量下调、升级路径撤销、楼层状态追踪），每题比较 `full_joint`（GDN 经过结果）与 `late_qsa_only`（GDN 只看 prefix，只复制 QSA 结果 cells），thinking low、同 seed/prompt：
+
+- `full_joint` **6/8**，`late_qsa_only` **6/8**；共同通过 5 题：conditional_calc、rule_composition、ledger_arithmetic、override_carrier、dose_reduction。
+- 两个不一致方向相反，且都是 `finish_reason=length`（600-token 思考截断、无最终 JSON）：`conflict_update` 仅 late 失败，`escalation_revoked` 仅 full 失败；对这两题关掉 thinking 后两种模式都直接答对（10 tokens / 8 tokens）。
+- `state_trace` 两种模式都答错同一个值 4（应为 6），关掉 thinking 后也答 4，属于题目/模型理解错误，不作为 GDN 差异证据。
+
+→ 追加题目后仍没有稳定证据表明“只补 QSA、GDN stale”会让答案变差；目前 common failure 更像是 thinking low 的思考不收敛或个别题目理解错误，而不是 GDN stale 特有现象。但题目都很短（prefix 20–48 tokens、洞 128 tokens）、单 seed，不能外推到长程多轮/状态反复压缩。详见 [追加 8 题报告](qsa-late-fill-gdn-more-cases-20261226.md)，原始结果见 `results/qsa_collabmem_20261226/qsa_late_fill_gdn_more_cases_results.json`、`..._override_cases_results.json`、`..._edge_nothink_results.json`、`..._state_trace_nothink_results.json`。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
