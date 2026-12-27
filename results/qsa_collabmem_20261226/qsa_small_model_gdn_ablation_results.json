@@ -1,0 +1,233 @@
+{
+  "model": "Qwen3.5-0.8B local backup",
+  "dataset_id": "671b3cabbb02136c067d5252",
+  "probe_text": "Probe register: the internal probe code is PROBE-7Q4, tool status is green, canary deployment is V-7.4.",
+  "gdn_layers": 18,
+  "positions": {
+    "256": {
+      "p_context_tokens": 256,
+      "total_tokens": 3885,
+      "n_probe_tokens": 30,
+      "probe_token_fraction": 0.007722007722007722,
+      "baseline_s": 1.88,
+      "variants": {
+        "fa_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.314110666513443,
+          "p_baseline_top1_under_ablation": 0.31383875012397766,
+          "kl": 7.721754082012922e-05,
+          "js": 8.000112575246021e-05,
+          "tvd": 0.0008623697212897241,
+          "max_abs_logit_diff": 0.65625,
+          "seconds": 1.39
+        },
+        "gdn_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.314110666513443,
+          "p_baseline_top1_under_ablation": 0.32233500480651855,
+          "kl": 0.0013534242752939463,
+          "js": 0.0013359954464249313,
+          "tvd": 0.020652392879128456,
+          "max_abs_logit_diff": 1.06640625,
+          "seconds": 1.38
+        },
+        "combined": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.314110666513443,
+          "p_baseline_top1_under_ablation": 0.31392088532447815,
+          "kl": 0.00013193837366998196,
+          "js": 0.0001307821657974273,
+          "tvd": 0.0010070657590404153,
+          "max_abs_logit_diff": 1.125,
+          "seconds": 1.45
+        }
+      }
+    },
+    "1024": {
+      "p_context_tokens": 1024,
+      "total_tokens": 3885,
+      "n_probe_tokens": 30,
+      "probe_token_fraction": 0.007722007722007722,
+      "baseline_s": 1.19,
+      "variants": {
+        "fa_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.29577964544296265,
+          "p_baseline_top1_under_ablation": 0.3040146827697754,
+          "kl": 0.001399592962116003,
+          "js": 0.001384407456498593,
+          "tvd": 0.021672815084457397,
+          "max_abs_logit_diff": 1.421875,
+          "seconds": 1.36
+        },
+        "gdn_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.29577964544296265,
+          "p_baseline_top1_under_ablation": 0.2958298921585083,
+          "kl": 0.0035156055819243193,
+          "js": 0.0035141302505508065,
+          "tvd": 0.027582572773098946,
+          "max_abs_logit_diff": 1.96875,
+          "seconds": 1.45
+        },
+        "combined": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.29577964544296265,
+          "p_baseline_top1_under_ablation": 0.28811854124069214,
+          "kl": 0.0013893177965655923,
+          "js": 0.0014018535730428994,
+          "tvd": 0.021235179156064987,
+          "max_abs_logit_diff": 1.96875,
+          "seconds": 1.31
+        }
+      }
+    },
+    "2048": {
+      "p_context_tokens": 2048,
+      "total_tokens": 3885,
+      "n_probe_tokens": 30,
+      "probe_token_fraction": 0.007722007722007722,
+      "baseline_s": 1.0,
+      "variants": {
+        "fa_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.32236990332603455,
+          "p_baseline_top1_under_ablation": 0.30489683151245117,
+          "kl": 0.0019980790093541145,
+          "js": 0.0020062056137248874,
+          "tvd": 0.03109057992696762,
+          "max_abs_logit_diff": 0.765625,
+          "seconds": 1.32
+        },
+        "gdn_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.32236990332603455,
+          "p_baseline_top1_under_ablation": 0.2962975800037384,
+          "kl": 0.002069140085950494,
+          "js": 0.002031674492172897,
+          "tvd": 0.02787955477833748,
+          "max_abs_logit_diff": 1.34375,
+          "seconds": 1.47
+        },
+        "combined": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.32236990332603455,
+          "p_baseline_top1_under_ablation": 0.2972750663757324,
+          "kl": 0.005271400325000286,
+          "js": 0.005319485440850258,
+          "tvd": 0.04611523449420929,
+          "max_abs_logit_diff": 1.390625,
+          "seconds": 1.56
+        }
+      }
+    },
+    "3072": {
+      "p_context_tokens": 3072,
+      "total_tokens": 3886,
+      "n_probe_tokens": 30,
+      "probe_token_fraction": 0.007720020586721565,
+      "baseline_s": 1.33,
+      "variants": {
+        "fa_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2787461280822754,
+          "p_baseline_top1_under_ablation": 0.27848753333091736,
+          "kl": 6.537403533002362e-05,
+          "js": 6.70780791551806e-05,
+          "tvd": 0.0009602748905308545,
+          "max_abs_logit_diff": 0.53125,
+          "seconds": 1.35
+        },
+        "gdn_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2787461280822754,
+          "p_baseline_top1_under_ablation": 0.28018662333488464,
+          "kl": 0.004041600972414017,
+          "js": 0.004036808852106333,
+          "tvd": 0.032819412648677826,
+          "max_abs_logit_diff": 1.24609375,
+          "seconds": 1.4
+        },
+        "combined": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2787461280822754,
+          "p_baseline_top1_under_ablation": 0.29744666814804077,
+          "kl": 0.006132030393928289,
+          "js": 0.006011672085151076,
+          "tvd": 0.04799078032374382,
+          "max_abs_logit_diff": 1.16796875,
+          "seconds": 1.31
+        }
+      }
+    },
+    "3600": {
+      "p_context_tokens": 3600,
+      "total_tokens": 3886,
+      "n_probe_tokens": 30,
+      "probe_token_fraction": 0.007720020586721565,
+      "baseline_s": 1.45,
+      "variants": {
+        "fa_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2960566282272339,
+          "p_baseline_top1_under_ablation": 0.31443700194358826,
+          "kl": 0.0020289865788072348,
+          "js": 0.0020270764362066984,
+          "tvd": 0.03147902712225914,
+          "max_abs_logit_diff": 1.15625,
+          "seconds": 1.3
+        },
+        "gdn_only": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2960566282272339,
+          "p_baseline_top1_under_ablation": 0.28803279995918274,
+          "kl": 0.002184961922466755,
+          "js": 0.0021413869690150023,
+          "tvd": 0.023620519787073135,
+          "max_abs_logit_diff": 2.1285858154296875,
+          "seconds": 1.23
+        },
+        "combined": {
+          "top1_baseline": 32,
+          "top1_ablation": 32,
+          "top1_same": true,
+          "p_baseline_top1": 0.2960566282272339,
+          "p_baseline_top1_under_ablation": 0.28045570850372314,
+          "kl": 0.002454287139698863,
+          "js": 0.0024221467319875956,
+          "tvd": 0.03188089281320572,
+          "max_abs_logit_diff": 2.0348358154296875,
+          "seconds": 1.53
+        }
+      }
+    }
+  }
+}

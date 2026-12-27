@@ -326,6 +326,22 @@
 
 ---
 
+## 0.17 GDN/线性注意力层的 probe 屏蔽消融（2026-12-27）
+
+Qwen3.5-0.8B 有 18 个 Gated DeltaNet 层 + 6 个 full-attention 层。补上 GDN 路径的消融：`gdn_only` 在 18 个 GDN 模块 forward 前把 probe 位置 hidden state 清零；`combined` 再加 full-attention probe key mask。真实 LongBench 文本、无 probe 提示、5 个内部位置，所有变体 top-1 都保持 A。
+
+| p | fa_only TVD | gdn_only TVD | combined TVD | combined KL |
+|---:|---:|---:|---:|---:|
+| 256 | 0.00086 | 0.02065 | 0.00101 | 0.000132 |
+| 1024 | 0.02167 | 0.02758 | 0.02124 | 0.001389 |
+| 2048 | 0.03109 | 0.02788 | 0.04612 | 0.005271 |
+| 3072 | 0.00096 | 0.03282 | 0.04799 | 0.006132 |
+| 3600 | 0.03148 | 0.02362 | 0.03188 | 0.002454 |
+
+GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined 同时屏蔽 FA+GDN 后，首 token 仍全为 A，输出分布仅 TVD 0.1%–4.8%、KL 0.00013–0.00613、top1 概率最大变约 2.5pp。→ 在 Qwen3.5-0.8B 上，**GDN 下屏蔽 probe 是可行的：能切断探头进入两种 token mixer，只造成小幅可测输出变化，不是零影响也非大崩溃**。仅首 token 分布、1 个 item、5 个位置；未测完整生成/准确率。详见 [GDN probe 消融报告](qsa-small-model-gdn-ablation-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
