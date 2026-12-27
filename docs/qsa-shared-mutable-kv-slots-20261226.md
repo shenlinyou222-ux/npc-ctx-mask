@@ -276,6 +276,18 @@
 
 ---
 
+## 0.14 50K 窗口真实 LongBench 文本：最前部探针块 raw top-k 召回率（2026-12-27）
+
+把同一真实 LongBench v2 item（Agent history QA）的 context 前 145,000 chars 作为固定前缀，容量 **50,176 positions**（实际 40,781 个真实 LongBench tokens，其余为 QSA padding；总缓存 n_kv=50,432，prefix 位置 128..50304），最前面 0..128 插入 30-token 探针块（`PROBE-7Q4`）。初始真实 prefill 耗时 **5,429 s（约 90 分钟）**；`kpool=4`、`n_pool=12608`、`top_pool=512`、探针 32 pools、10 个 QSA 层。
+
+- **真实任务问题**（原题，不问探针）：探针 32 pools 平均 **43.3%（13.85/32）被 top-k 选中**（逐step 65.9/41.6/52.8/35.9/27.5/35.9%）；**10/10 层 × 6/6 步**都至少选中一个探针 pool；生成答案 `B. player_3` 正确。均匀随机选 512/12608 时期望仅 4.06%（1.30/32 pools），实测富集约 **10.7×**。
+- **显式询问 probe code 对照**：平均 **78.8%（25.22/32）** 探针 pools 被选中；生成 `PROBE-7Q4`。
+- 与 4K 比：真实问题下 88.5% → **43.3%**（显式对照 92.3% → 78.8%）。距离拉长到 50K 后召回率确实下降，但**远未消失**，仍远高于 uniform 4.06%，且每层每步仍选到探针。
+
+仍是 raw `indexer_top_k` 路由索引，不是 softmax attention weight；只测 1 个真实 item（截断到 40,781 tokens，窗口 50K）、2 个 prompt、6 步。详见 [50K real-data routing 报告](qsa-realdata-routing-50k-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state

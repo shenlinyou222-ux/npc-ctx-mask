@@ -14,13 +14,14 @@ const realText=item.context_prefix_12000.slice(0,PREFIX_CHARS);
 const probeText='Probe register: the internal probe code is PROBE-7Q4, tool status is green, canary deployment is V-7.4.';
 const realPrompt=`${item.question}\nA. ${item.choice_A}\nB. ${item.choice_B}\nC. ${item.choice_C}\nD. ${item.choice_D}\nAnswer with the single letter only.`;
 const probePrompt='What is the internal probe code in the probe register at the very beginning of the context? Answer with the code only.';
-function postJson(obj,timeoutMs=900000){return new Promise((resolve,reject)=>{const u=new URL(ENDPOINT),data=Buffer.from(JSON.stringify(obj));const req=http.request({hostname:u.hostname,port:u.port||80,path:u.pathname+u.search,method:'POST',headers:{'Content-Type':'application/json','Content-Length':data.length}},res=>{const ch=[];res.on('data',c=>ch.push(c));res.on('end',()=>resolve({status:res.statusCode,text:Buffer.concat(ch).toString('utf8')}));});req.setTimeout(timeoutMs,()=>req.destroy(new Error('timeout')));req.on('error',reject);req.end(data);});}
+function postJson(obj,timeoutMs=7200000){return new Promise((resolve,reject)=>{const u=new URL(ENDPOINT),data=Buffer.from(JSON.stringify(obj));const req=http.request({hostname:u.hostname,port:u.port||80,path:u.pathname+u.search,method:'POST',headers:{'Content-Type':'application/json','Content-Length':data.length}},res=>{const ch=[];res.on('data',c=>ch.push(c));res.on('end',()=>resolve({status:res.statusCode,text:Buffer.concat(ch).toString('utf8')}));});req.setTimeout(timeoutMs,()=>req.destroy(new Error('timeout')));req.on('error',reject);req.end(data);});}
 async function engine(ws,action,extra={}){const t=Date.now();const r=await postJson({model:MODEL,stream:false,qsa_action:action,qsa_session_id:ws,...extra});let b=null;try{b=JSON.parse(r.text)}catch{}if(r.status<200||r.status>=300||!b||b.error)throw new Error(`${action} HTTP ${r.status}: ${r.text.slice(0,1800)}`);return{body:b,elapsed_ms:Date.now()-t};}
 const out={created_at:new Date().toISOString(),kind:'raw QSA indexer_top_k routing on real LongBench v2 prefix with a front probe block',model:MODEL,dataset:{source:item.source,id:item._id,domain:item.domain,sub_domain:item.sub_domain,question:item.question,choices:[item.choice_A,item.choice_B,item.choice_C,item.choice_D],answer:item.answer,context_chars_used:realText.length},config:{state_capacity:STATE_CAP,prefix_capacity:PREFIX_CAP,steps:STEPS,probe_text:probeText},episodes:{}};
 fs.mkdirSync(path.dirname(OUT),{recursive:true});
 const ws=`realdata-route-${Date.now().toString(36)}`;out.workspace=ws;
 try{
-  const cu=await engine(ws,'isolated_compile',{qsa_n_ctx:32768,qsa_n_seq_max:128,qsa_metadata_only:false,qsa_segments:[
+  const nctx=Math.max(65536,PREFIX_CAP+4096);
+  const cu=await engine(ws,'isolated_compile',{qsa_n_ctx:nctx,qsa_n_seq_max:128,qsa_metadata_only:false,qsa_segments:[
     {id:'state:probe',text:probeText,pos_start:0,capacity_tokens:STATE_CAP,roles:['Attending']},
     {id:'prefix:fixed',text:realText,pos_start:STATE_CAP,capacity_tokens:PREFIX_CAP,roles:['Attending']},
   ]});
