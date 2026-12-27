@@ -288,6 +288,28 @@
 
 ---
 
+## 0.15 Qwen3.5-0.8B 真实 LongBench 文本的 raw attention weight（位置可选、无探针 system prompt）（2026-12-27）
+
+按用户要求改用本地 **Qwen3.5-0.8B**（`C:\Users\user\model_backup_20261222\Qwen3.5-0.8B`，RTX 5060，eager attention）并修正设计：
+
+- 真实 LongBench v2 Agent history item context 3,800 tokens；探针 30 tokens **不放在位置 0**，最前面 256 tokens 全部是无关真实文本；探针分别插在 **p=256/1024/2048/3072/3600 tokens**；
+- **不加任何提示前端 probe/register 的 system prompt**；只保留 user 消息 + 真实问题/选项（`enable_thinking=False`）；
+- 这次读取的是 **真实 softmax attention weight**（`output_attentions=True`），6 个 full-attention 层（layer 3,7,11,15,19,23；其余为 linear attention）。
+
+结果（最后 prompt token 对 30-token 探针块的 attention 质量；探针占 token 的 0.772%）：
+
+| 探针位置 p | 6 层平均 probe attention mass | 占 token 比例 | 相对均匀 |
+|---:|---:|---:|---:|
+| 256 | 0.321% | 0.772% | 0.42× |
+| 1024 | 1.012% | 0.772% | 1.31× |
+| 2048 | 0.676% | 0.772% | 0.88× |
+| 3072 | 0.442% | 0.772% | 0.57× |
+| 3600 | 0.961% | 0.772% | 1.25× |
+
+最后 32 个 prompt token 平均为 0.392% / 1.087% / 1.075% / 0.717% / 1.999%。单层单 head 最大可达 8.79%（p=3600 后层），但跨层平均仍在 1% 左右。即在这个 0.8B 真实文本实验里，探针块**没有被高 softmax attention 持续抓住**；最前部非 0 位置 p=256 反而低于按 token 占比的均匀值，位置有影响。注意 0.8B 是标准 full/linear 混合 attention，不含 QSA sparse top-k，且 raw attention 结果不能直接等价于 Qwen4 QSA 的 top-k 选中率。详见 [小模型 raw attention 报告](qsa-small-model-real-attention-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
