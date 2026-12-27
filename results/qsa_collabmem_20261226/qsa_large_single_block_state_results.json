@@ -1,0 +1,528 @@
+{
+  "created_at": "2026-12-27T04:30:00.937Z",
+  "kind": "large single state block: independent prefill + only-block update + main read",
+  "model": "qwen4-35b-a3b",
+  "initial_text": "State register: approved transfer limit is 400 USD. Approval code is T-17. Owner is Treasury.",
+  "updated_text": "State register: approved transfer limit is 650 USD. Approval code is T-29. Owner is Treasury.",
+  "config": {
+    "capacities": [
+      128,
+      256,
+      512
+    ],
+    "max_tokens": 220,
+    "thinking": "off"
+  },
+  "cases": {
+    "128": {
+      "workspace": "bigslot-128-my5cnoq2",
+      "capacity": 128,
+      "queries": [
+        {
+          "phase": "initial",
+          "ms": 7794,
+          "raw": "{\"limit\":400,\"code\":\"T-17\"}",
+          "checks": {
+            "parsed": {
+              "limit": 400,
+              "code": "T-17"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 2,
+            "query_position": 128,
+            "next_segment_position": 128,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 2,
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128,
+                "generation": 1,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 128,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        },
+        {
+          "phase": "after_update",
+          "ms": 7617,
+          "raw": "{\"limit\":650,\"code\":\"T-29\"}",
+          "checks": {
+            "parsed": {
+              "limit": 650,
+              "code": "T-29"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 3,
+            "query_position": 128,
+            "next_segment_position": 128,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 3,
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128,
+                "generation": 2,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 128,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        }
+      ],
+      "timing": {
+        "prefill_tokens_initial_block": 128,
+        "prefill_tokens_update_block": 128
+      },
+      "initial": {
+        "compile_ms": 6078,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 128,
+          "capacity_tokens": 128,
+          "real_tokens": 25,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        },
+        "source_cells": 128,
+        "next_pos": 128
+      },
+      "update": {
+        "compile_ms": 5916,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 128,
+          "capacity_tokens": 128,
+          "real_tokens": 25,
+          "generation": 2,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        },
+        "source_cells": 128,
+        "views": 0
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "bigslot-128-my5cnoq2",
+        "released_segments": 1
+      }
+    },
+    "256": {
+      "workspace": "bigslot-256-my5co9ve",
+      "capacity": 256,
+      "queries": [
+        {
+          "phase": "initial",
+          "ms": 7625,
+          "raw": "{\"limit\":400,\"code\":\"T-17\"}",
+          "checks": {
+            "parsed": {
+              "limit": 400,
+              "code": "T-17"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 2,
+            "query_position": 256,
+            "next_segment_position": 256,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 3,
+                "pos_start": 0,
+                "pos_end": 256,
+                "cells": 256,
+                "generation": 1,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 256,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        },
+        {
+          "phase": "after_update",
+          "ms": 7258,
+          "raw": "{\"limit\":650,\"code\":\"T-29\"}",
+          "checks": {
+            "parsed": {
+              "limit": 650,
+              "code": "T-29"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 3,
+            "query_position": 256,
+            "next_segment_position": 256,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 2,
+                "pos_start": 0,
+                "pos_end": 256,
+                "cells": 256,
+                "generation": 2,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 256,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        }
+      ],
+      "timing": {
+        "prefill_tokens_initial_block": 256,
+        "prefill_tokens_update_block": 256
+      },
+      "initial": {
+        "compile_ms": 10300,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 256,
+          "capacity_tokens": 256,
+          "real_tokens": 25,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 256,
+          "isolated_prefill": true
+        },
+        "source_cells": 256,
+        "next_pos": 256
+      },
+      "update": {
+        "compile_ms": 10088,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 256,
+          "capacity_tokens": 256,
+          "real_tokens": 25,
+          "generation": 2,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 256,
+          "isolated_prefill": true
+        },
+        "source_cells": 256,
+        "views": 0
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "bigslot-256-my5co9ve",
+        "released_segments": 1
+      }
+    },
+    "512": {
+      "workspace": "bigslot-512-my5cp137",
+      "capacity": 512,
+      "queries": [
+        {
+          "phase": "initial",
+          "ms": 7291,
+          "raw": "{\"limit\":400,\"code\":\"T-17\"}",
+          "checks": {
+            "parsed": {
+              "limit": 400,
+              "code": "T-17"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 2,
+            "query_position": 512,
+            "next_segment_position": 512,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 2,
+                "pos_start": 0,
+                "pos_end": 512,
+                "cells": 512,
+                "generation": 1,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 512,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        },
+        {
+          "phase": "after_update",
+          "ms": 7300,
+          "raw": "{\"limit\":650,\"code\":\"T-29\"}",
+          "checks": {
+            "parsed": {
+              "limit": 650,
+              "code": "T-29"
+            },
+            "limit": true,
+            "code": true
+          },
+          "qsa": {
+            "action": "isolated_assemble_query",
+            "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 3,
+            "query_position": 512,
+            "next_segment_position": 512,
+            "prompt_tokens": 88,
+            "completion_tokens": 15,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "assembled_segments": [
+              {
+                "id": "state:main",
+                "source_seq": 3,
+                "pos_start": 0,
+                "pos_end": 512,
+                "cells": 512,
+                "generation": 2,
+                "real_tokens": 25
+              }
+            ],
+            "assembled_segment_count": 1,
+            "assembled_cells": 512,
+            "assembled_real_tokens": 25,
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "finish_reason": "stop",
+            "source_prefill_independent": true,
+            "no_reprefill_of_state_blocks": true,
+            "positions_preserved": true,
+            "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+          },
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 15
+          }
+        }
+      ],
+      "timing": {
+        "prefill_tokens_initial_block": 512,
+        "prefill_tokens_update_block": 512
+      },
+      "initial": {
+        "compile_ms": 19293,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 512,
+          "capacity_tokens": 512,
+          "real_tokens": 25,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 512,
+          "isolated_prefill": true
+        },
+        "source_cells": 512,
+        "next_pos": 512
+      },
+      "update": {
+        "compile_ms": 19313,
+        "segment": {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 512,
+          "capacity_tokens": 512,
+          "real_tokens": 25,
+          "generation": 2,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 512,
+          "isolated_prefill": true
+        },
+        "source_cells": 512,
+        "views": 0
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "bigslot-512-my5cp137",
+        "released_segments": 1
+      }
+    }
+  },
+  "summary": {
+    "128": {
+      "passed": true,
+      "initial_raw": "{\"limit\":400,\"code\":\"T-17\"}",
+      "updated_raw": "{\"limit\":650,\"code\":\"T-29\"}",
+      "update_ms": 5916
+    },
+    "256": {
+      "passed": true,
+      "initial_raw": "{\"limit\":400,\"code\":\"T-17\"}",
+      "updated_raw": "{\"limit\":650,\"code\":\"T-29\"}",
+      "update_ms": 10088
+    },
+    "512": {
+      "passed": true,
+      "initial_raw": "{\"limit\":400,\"code\":\"T-17\"}",
+      "updated_raw": "{\"limit\":650,\"code\":\"T-29\"}",
+      "update_ms": 19313
+    }
+  },
+  "passed": true
+}

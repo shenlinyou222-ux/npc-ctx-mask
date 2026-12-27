@@ -186,6 +186,20 @@
 
 ---
 
+## 0.8 大单块状态：独立 prefill + 只更新该块 + 主读取单块（2026-12-27）
+
+按“只使用一个较大的状态块”的协议扫描容量 **128 / 256 / 512 tokens**：单块 `state:main` 固定在位置 0..capacity，真实 `isolated_compile` 独立 prefill（初始 25 token 状态，其余 pad）；主只用 `isolated_assemble_query` 拼入这一块并询问；随后只在同一 extent 上 `replace=true` 把块更新为 25-token 新状态（gen 1→2，位置/容量不变，视图失效），再次只拼这一块询问。模型 Qwen4-35B-A3B，thinking off。
+
+| 容量 | 初始独立 prefill | 初始回答 | 只更新该块（真实 prefill） | 更新后回答 | 结果 |
+|---:|---:|---|---:|---|---|
+| 128 | 6.08 s | `{"limit":400,"code":"T-17"}` | 5.92 s；pos 0..128、cells 128 不变 | `{"limit":650,"code":"T-29"}` | ✅ |
+| 256 | 10.30 s | `{"limit":400,"code":"T-17"}` | 10.09 s；pos 0..256、cells 256 不变 | `{"limit":650,"code":"T-29"}` | ✅ |
+| 512 | 19.29 s | `{"limit":400,"code":"T-17"}` | 19.31 s；pos 0..512、cells 512 不变 | `{"limit":650,"code":"T-29"}` | ✅ |
+
+→ **“单个大状态块独立 prefill、每次只更新这一块、主智能体只读这一块”可用**：三种容量均正确；主 query 约 7.3–7.8 s，基本不随容量增加。更新编译时间随容量线性增长（源序列按 padded capacity 真实 decode，虽真实状态仅 25 tokens），需要按载荷选容量或 packing。本次没有拼多块，也没有包含长共享前缀；之前的多块同时拼接失败问题不由此实验解决。详见 [大单块状态报告](qsa-large-single-block-state-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
