@@ -348,6 +348,17 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.19 多 Qwen4 智能体：system prompt 后的长任务描述块更新为另一任务，输出会混乱吗？（2026-12-27）
+
+把 persistent_state_query 扩展支持 **trailing state**（固定 system prefix 在前，可变任务块在其后），布局 `system prefix 0..128`（实际 73 tokens）+ `task block 128..640`（容量512，实际202 tokens），三个 agent 并发共享同一个 persistent base。
+
+- 第一轮 Task A（TASK-ASH-31 / ORBIT-41 / threshold 40 / North Pier / Dana / Monday 09:00）：三 agent 全部正确；立即只 replace 任务块为 Task B（TASK-BIRCH-62 / VELVET-83 / threshold 75 / East Boathouse / Marco / Thursday 14:00），耗时 44.8 s。
+- 第二轮（同 workspace，state gen 2）：输出全部 Task B，**没有 Task A 任何值**；三 agent 输出与“fresh workspace 只有 Task B”**字符串完全一致**（agent_fields JSON、classify NORMAL、window Marco | Thursday 14:00）。
+- 第一轮后两个并发请求 `prefix_reused=true`、state gen1；第二轮三个 `prefix_reused=true`、**state_generation=2**；更新只换 128..640 的 QSA cells。
+- 引擎新 build SHA256 `26ea86d262b4521c8046430738ee00aa2f2fd7fb3058f566a62ee68268d1bbdb`。结论：**本次 A→B 原地 replace 没有造成输出混乱/旧任务残留**；GDN 仍仅来自 system prefix，不含任务块，不能外推到任务需进入 GDN 长链推理；仅 1 次 A→B、3 个短问题。详见 [多智能体任务更新报告](qsa-multi-agent-task-update-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -448,7 +459,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `D1025D94A976A932211DDAE03974C422987FA387F737E59075BAA9F72D9FFC46`（加入 graph-level raw routing probe 后的 build；此前 logits/influence build 为 `404801EF…`，持久 loop build 为 `43FC74B9…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `26ea86d262b4521c8046430738ee00aa2f2fd7fb3058f566a62ee68268d1bbdb`（加入 trailing-state persistent_state_query 的 build；此前 graph raw-routing build 为 `d1025d94…`，持久 loop build 为 `43FC74B9…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
