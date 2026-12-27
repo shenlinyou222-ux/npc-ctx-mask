@@ -394,6 +394,14 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.22 最终结论：引擎暴露 QSA 相关接口给 agent 是正确的（2026-12-27）
+
+多轮/多 agent/真实文本与 raw routing 对比之后，结论收束为：**引擎应把 QSA 低层原语暴露给 agent 层**——持久共享前缀 base、可变状态块独立 prefill/replace、块级 mask、每请求临时 branch clone、state generation/隔离与 raw top-k/attention 探针；**agent 层负责任务/数据类型结构性先验**（哪些实时状态可更新/覆盖、哪些旧块可 mask、哪些固定规则安全约束必须保留），运行时执行硬约束（旧 generation 不可读、答案/思维链不回写 base）。
+
+最新证据：4 轮固定前缀+单状态块全部正确，query 2.54× / 端到端 1.48×；长固定 system 前缀 1841 real tokens + 紧凑任务块 95 real tokens、3 个并发 agent：只更新任务块 **9.37 s vs 140.58 s 全量重建（15.01×）**，两轮三 agent 总耗时 **1.59×**，第二轮输出与 fresh Task B 完全一致无 A 泄漏，raw top-k 区域路由 TVD 仅 **0.21%–0.29%**；真实 Qwen3.5-0.8B raw attention 探针块 0.32%–1.01% vs token 份额 0.772%，屏蔽 FA+GDN 后 top-1 不变、combined TVD 0.1%–4.8%。边界：50K QSA raw top-k 仍选中 43.3% 探针 pool（均匀 4.06%），**不会自然归零**，必须由 agent 先验 + 显式 mask/版本约束配合；完整生成质量/GDN 长链推理/并发写竞态仍待验证。详见 [总结 §7](qsa-structural-prior-kv-reuse-summary-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
