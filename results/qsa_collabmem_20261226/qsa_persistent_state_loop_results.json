@@ -1,0 +1,599 @@
+{
+  "created_at": "2026-12-27T04:49:01.239Z",
+  "kind": "persistent base: fixed prefix + one front state block; only state block prefill/replace",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "state_capacity": 128,
+    "prefix_capacity": 768,
+    "turns": 4,
+    "max_tokens": 220,
+    "thinking": "off"
+  },
+  "prefix_text_chars": 3032,
+  "states": [
+    {
+      "limit": 400,
+      "code": "T-17"
+    },
+    {
+      "limit": 650,
+      "code": "T-29"
+    },
+    {
+      "limit": 720,
+      "code": "T-41"
+    },
+    {
+      "limit": 810,
+      "code": "T-53"
+    }
+  ],
+  "paths": {
+    "persistent": {
+      "workspace": "persistent-main-my5dc4l4",
+      "turns": [
+        {
+          "turn": 0,
+          "elapsed_ms": 20590,
+          "raw": "{\"limit\":400,\"code\":\"T-17\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 400,
+              "code": "T-17",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "persistent_state_query",
+            "prefix_id": "prefix:fixed",
+            "state_id": "state:main",
+            "prefix_generation": 1,
+            "state_generation": 1,
+            "base_rebuilt": true,
+            "state_reinstalled": true,
+            "persistent_seq": 2,
+            "query_position": 896,
+            "prefix_cells": 768,
+            "state_cells": 128,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "finish_reason": "stop",
+            "prefix_reused": false,
+            "state_prefill_independent": true,
+            "state_update_only_block": false,
+            "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        },
+        {
+          "turn": 1,
+          "elapsed_ms": 19363,
+          "raw": "{\"limit\":650,\"code\":\"T-29\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 650,
+              "code": "T-29",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "persistent_state_query",
+            "prefix_id": "prefix:fixed",
+            "state_id": "state:main",
+            "prefix_generation": 1,
+            "state_generation": 2,
+            "base_rebuilt": false,
+            "state_reinstalled": true,
+            "persistent_seq": 2,
+            "query_position": 896,
+            "prefix_cells": 768,
+            "state_cells": 128,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "finish_reason": "stop",
+            "prefix_reused": true,
+            "state_prefill_independent": true,
+            "state_update_only_block": true,
+            "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        },
+        {
+          "turn": 2,
+          "elapsed_ms": 60117,
+          "raw": "{\"limit\":720,\"code\":\"T-41\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 720,
+              "code": "T-41",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "persistent_state_query",
+            "prefix_id": "prefix:fixed",
+            "state_id": "state:main",
+            "prefix_generation": 1,
+            "state_generation": 3,
+            "base_rebuilt": false,
+            "state_reinstalled": true,
+            "persistent_seq": 2,
+            "query_position": 896,
+            "prefix_cells": 768,
+            "state_cells": 128,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "finish_reason": "stop",
+            "prefix_reused": true,
+            "state_prefill_independent": true,
+            "state_update_only_block": true,
+            "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        },
+        {
+          "turn": 3,
+          "elapsed_ms": 53648,
+          "raw": "{\"limit\":810,\"code\":\"T-53\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 810,
+              "code": "T-53",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "persistent_state_query",
+            "prefix_id": "prefix:fixed",
+            "state_id": "state:main",
+            "prefix_generation": 1,
+            "state_generation": 4,
+            "base_rebuilt": false,
+            "state_reinstalled": true,
+            "persistent_seq": 2,
+            "query_position": 896,
+            "prefix_cells": 768,
+            "state_cells": 128,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "finish_reason": "stop",
+            "prefix_reused": true,
+            "state_prefill_independent": true,
+            "state_update_only_block": true,
+            "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        }
+      ],
+      "state_updates": [
+        {
+          "turn": 1,
+          "update_ms": 12798,
+          "generation": 2,
+          "pos_start": 0,
+          "pos_end": 128,
+          "cells": 128,
+          "views": 0
+        },
+        {
+          "turn": 2,
+          "update_ms": 13836,
+          "generation": 3,
+          "pos_start": 0,
+          "pos_end": 128,
+          "cells": 128,
+          "views": 0
+        },
+        {
+          "turn": 3,
+          "update_ms": 19151,
+          "generation": 4,
+          "pos_start": 0,
+          "pos_end": 128,
+          "cells": 128,
+          "views": 0
+        }
+      ],
+      "initial_compile_ms": 96588,
+      "initial_segments": [
+        {
+          "id": "prefix:fixed",
+          "pos_start": 128,
+          "pos_end": 896,
+          "capacity": 768,
+          "real_tokens": 569,
+          "cells": 768,
+          "generation": 1
+        },
+        {
+          "id": "state:main",
+          "pos_start": 0,
+          "pos_end": 128,
+          "capacity": 128,
+          "real_tokens": 25,
+          "cells": 128,
+          "generation": 1
+        }
+      ],
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "persistent-main-my5dc4l4",
+        "released_segments": 2
+      }
+    },
+    "full_recompute_baseline": {
+      "workspace": "full-recompute-my5dih25",
+      "turns": [
+        {
+          "turn": 0,
+          "elapsed_ms": 101887,
+          "raw": "{\"limit\": 400, \"code\": \"T-17\", \"policy_ref\": \"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 400,
+              "code": "T-17",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "isolated_query",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 3,
+            "query_position": 896,
+            "next_segment_position": 896,
+            "prompt_tokens": 92,
+            "completion_tokens": 29,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "shared_segments": [
+              {
+                "id": "state:main",
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128
+              },
+              {
+                "id": "prefix:fixed",
+                "pos_start": 128,
+                "pos_end": 896,
+                "cells": 768
+              }
+            ],
+            "shared_segment_count": 2,
+            "shared_cells": 896,
+            "view_cache_hit": false,
+            "view_segment_count": 2,
+            "view_cells": 896,
+            "shared_base": false,
+            "masked_qsa_count": 0,
+            "masked_qsa_cells": 0,
+            "masked_qsa_segments": [],
+            "view_prefill_mode": "joint_prefill_control",
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "missing_segments": [],
+            "finish_reason": "stop",
+            "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 29
+          }
+        },
+        {
+          "turn": 1,
+          "elapsed_ms": 98430,
+          "raw": "{\"limit\":650,\"code\":\"T-29\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 650,
+              "code": "T-29",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "isolated_query",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 4,
+            "query_position": 896,
+            "next_segment_position": 896,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "shared_segments": [
+              {
+                "id": "state:main",
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128
+              },
+              {
+                "id": "prefix:fixed",
+                "pos_start": 128,
+                "pos_end": 896,
+                "cells": 768
+              }
+            ],
+            "shared_segment_count": 2,
+            "shared_cells": 896,
+            "view_cache_hit": false,
+            "view_segment_count": 2,
+            "view_cells": 896,
+            "shared_base": false,
+            "masked_qsa_count": 0,
+            "masked_qsa_cells": 0,
+            "masked_qsa_segments": [],
+            "view_prefill_mode": "joint_prefill_control",
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "missing_segments": [],
+            "finish_reason": "stop",
+            "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        },
+        {
+          "turn": 2,
+          "elapsed_ms": 93871,
+          "raw": "{\"limit\":720,\"code\":\"T-41\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 720,
+              "code": "T-41",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "isolated_query",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 5,
+            "query_position": 896,
+            "next_segment_position": 896,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "shared_segments": [
+              {
+                "id": "state:main",
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128
+              },
+              {
+                "id": "prefix:fixed",
+                "pos_start": 128,
+                "pos_end": 896,
+                "cells": 768
+              }
+            ],
+            "shared_segment_count": 2,
+            "shared_cells": 896,
+            "view_cache_hit": false,
+            "view_segment_count": 2,
+            "view_cells": 896,
+            "shared_base": false,
+            "masked_qsa_count": 0,
+            "masked_qsa_cells": 0,
+            "masked_qsa_segments": [],
+            "view_prefill_mode": "joint_prefill_control",
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "missing_segments": [],
+            "finish_reason": "stop",
+            "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        },
+        {
+          "turn": 3,
+          "elapsed_ms": 96333,
+          "raw": "{\"limit\":810,\"code\":\"T-53\",\"policy_ref\":\"HARBOR-9\"}",
+          "checks": {
+            "parsed": {
+              "limit": 810,
+              "code": "T-53",
+              "policy_ref": "HARBOR-9"
+            },
+            "limit": true,
+            "code": true,
+            "policy_ref": true
+          },
+          "qsa": {
+            "action": "isolated_query",
+            "target_role": "Attending",
+            "epoch": 1,
+            "workspace_version": 6,
+            "query_position": 896,
+            "next_segment_position": 896,
+            "prompt_tokens": 92,
+            "completion_tokens": 24,
+            "max_tokens": 220,
+            "think_budget": -1,
+            "answer_budget": -1,
+            "thinking_forced": false,
+            "thinking_ended": false,
+            "visible_answer_tokens": 0,
+            "shared_segments": [
+              {
+                "id": "state:main",
+                "pos_start": 0,
+                "pos_end": 128,
+                "cells": 128
+              },
+              {
+                "id": "prefix:fixed",
+                "pos_start": 128,
+                "pos_end": 896,
+                "cells": 768
+              }
+            ],
+            "shared_segment_count": 2,
+            "shared_cells": 896,
+            "view_cache_hit": false,
+            "view_segment_count": 2,
+            "view_cells": 896,
+            "shared_base": false,
+            "masked_qsa_count": 0,
+            "masked_qsa_cells": 0,
+            "masked_qsa_segments": [],
+            "view_prefill_mode": "joint_prefill_control",
+            "role_skipped_segments": [],
+            "role_skipped_count": 0,
+            "missing_segments": [],
+            "finish_reason": "stop",
+            "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+          },
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 24
+          }
+        }
+      ],
+      "state_updates": [
+        {
+          "turn": 1,
+          "update_ms": 11973
+        },
+        {
+          "turn": 2,
+          "update_ms": 11874
+        },
+        {
+          "turn": 3,
+          "update_ms": 11374
+        }
+      ],
+      "initial_compile_ms": 13039,
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "full-recompute-my5dih25",
+        "released_segments": 2
+      }
+    }
+  },
+  "summary": {
+    "persistent_passed": true,
+    "baseline_passed": true,
+    "persistent_initial_compile_ms": 96588,
+    "baseline_initial_compile_ms": 13039,
+    "persistent_query_ms": [
+      20590,
+      19363,
+      60117,
+      53648
+    ],
+    "baseline_query_ms": [
+      101887,
+      98430,
+      93871,
+      96333
+    ],
+    "persistent_state_update_ms": [
+      12798,
+      13836,
+      19151
+    ],
+    "baseline_state_update_ms": [
+      11973,
+      11874,
+      11374
+    ],
+    "persistent_query_total_ms": 153718,
+    "baseline_query_total_ms": 390521,
+    "query_speedup_total": 2.540502738781405,
+    "persistent_prefix_reused_turns": 3,
+    "persistent_initial_state_prefill_tokens": 128,
+    "baseline_prefill_view_cells_per_turn": [
+      896,
+      896,
+      896,
+      896
+    ],
+    "persistent_state_update_only_each_turn": true,
+    "note": "Both paths update state segment with the same actual replace prefill (128 tokens). Baseline main query jointly re-prefills prefix+state (view_cells≈896) every turn; persistent path keeps prefix cells and state-replaces only 128 cells."
+  }
+}

@@ -200,6 +200,20 @@
 
 ---
 
+## 0.9 固定长前缀 + 单个前部状态块的多轮闭环首测（2026-12-27）
+
+按前面的设计跑了 4 轮实际闭环，引擎新增 `persistent_state_query`：prefix 的 QSA+GDN 只在持久 base 里实际 prefill 一次；每次只真实 prefill/replace 前部 128-token 状态块，把新状态 QSA cells 换进 base；每个主 query 只 clone base 到临时 turn sequence，prompt/回答后缀不入 base。主问题同时问状态值（limit/code）和固定前缀值（HARBOR-9）。
+
+- 固定 prefix 容量 768 tokens（真实 569），状态块容量 128（真实 25），4 轮更新 400/T-17 → 650/T-29 → 720/T-41 → 810/T-53；两路四轮全部答对（含 HARBOR-9）。
+- 持久 base：首轮初始编译真实 prefix+state 96.6 s；4 轮主 query 20.6/19.4/60.1/53.6 s（总 **153.7 s**）；turn 1..3 均 `prefix_reused=true`、`state_reinstalled=true`；每次只 state 128-token replace。
+- Baseline（每轮对 prefix+state 做联合 prefill，896 cells ×4）：4 轮主 query 101.9/98.4/93.9/96.3 s（总 **390.5 s**）；两路状态 replace 都是真实 128-token prefill。
+- **仅主 query 总耗时：153.7 s vs 390.5 s（2.54×）**；把持久前缀首轮编译、状态更新和 query 全算上：**296.1 s vs 438.8 s（1.48×）**。时间是单次真实本机测量（CPU 调度有波动），不是统计显著性结论。
+- 边界：本次 thinking off，尚未叠加折叠思维链；持久 base 通过 `qd_share` 只补状态 QSA cells，GDN 不包含前部状态块；本次是直接状态/固定参考读取任务，不能外推到需要状态进入 GDN 的长推理。仍需扫 R/P/B 与重复测量。
+
+详见 [持久状态块闭环报告](qsa-persistent-state-loop-20261227.md) 与原始结果 [`results/qsa_collabmem_20261226/qsa_persistent_state_loop_results.json`](../results/qsa_collabmem_20261226/qsa_persistent_state_loop_results.json)。当前最新 build SHA256 `43FC74B955320255133C1366FC9F1B2A008D78A167A27EBBF468C130CCEBC6BC`。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -300,7 +314,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `575210BECBF065AA0826283F41EE71E1B1C4B88D91A8F0F95290E9AC3775BA05`（加入 `isolated_assemble_query` 后的 build；此前强制收敛 build 为 `BFCA1F45…DEA06C25B5`，GDN-view build 为 `88731F75…D9D05211A8`，late-fill probe build 为 `2DFDE85D…27811266`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `43FC74B955320255133C1366FC9F1B2A008D78A167A27EBBF468C130CCEBC6BC`（加入 `persistent_state_query` 多轮持久 base 后的 build；此前 assembly build 为 `575210BE…3775BA05`，强制收敛 build 为 `BFCA1F45…DEA06C25B5`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
