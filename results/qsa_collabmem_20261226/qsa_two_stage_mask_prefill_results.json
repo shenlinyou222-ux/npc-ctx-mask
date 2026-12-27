@@ -1,0 +1,300 @@
+{
+  "created_at": "2026-12-27T04:07:13.507Z",
+  "kind": "two-stage QSA mask/unmask sequential view + query",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "capacity": 24,
+    "max_tokens": 300,
+    "thinking": "off"
+  },
+  "cases": {
+    "two_blocks": {
+      "workspace": "twostage2-my5budlw",
+      "compile": {
+        "ms": 5,
+        "segments": 2,
+        "next_pos": 48
+      },
+      "query": {
+        "ms": 10535,
+        "raw": "{\"first\":\"The stored value is DELTA-10.\",\"second\":\"The stored value is ECHO-20.\"}",
+        "parsed": {
+          "first": "The stored value is DELTA-10.",
+          "second": "The stored value is ECHO-20."
+        },
+        "qsa": {
+          "action": "isolated_query",
+          "target_role": "Attending",
+          "epoch": 1,
+          "workspace_version": 3,
+          "query_position": 48,
+          "next_segment_position": 48,
+          "prompt_tokens": 79,
+          "completion_tokens": 27,
+          "max_tokens": 300,
+          "think_budget": -1,
+          "answer_budget": -1,
+          "thinking_forced": false,
+          "thinking_ended": false,
+          "visible_answer_tokens": 0,
+          "shared_segments": [
+            {
+              "id": "state:a",
+              "pos_start": 0,
+              "pos_end": 24,
+              "cells": 24
+            },
+            {
+              "id": "state:b",
+              "pos_start": 24,
+              "pos_end": 48,
+              "cells": 24
+            }
+          ],
+          "shared_segment_count": 2,
+          "shared_cells": 48,
+          "view_cache_hit": false,
+          "view_segment_count": 2,
+          "view_cells": 48,
+          "shared_base": false,
+          "masked_qsa_count": 0,
+          "masked_qsa_cells": 0,
+          "masked_qsa_segments": [],
+          "view_prefill_mode": "qsa_isolated_gdn_view",
+          "role_skipped_segments": [],
+          "role_skipped_count": 0,
+          "missing_segments": [],
+          "finish_reason": "stop",
+          "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+        },
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 27
+        }
+      },
+      "checks": {
+        "first_amber": false,
+        "second_bravo": false,
+        "finish_stop": true
+      },
+      "passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "twostage2-my5budlw",
+        "released_segments": 2
+      }
+    },
+    "three_blocks": {
+      "workspace": "twostage3-my5bulqp",
+      "compile": {
+        "ms": 1,
+        "segments": 3,
+        "next_pos": 72
+      },
+      "query": {
+        "ms": 11034,
+        "raw": "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+        "parsed": {
+          "first": "ALPHA-51",
+          "second": "CHARLIE-53",
+          "third": "ECHO-54"
+        },
+        "qsa": {
+          "action": "isolated_query",
+          "target_role": "Attending",
+          "epoch": 1,
+          "workspace_version": 4,
+          "query_position": 72,
+          "next_segment_position": 72,
+          "prompt_tokens": 81,
+          "completion_tokens": 27,
+          "max_tokens": 300,
+          "think_budget": -1,
+          "answer_budget": -1,
+          "thinking_forced": false,
+          "thinking_ended": false,
+          "visible_answer_tokens": 0,
+          "shared_segments": [
+            {
+              "id": "state:a",
+              "pos_start": 0,
+              "pos_end": 24,
+              "cells": 24
+            },
+            {
+              "id": "state:b",
+              "pos_start": 24,
+              "pos_end": 48,
+              "cells": 24
+            },
+            {
+              "id": "state:c",
+              "pos_start": 48,
+              "pos_end": 72,
+              "cells": 24
+            }
+          ],
+          "shared_segment_count": 3,
+          "shared_cells": 72,
+          "view_cache_hit": false,
+          "view_segment_count": 3,
+          "view_cells": 72,
+          "shared_base": false,
+          "masked_qsa_count": 0,
+          "masked_qsa_cells": 0,
+          "masked_qsa_segments": [],
+          "view_prefill_mode": "qsa_isolated_gdn_view",
+          "role_skipped_segments": [],
+          "role_skipped_count": 0,
+          "missing_segments": [],
+          "finish_reason": "stop",
+          "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+        },
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 27
+        }
+      },
+      "checks": {
+        "first_amber": false,
+        "second_bravo": false,
+        "third_nightdesk": false,
+        "finish_stop": true
+      },
+      "passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "twostage3-my5bulqp",
+        "released_segments": 3
+      }
+    },
+    "three_blocks_after_replace_b": {
+      "workspace": "twostage3u-my5buu99",
+      "replace": {
+        "ms": 1,
+        "hole": {
+          "id": "state:b",
+          "pos_start": 24,
+          "pos_end": 48,
+          "capacity_tokens": 24,
+          "real_tokens": 11,
+          "generation": 2,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 0,
+          "isolated_prefill": false
+        },
+        "view_count": 0
+      },
+      "query": {
+        "ms": 9679,
+        "raw": "{\"first\":\"amber\",\"second\":\"COBALT-77\",\"third\":\"NightDesk\"}",
+        "parsed": {
+          "first": "amber",
+          "second": "COBALT-77",
+          "third": "NightDesk"
+        },
+        "qsa": {
+          "action": "isolated_query",
+          "target_role": "Attending",
+          "epoch": 1,
+          "workspace_version": 5,
+          "query_position": 72,
+          "next_segment_position": 72,
+          "prompt_tokens": 81,
+          "completion_tokens": 20,
+          "max_tokens": 300,
+          "think_budget": -1,
+          "answer_budget": -1,
+          "thinking_forced": false,
+          "thinking_ended": false,
+          "visible_answer_tokens": 0,
+          "shared_segments": [
+            {
+              "id": "state:a",
+              "pos_start": 0,
+              "pos_end": 24,
+              "cells": 24
+            },
+            {
+              "id": "state:b",
+              "pos_start": 24,
+              "pos_end": 48,
+              "cells": 24
+            },
+            {
+              "id": "state:c",
+              "pos_start": 48,
+              "pos_end": 72,
+              "cells": 24
+            }
+          ],
+          "shared_segment_count": 3,
+          "shared_cells": 72,
+          "view_cache_hit": false,
+          "view_segment_count": 3,
+          "view_cells": 72,
+          "shared_base": false,
+          "masked_qsa_count": 0,
+          "masked_qsa_cells": 0,
+          "masked_qsa_segments": [],
+          "view_prefill_mode": "qsa_isolated_gdn_view",
+          "role_skipped_segments": [],
+          "role_skipped_count": 0,
+          "missing_segments": [],
+          "finish_reason": "stop",
+          "gd_coverage_note": "query uses a full qd_clone_seq of a prepared view carrying QSA KV+indexer cells and a continuous GDN state; each segment was decoded QSA-isolated while the GDN state continued across visible segments"
+        },
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 20
+        }
+      },
+      "checks": {
+        "first_amber": true,
+        "second_cobalt": true,
+        "third_nightdesk": true,
+        "finish_stop": true
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "twostage3u-my5buu99",
+        "released_segments": 3
+      }
+    }
+  },
+  "summary": {
+    "two_blocks": {
+      "passed": false,
+      "checks": {
+        "first_amber": false,
+        "second_bravo": false,
+        "finish_stop": true
+      }
+    },
+    "three_blocks": {
+      "passed": false,
+      "checks": {
+        "first_amber": false,
+        "second_bravo": false,
+        "third_nightdesk": false,
+        "finish_stop": true
+      }
+    },
+    "three_blocks_after_replace_b": {
+      "passed": true,
+      "checks": {
+        "first_amber": true,
+        "second_cobalt": true,
+        "third_nightdesk": true,
+        "finish_stop": true
+      }
+    }
+  },
+  "passed": false
+}

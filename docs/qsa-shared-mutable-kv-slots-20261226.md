@@ -171,6 +171,21 @@
 
 ---
 
+## 0.7 两阶段「前段先 prefill / 后段屏蔽前段 / 再放开询问」的结果（2026-12-27）
+
+测试 `isolated_query` 的 `qsa_isolated_gdn_view` 路径（不是上一轮失败的直接 `qd_share` 多源拼接）：在同一个 view sequence 里，先解码 `state:a`；把它的 QSA KV/indexer cells 移到 hide 序列，使下一段 `state:b` 的 QSA attention 看不到 A；依此类推；最后恢复所有 QSA cells，完整 clone（QSA+GDN）到 query，在 qpos 询问。注意：**被屏蔽的是 QSA cells；GDN 仍然连续经过前面的段**（GDN 不能按块隐藏）。
+
+三个 24-token 小状态块，位置 0..24、24..48、48..72（amber / BRAVO-52 / NightDesk）：
+
+- 2 块（amber / BRAVO-52）：输出编造的 `DELTA-10 / ECHO-20`，finish=stop，失败；
+- 3 块：输出编造的 `ALPHA-51 / CHARLIE-53 / ECHO-54`，finish=stop，失败；
+- 把 B 替换为 `COBALT-77`（gen 2、位置 24..48 不变、视图失效重建）：输出正确 `amber / COBALT-77 / NightDesk`；
+- 复测：原始 BRAVO-52 版本首次 query、cache hit 第二 query、replace 相同文本后重建，全部稳定失败；COBALT-77 从开始使用或替换后，均正确。
+
+→ 两阶段 QSA 屏蔽式顺序 prefill **在部分内容上可跑通，但对具体状态内容敏感，目前不稳定/不可用**：同样位置和 cells，联合 prefill 对照总能答对，而屏蔽式 view 对 BRAVO-52 稳定编造，对 COBALT-77 则正确。位置字段不是问题；问题位于 QSA 被隐藏但 GDN 连续的混合状态与具体 token/选块之间。若要求后段连 GDN 也完全不可见前段，则不能用此方式，且本次未实现。详见 [两阶段屏蔽式 prefill 报告](qsa-two-stage-mask-prefill-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state

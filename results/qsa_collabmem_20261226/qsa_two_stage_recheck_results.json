@@ -1,0 +1,188 @@
+{
+  "created_at": "2026-12-27T04:10:04.604Z",
+  "cases": {
+    "original_once": {
+      "workspace": "recheck-original_once-my5by1mk",
+      "queries": [
+        {
+          "ms": 10867,
+          "cacheHit": false,
+          "finish": "stop",
+          "raw": "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+          "parsed": {
+            "first": "ALPHA-51",
+            "second": "CHARLIE-53",
+            "third": "ECHO-54"
+          },
+          "first_amber": false,
+          "second_ok": false,
+          "third_nightdesk": false
+        }
+      ],
+      "passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "recheck-original_once-my5by1mk",
+        "released_segments": 3
+      }
+    },
+    "original_twice": {
+      "workspace": "recheck-original_twice-my5bya0m",
+      "queries": [
+        {
+          "ms": 11094,
+          "cacheHit": false,
+          "finish": "stop",
+          "raw": "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+          "parsed": {
+            "first": "ALPHA-51",
+            "second": "CHARLIE-53",
+            "third": "ECHO-54"
+          },
+          "first_amber": false,
+          "second_ok": false,
+          "third_nightdesk": false
+        },
+        {
+          "ms": 8733,
+          "cacheHit": true,
+          "finish": "stop",
+          "raw": "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+          "parsed": {
+            "first": "ALPHA-51",
+            "second": "CHARLIE-53",
+            "third": "ECHO-54"
+          },
+          "first_amber": false,
+          "second_ok": false,
+          "third_nightdesk": false
+        }
+      ],
+      "passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "recheck-original_twice-my5bya0m",
+        "released_segments": 3
+      }
+    },
+    "original_replace_same_then_once": {
+      "workspace": "recheck-original_replace_same_then_once-my5bypbf",
+      "queries": [
+        {
+          "ms": 10785,
+          "cacheHit": false,
+          "finish": "stop",
+          "raw": "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+          "parsed": {
+            "first": "ALPHA-51",
+            "second": "CHARLIE-53",
+            "third": "ECHO-54"
+          },
+          "first_amber": false,
+          "second_ok": false,
+          "third_nightdesk": false
+        }
+      ],
+      "replace": {
+        "ms": 0
+      },
+      "passed": false,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "recheck-original_replace_same_then_once-my5bypbf",
+        "released_segments": 3
+      }
+    },
+    "cobalt_from_start_once": {
+      "workspace": "recheck-cobalt_from_start_once-my5byxn2",
+      "queries": [
+        {
+          "ms": 9638,
+          "cacheHit": false,
+          "finish": "stop",
+          "raw": "{\"first\":\"amber\",\"second\":\"COBALT-77\",\"third\":\"NightDesk\"}",
+          "parsed": {
+            "first": "amber",
+            "second": "COBALT-77",
+            "third": "NightDesk"
+          },
+          "first_amber": true,
+          "second_ok": true,
+          "third_nightdesk": true
+        }
+      ],
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "recheck-cobalt_from_start_once-my5byxn2",
+        "released_segments": 3
+      }
+    },
+    "original_replace_cobalt_then_once": {
+      "workspace": "recheck-original_replace_cobalt_then_once-my5bz52t",
+      "queries": [
+        {
+          "ms": 9611,
+          "cacheHit": false,
+          "finish": "stop",
+          "raw": "{\"first\":\"amber\",\"second\":\"COBALT-77\",\"third\":\"NightDesk\"}",
+          "parsed": {
+            "first": "amber",
+            "second": "COBALT-77",
+            "third": "NightDesk"
+          },
+          "first_amber": true,
+          "second_ok": true,
+          "third_nightdesk": true
+        }
+      ],
+      "replace": {
+        "ms": 0
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "recheck-original_replace_cobalt_then_once-my5bz52t",
+        "released_segments": 3
+      }
+    }
+  },
+  "summary": {
+    "original_once": {
+      "passed": false,
+      "raws": [
+        "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}"
+      ]
+    },
+    "original_twice": {
+      "passed": false,
+      "raws": [
+        "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}",
+        "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}"
+      ]
+    },
+    "original_replace_same_then_once": {
+      "passed": false,
+      "raws": [
+        "{\"first\":\"ALPHA-51\",\"second\":\"CHARLIE-53\",\"third\":\"ECHO-54\"}"
+      ]
+    },
+    "cobalt_from_start_once": {
+      "passed": true,
+      "raws": [
+        "{\"first\":\"amber\",\"second\":\"COBALT-77\",\"third\":\"NightDesk\"}"
+      ]
+    },
+    "original_replace_cobalt_then_once": {
+      "passed": true,
+      "raws": [
+        "{\"first\":\"amber\",\"second\":\"COBALT-77\",\"third\":\"NightDesk\"}"
+      ]
+    }
+  }
+}
