@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-12-27T07:35:19.288Z",
+  "kind": "long-distance causal influence of a front state block written once",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "distances": [
+      4096
+    ],
+    "steps": 24,
+    "state_capacity": 128,
+    "state_text": "Tool result: the deployment version is V-7.4 and the canary status is green.",
+    "note": "state block is at 0..128; prefix capacity L follows; prompt at qpos=128+L; state not updated near query"
+  },
+  "distances": {
+    "4096": {
+      "distance_L": 4096,
+      "workspace": "longdist-4096-my5jadr0",
+      "episodes": {
+        "tool_result_then_handoff_v1": {
+          "group": "brief_state",
+          "probe_ms": 35916,
+          "n_steps": 24,
+          "peak_tvd": 0.990855233558787,
+          "mean_tvd": 0.42669760182168837,
+          "mean_first5_tvd": 0.4058999320075798,
+          "mean_after5_tvd": 0.43217067282540106,
+          "steps_tvd_ge_0_05": 21,
+          "last_step_tvd_ge_0_01": 22,
+          "top1_agree_count": 13,
+          "generated_text": "Tool result: the deployment version is V-7.4 and the canary status is green.\n\n**Incident",
+          "tvd": [
+            0.47108759396819555,
+            0.2561833064745375,
+            0.44740619634516066,
+            0.5743018826479636,
+            0.2805206806020416,
+            0.5519110815206351,
+            0.29623263967830976,
+            0.990855233558787,
+            0.9202713498232761,
+            0.9706871280906205,
+            0.36049051870676374,
+            0.6883788059766377,
+            0.974131956181044,
+            0.5800583749220498,
+            0.024845869809888548,
+            0.00005198119086112291,
+            0.18903042920341828,
+            0.06498369756923571,
+            0.8345281460056624,
+            0.28681216352889705,
+            0.09382872476736479,
+            0.22199475632421398,
+            0.16212996501856414,
+            0.000019961806389374248
+          ]
+        },
+        "control_state_not_needed": {
+          "group": "control_unused",
+          "probe_ms": 34506,
+          "n_steps": 24,
+          "peak_tvd": 0.4138072680212737,
+          "mean_tvd": 0.13762216258395088,
+          "mean_first5_tvd": 0.13846304734706533,
+          "mean_after5_tvd": 0.1374008771199734,
+          "steps_tvd_ge_0_05": 15,
+          "last_step_tvd_ge_0_01": 23,
+          "top1_agree_count": 22,
+          "generated_text": "The weather has been mild and pleasant this week, with clear skies and temperatures in the comfortable mid-60s.",
+          "tvd": [
+            0.3011918283170627,
+            0.018856511965010266,
+            0.06345635038845167,
+            0.0068149341695830055,
+            0.301995611895219,
+            0.11505635839700441,
+            0.4138072680212737,
+            0.1089386861760463,
+            0.009714048284526912,
+            0.009931593584476133,
+            0.031970455016097785,
+            0.1216095938567528,
+            0.0021718707886868092,
+            0.1672111241318827,
+            0.2507152249805872,
+            0.2923175898133921,
+            0.16784774863190885,
+            0.20976773058240386,
+            0.1920245508951493,
+            0.01897427364997803,
+            0.23239936878228368,
+            9.854258922421316e-7,
+            0.0000028441764743490536,
+            0.26615535008467706
+          ]
+        }
+      },
+      "initial_compile_ms": 368120,
+      "layout": [
+        {
+          "id": "prefix:fixed",
+          "pos_start": 128,
+          "pos_end": 4224,
+          "capacity": 4096,
+          "real_tokens": 3492,
+          "cells": 4096
+        },
+        {
+          "id": "state:probe",
+          "pos_start": 0,
+          "pos_end": 128,
+          "capacity": 128,
+          "real_tokens": 20,
+          "cells": 128
+        }
+      ],
+      "sync_query_ms": 5690,
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "longdist-4096-my5jadr0",
+        "released_segments": 2
+      }
+    }
+  },
+  "dummy_workspace": "longdist-dummy-my5j9zp5",
+  "dummy_compile_ms": 18210,
+  "summary": {
+    "4096": {
+      "tool_result_then_handoff_v1": {
+        "mean_tvd": 0.42669760182168837,
+        "mean_after5_tvd": 0.43217067282540106,
+        "peak_tvd": 0.990855233558787,
+        "steps_ge_0_05": 21,
+        "last_gt_0_01": 22
+      },
+      "control_state_not_needed": {
+        "mean_tvd": 0.13762216258395088,
+        "mean_after5_tvd": 0.1374008771199734,
+        "peak_tvd": 0.4138072680212737,
+        "steps_ge_0_05": 15,
+        "last_gt_0_01": 23
+      }
+    }
+  },
+  "dummy_cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "longdist-dummy-my5j9zp5",
+    "released_segments": 1
+  }
+}
