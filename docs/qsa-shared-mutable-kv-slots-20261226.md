@@ -214,6 +214,20 @@
 
 ---
 
+## 0.10 前部状态块“短暂使用后自然忽略”探针：首轮结果不支持该假设（2026-12-27）
+
+新增 `qd_last_logits` 与 `state_influence_probe`（当前 build SHA256 `404801EFE4141381D1417D2E65FF0329E1C91FCA6DBBB4E229DECE1E4D349029`）：固定 prefix + 前部 128-token 状态块，在相同 prompt、相同 greedy token 上 teacher-force 两条分支，一条带当前状态块 QSA cells，另一条把同 extent/cells 换成 neutral dummy 状态（位置/cells/prefix/prompt 相同）；逐生成步比较 next-token 分布 KL/JS/TVD。这里测的是状态块内容对输出的因果影响，不是 raw softmax 权重。
+
+8 个 episode（6 个“先用状态再写泛化交接文”，2 个控制；每 episode 40 步）：
+
+- brief_state 6 个：平均 peak TVD **0.789**（中位 0.984），step≥5 平均 TVD **0.217**，平均 **25.8/40** 步 TVD≥0.05，平均最后显著步（TVD≥0.01）在 **38.3/40**。
+- control_state_not_needed（weather，不需要状态）：peak 0.501，仍 19/40 步 TVD≥0.05，step≥5 平均 0.089。
+- 若“使用一两次后被忽略”，brief_state 应在早期后迅速 TVD≈0；实际没有。**该假设在本轮 synthetic 40-token 续写中未被支持**，状态内容在后续生成中持续影响 next-token 分布。
+
+限制：因果反事实不是 raw QSA softmax weights；只有 8 个短 episode、单模型、thinking off；synthetic 分布不等于真实 agent trace；control 非零也可能反映状态块影响风格/上下文。结论：**目前不能假设状态块用后自然冷却后就可安全 mask/复用；需要直接导出 raw attention weights，并在更长/更多真实任务与显式 mask 质量损失上继续验证。** 详见 [状态块影响探针报告](qsa-state-influence-probe-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -314,7 +328,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `43FC74B955320255133C1366FC9F1B2A008D78A167A27EBBF468C130CCEBC6BC`（加入 `persistent_state_query` 多轮持久 base 后的 build；此前 assembly build 为 `575210BE…3775BA05`，强制收敛 build 为 `BFCA1F45…DEA06C25B5`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `404801EFE4141381D1417D2E65FF0329E1C91FCA6DBBB4E229DECE1E4D349029`（加入 logits 探针/`state_influence_probe` 后的 build；此前持久 loop build 为 `43FC74B9…CCEBC6BC`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
