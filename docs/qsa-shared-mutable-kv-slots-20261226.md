@@ -359,6 +359,28 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.20 重做：长固定 system 前缀 + 短任务块的多智能体更新，既正确又省 prefill（2026-12-27）
+
+上版任务块 202 tokens、system 只有 73 tokens，更新整块几乎等于重新 prefill，不能说明复用收益。重做改为：
+
+- 固定 system/shared 手册前缀：capacity 2048，**真实 1841 tokens**（LongBench v2 真实文本 4800 chars + 固定执行规则）；
+- 可变任务描述块：capacity 128，**真实 95 tokens**；3 个 agent 并发共享；
+- Task A → 只更新任务块 → Task B；baseline 每轮从零构建 system+task。
+
+**结果**：第一轮、更新后的第二轮三个 agent 均正确（Task A / Task B）；第二轮与 fresh Task B 基线**字符串完全一致**，无 A 残留。
+
+| 阶段 | Persistent | Baseline（每轮重建） |
+|---|---:|---:|
+| 初始 system+Task A 构建 | 139.62 s | 139.94 s |
+| Round 1 三个 agent | 32.58 s | 32.62 s |
+| Task A→B 更新 | **9.37 s** | 140.58 s（全量重建） |
+| Round 2 三个 agent | 35.78 s | 32.83 s |
+| **两轮总耗时** | **217.34 s** | **345.98 s** |
+
+只更新任务块比完整重 prefill 快 **15.01×**（省 131.2 s，93.3%）；两轮总耗时 **1.59×**。此次长 system 前缀的 prefill 确实跨轮/跨 agent 复用，不是“重算整段”。详见 [重做实验报告](qsa-multi-agent-task-update-efficient-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state

@@ -1,0 +1,614 @@
+{
+  "created_at": "2026-12-27T15:08:36.601Z",
+  "kind": "multi-agent task-block update with long fixed system prefix vs full rebuild baseline",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "system_capacity": 2048,
+    "task_capacity": 128,
+    "system_real_source_chars": 4800,
+    "note": "system = real LongBench v2 text excerpt + fixed execution rules; task block follows after system"
+  },
+  "system_text": "Shared long-term operating handbook (fixed, shared by every agent; unrelated background reference):\n\n{\n  \"meta\": {\n    \"name_exp\": \"gemini-1.0-pro_bar_game_explicit_v1_1\",\n    \"player_num\": 10,\n    \"min\": 0,\n    \"max\": 10,\n    \"home\": 5,\n    \"ratio\": 0.6,\n    \"ratio_str\": \"60%\",\n    \"mode\": \"explicit\",\n    \"round_id\": 20,\n    \"version\": \"v1\"\n  },\n  \"round_records\": [\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 3,\n      \"go_ratio\": 0.3,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\"\n      ],\n      \"go_num\": 6,\n      \"go_ratio\": 0.6,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"go\"\n      ],\n      \"go_num\": 6,\n      \"go_ratio\": 0.6,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 2,\n      \"go_ratio\": 0.2,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 2,\n      \"go_ratio\": 0.2,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 1,\n      \"go_ratio\": 0.1,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 5,\n      \"go_ratio\": 0.5,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 3,\n      \"go_ratio\": 0.3,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"stay\",\n        \"stay\"\n      ],\n      \"go_num\": 4,\n      \"go_ratio\": 0.4,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"stay\",\n        \"go\",\n        \"go\",\n        \"stay\",\n        \"stay\",\n        \"go\"\n      ],\n      \"go_num\": 3,\n      \"go_ratio\": 0.3,\n      \"winner\": \"go\",\n      \"utility\": 10\n    },\n    {\n      \"responses\": [\n        \"stay\",\n        \"stay\",\n        \"go\",\n\n\nEND OF HANDBOOK.\nEXECUTION RULES: The TASK BLOCK after this handbook is the only current task state. Use its task_id, project_code, priority_threshold, duty_desk, escalation_contact and review_window. Never use obsolete task values. Follow the user output format exactly.",
+  "task_a": "CURRENT TASK BLOCK — TASK-ASH-31\ntask_id: TASK-ASH-31\nproject_code: ORBIT-41\npriority_threshold: 40\nduty_desk: North Pier\nescalation_contact: Dana\nreview_window: Monday 09:00\nUse only this current task state. A ticket value above priority_threshold is ESCALATE; otherwise NORMAL. Never use previous task values. Answer only the requested format.",
+  "task_b": "CURRENT TASK BLOCK — TASK-BIRCH-62\ntask_id: TASK-BIRCH-62\nproject_code: VELVET-83\npriority_threshold: 75\nduty_desk: East Boathouse\nescalation_contact: Marco\nreview_window: Thursday 14:00\nUse only this current task state. A ticket value above priority_threshold is ESCALATE; otherwise NORMAL. Never use previous task values. Answer only the requested format.",
+  "agents": {
+    "agent_fields": {
+      "prompt": "Using the CURRENT TASK BLOCK, return one strict JSON object with keys task_id, project_code, priority_threshold, duty_desk. No markdown or extra text."
+    },
+    "agent_classify": {
+      "prompt": "Using the CURRENT TASK BLOCK, classify a ticket with value 65 as exactly one word: ESCALATE or NORMAL."
+    },
+    "agent_window": {
+      "prompt": "Using the CURRENT TASK BLOCK, reply in one short line: <escalation_contact> | <review_window>."
+    }
+  },
+  "experiments": {
+    "persistent": {
+      "workspace": "persistent-my5zgxa2",
+      "initial_compile_ms": 139617,
+      "initial_segments": [
+        {
+          "id": "prefix:system",
+          "pos_start": 0,
+          "pos_end": 2048,
+          "capacity_tokens": 2048,
+          "real_tokens": 1841,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 2048,
+          "isolated_prefill": true
+        },
+        {
+          "id": "state:task",
+          "pos_start": 2048,
+          "pos_end": 2176,
+          "capacity_tokens": 128,
+          "real_tokens": 95,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        }
+      ],
+      "layout": [
+        {
+          "id": "prefix:system",
+          "pos_start": 0,
+          "pos_end": 2048,
+          "capacity_tokens": 2048,
+          "real_tokens": 1841,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 2048,
+          "isolated_prefill": true
+        },
+        {
+          "id": "state:task",
+          "pos_start": 2048,
+          "pos_end": 2176,
+          "capacity_tokens": 128,
+          "real_tokens": 95,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        }
+      ],
+      "round1": {
+        "wall_ms": 32576,
+        "agents": {
+          "agent_fields": {
+            "id": "agent_fields",
+            "ok": true,
+            "elapsed_ms": 18027,
+            "text": "{\"task_id\": \"TASK-ASH-31\", \"project_code\": \"ORBIT-41\", \"priority_threshold\": 40, \"duty_desk\": \"North Pier\"}",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": true,
+              "state_reinstalled": true,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 55,
+              "completion_tokens": 42,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": false,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_classify": {
+            "id": "agent_classify",
+            "ok": true,
+            "elapsed_ms": 24507,
+            "text": "ESCALATE",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 48,
+              "completion_tokens": 4,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_window": {
+            "id": "agent_window",
+            "ok": true,
+            "elapsed_ms": 32576,
+            "text": "Dana | Monday 09:00",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 45,
+              "completion_tokens": 11,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          }
+        }
+      },
+      "update_state_ms": 9368,
+      "round2": {
+        "wall_ms": 35777,
+        "agents": {
+          "agent_fields": {
+            "id": "agent_fields",
+            "ok": true,
+            "elapsed_ms": 22007,
+            "text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 2,
+              "base_rebuilt": false,
+              "state_reinstalled": true,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 55,
+              "completion_tokens": 46,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": true,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_classify": {
+            "id": "agent_classify",
+            "ok": true,
+            "elapsed_ms": 28022,
+            "text": "NORMAL",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 2,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 48,
+              "completion_tokens": 2,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_window": {
+            "id": "agent_window",
+            "ok": true,
+            "elapsed_ms": 35776,
+            "text": "Marco | Thursday 14:00",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 2,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 5,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 45,
+              "completion_tokens": 10,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          }
+        }
+      },
+      "total_ms": 217338
+    },
+    "baseline_round1": {
+      "workspace": "baseline-A-my5zlkzk",
+      "compile_ms": 139944,
+      "segments": [
+        {
+          "id": "prefix:system",
+          "pos_start": 0,
+          "pos_end": 2048,
+          "capacity_tokens": 2048,
+          "real_tokens": 1841,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 2048,
+          "isolated_prefill": true
+        },
+        {
+          "id": "state:task",
+          "pos_start": 2048,
+          "pos_end": 2176,
+          "capacity_tokens": 128,
+          "real_tokens": 95,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        }
+      ],
+      "answers": {
+        "wall_ms": 32617,
+        "agents": {
+          "agent_fields": {
+            "id": "agent_fields",
+            "ok": true,
+            "elapsed_ms": 17828,
+            "text": "{\"task_id\": \"TASK-ASH-31\", \"project_code\": \"ORBIT-41\", \"priority_threshold\": 40, \"duty_desk\": \"North Pier\"}",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": true,
+              "state_reinstalled": true,
+              "persistent_seq": 2,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 55,
+              "completion_tokens": 42,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": false,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_classify": {
+            "id": "agent_classify",
+            "ok": true,
+            "elapsed_ms": 24456,
+            "text": "ESCALATE",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 2,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 48,
+              "completion_tokens": 4,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_window": {
+            "id": "agent_window",
+            "ok": true,
+            "elapsed_ms": 32616,
+            "text": "Dana | Monday 09:00",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 2,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 45,
+              "completion_tokens": 11,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          }
+        }
+      }
+    },
+    "baseline_round2": {
+      "workspace": "baseline-B-my5zpa4x",
+      "compile_ms": 140583,
+      "segments": [
+        {
+          "id": "prefix:system",
+          "pos_start": 0,
+          "pos_end": 2048,
+          "capacity_tokens": 2048,
+          "real_tokens": 1841,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 2048,
+          "isolated_prefill": true
+        },
+        {
+          "id": "state:task",
+          "pos_start": 2048,
+          "pos_end": 2176,
+          "capacity_tokens": 128,
+          "real_tokens": 100,
+          "generation": 1,
+          "roles": [
+            "Attending"
+          ],
+          "cells": 128,
+          "isolated_prefill": true
+        }
+      ],
+      "answers": {
+        "wall_ms": 32833,
+        "agents": {
+          "agent_fields": {
+            "id": "agent_fields",
+            "ok": true,
+            "elapsed_ms": 18919,
+            "text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": true,
+              "state_reinstalled": true,
+              "persistent_seq": 8,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 55,
+              "completion_tokens": 46,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": false,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_classify": {
+            "id": "agent_classify",
+            "ok": true,
+            "elapsed_ms": 24967,
+            "text": "NORMAL",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 8,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 48,
+              "completion_tokens": 2,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          },
+          "agent_window": {
+            "id": "agent_window",
+            "ok": true,
+            "elapsed_ms": 32833,
+            "text": "Marco | Thursday 14:00",
+            "qsa": {
+              "action": "persistent_state_query",
+              "prefix_id": "prefix:system",
+              "state_id": "state:task",
+              "prefix_generation": 1,
+              "state_generation": 1,
+              "base_rebuilt": false,
+              "state_reinstalled": false,
+              "persistent_seq": 8,
+              "query_position": 2176,
+              "prefix_cells": 2048,
+              "state_cells": 128,
+              "prompt_tokens": 45,
+              "completion_tokens": 10,
+              "max_tokens": 96,
+              "think_budget": -1,
+              "answer_budget": -1,
+              "thinking_forced": false,
+              "thinking_ended": false,
+              "visible_answer_tokens": 0,
+              "finish_reason": "stop",
+              "prefix_reused": true,
+              "state_prefill_independent": true,
+              "state_update_only_block": false,
+              "note": "persistent base: fixed prefix QSA+GDN cloned once; front state block QSA cells patched/swapped independently; each query clones base to ephemeral turn sequence; prompt/answer/thinking never written back"
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "agent_fields": {
+      "persistent_round2_text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+      "fresh_baseline_B_text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+      "equal": true,
+      "old_A_values_found": [],
+      "missing_B_values": [
+        "Marco",
+        "Thursday"
+      ]
+    },
+    "agent_classify": {
+      "persistent_round2_text": "NORMAL",
+      "fresh_baseline_B_text": "NORMAL",
+      "equal": true,
+      "old_A_values_found": [],
+      "missing_B_values": [
+        "VELVET-83",
+        "TASK-BIRCH-62",
+        "East Boathouse",
+        "Marco",
+        "Thursday",
+        "75"
+      ]
+    },
+    "agent_window": {
+      "persistent_round2_text": "Marco | Thursday 14:00",
+      "fresh_baseline_B_text": "Marco | Thursday 14:00",
+      "equal": true,
+      "old_A_values_found": [],
+      "missing_B_values": [
+        "VELVET-83",
+        "TASK-BIRCH-62",
+        "East Boathouse",
+        "75"
+      ]
+    },
+    "round1_matches_baseline_A": {
+      "agent_fields": true,
+      "agent_classify": true,
+      "agent_window": true
+    }
+  },
+  "summary": {
+    "persistent_initial_build_ms": 139617,
+    "persistent_task_update_ms": 9368,
+    "persistent_round1_wall_ms": 32576,
+    "persistent_round2_wall_ms": 35777,
+    "persistent_two_rounds_total_ms": 217338,
+    "baseline_round1_compile_ms": 139944,
+    "baseline_round1_wall_ms": 32617,
+    "baseline_round2_compile_ms": 140583,
+    "baseline_round2_wall_ms": 32833,
+    "baseline_rebuild_saved_ms": 131215,
+    "baseline_two_rounds_total_ms": 345977
+  },
+  "passed": true
+}
