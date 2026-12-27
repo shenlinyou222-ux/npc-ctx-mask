@@ -264,6 +264,18 @@
 
 ---
 
+## 0.13 真实 LongBench v2 文本 + 最前部探针块：4K raw top-k 选中率（2026-12-27）
+
+使用本地 LongBench v2 样本（`_id 671b3cabbb02136c067d5252`，Agent history QA），取真实 context 前 10,000 chars（实际 **3285 tokens**，容量 4096）作为固定前缀；前缀最前面插入 128-cell 探针块（实际 30 tokens：`Probe register: ... PROBE-7Q4 ... V-7.4`）。真实任务 prompt 是原题 `Which player got the least utility in the game?` + A/B/C/D，不提探针块；对照 prompt 显式询问 probe code。6 个 greedy 生成步，直接读取 raw `indexer_top_k`（top_pool=512 / n_pool=1088 / kpool=4，n_kv=4352，探针 32 pools，10 个 QSA 层）。
+
+- **真实任务问题**：每一步 10/10 层都选中探针 pools；32 个探针 pool 平均 **88.5%** 被选中（逐 step 75.3%、89.4%、90.3%、87.2%、97.8%、91.3%），占 top-k 预算平均 5.53%；均匀随机期望 47.1%，实测 1.88×。
+- **显式询问 probe code**：平均 **92.3%** 探针 pools 被选中，模型生成 `PROBE-7Q4`。
+- 即：在真实 LongBench 文本和真实任务问题下，最前面探针块仍被 10 层、每一步选中；自然问题与显式询问的选中率几乎一样（88.5% vs 92.3%）。
+
+这是 raw indexer_top_k 路由选中索引，不是 softmax attention weight；输入文本已是真实数据集（不是合成 Routine log），但只测了 1 个 LongBench item 的前 3285 真实 tokens、2 个 prompt、6 步。详见 [真实数据 raw routing 报告](qsa-realdata-routing-4k-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
