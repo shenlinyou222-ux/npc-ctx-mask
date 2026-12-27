@@ -2,6 +2,9 @@
 
 A small patch for **vLLM 0.30 + FlexAttention** that lets each request declare *which KV blocks it is allowed to read*. Built for world-model / role-play RAG, where every character must see a different subset of one shared corpus.
 
+> **New (2026-12-27): [结构性稀疏先验 · 任务/数据类型主导的 KV 复用总结](docs/qsa-structural-prior-kv-reuse-summary-20261227.md)。**
+> 固定共享前缀只 prefill 一次；最前部一个可更新状态 KV 块按版本原地替换；各 agent 用临时分支读取共享 base、答案不回写。总结含：真实 LongBench v2 / Qwen3.5-0.8B 的实际 softmax attention（探针块只占约 0.3%–1.0% 注意力）、GDN 屏蔽消融、Qwen4 QSA raw top-k 在 4K/50K 的选中率，以及单机多轮缓存复用实测（2.54× query 加速）。明确不声称“注意力自然归零”：50K 下探针 pools 仍有 43.3% 被 QSA top-k 选中，因此 mask/更新必须由任务/数据类型策略显式决定。
+
 > **New: the full pipeline doc — [docs/PIPELINE.md](docs/PIPELINE.md).**
 > 已知知识库上的「标签匹配 + 重旋转」：按标签选块 → 用紧凑坐标重旋转 → 正常 decode。
 > 含全部脚本入口、实测数字（Qwen3-1.7B）和踩过的四个坑。

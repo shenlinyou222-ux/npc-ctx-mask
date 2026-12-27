@@ -342,6 +342,12 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.18 总结：基于注意力稀疏分布的结构性先验，任务与数据类型主导的 KV 复用设计（2026-12-27）
+
+整份工作的设计定位已单独总结为 [结构性先验 KV 复用设计](qsa-structural-prior-kv-reuse-summary-20261227.md)：利用注意力在长上下文中的结构性稀疏分布作为先验，由任务阶段/数据类型决定哪些 KV 块可复用，把固定共享前缀一次 prefill 成持久 base，把前部实时状态块做成可原地更新（`replace`，版本递增）的可写工作区；每个 agent/每轮只 clone base 到临时 branch，答案不回写。关键洞察：长上下文对某类实时状态参数的注意力会被摊平，因此可复用并更新其 KV 位置缓存块，在单机内复用 prefill 缓存，服务多智能体协作。证据与边界同时写入（真实 Qwen3.5-0.8B softmax attention 0.32%–1.01% / 0.772% token 占比；GDN/FA 消融 top-1 不变；QSA raw top-k 4K→50K 88.5%→43.3%，但未归零，必须显式 mask；单机多轮 query 2.54× / 端到端 1.48×）。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
