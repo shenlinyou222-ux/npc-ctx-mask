@@ -1,0 +1,594 @@
+{
+  "created_at": "2026-12-27T08:59:20.274Z",
+  "kind": "raw QSA indexer_top_k routing",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "distances": [
+      4096
+    ],
+    "steps": 8,
+    "state_capacity": 128
+  },
+  "distances": {
+    "4096": {
+      "distance_L": 4096,
+      "workspace": "selection-4096-my5ma1cj",
+      "initial_compile_ms": 365770,
+      "layout": [
+        {
+          "id": "prefix:fixed",
+          "pos_start": 128,
+          "pos_end": 4224,
+          "capacity": 4096,
+          "real_tokens": 3492,
+          "cells": 4096
+        },
+        {
+          "id": "state:probe",
+          "pos_start": 0,
+          "pos_end": 128,
+          "capacity": 128,
+          "real_tokens": 20,
+          "cells": 128
+        }
+      ],
+      "sync_query_ms": 12594,
+      "probe_ms": 12004,
+      "qsa": {
+        "action": "state_selection_probe",
+        "method": "raw_indexer_topk_routing",
+        "note": "Captures actual indexer_top_k indices per QSA layer for each query step; pool index order is position order for this single-sequence workspace. Counts pools overlapping positions 0..127. Not a softmax attention weight; no causal counterfactual.",
+        "prefix_id": "prefix:fixed",
+        "state_id": "state:probe",
+        "state_pos_start": 0,
+        "state_pos_end": 128,
+        "qpos": 4224,
+        "prompt_tokens": 95,
+        "generated_text": "Tool result: deployment version is V-",
+        "top_pool": 512,
+        "n_pool": 1088,
+        "n_kv": 4352,
+        "kpool_inferred": 4,
+        "state_pools": 32,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 4319,
+            "token_id": 7494,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.048828125,
+            "mean_fraction_state_pools_selected": 0.78125,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 26,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 25,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 18,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 15,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 16,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 4320,
+            "token_id": 1067,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.05390625,
+            "mean_fraction_state_pools_selected": 0.8625,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 31,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 28,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 29,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 20,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 18,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "position": 4321,
+            "token_id": 25,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.05546875,
+            "mean_fraction_state_pools_selected": 0.8875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 28,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 26,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 23,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 15,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "position": 4322,
+            "token_id": 22449,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.0546875,
+            "mean_fraction_state_pools_selected": 0.875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 29,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 31,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 30,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 23,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 23,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 16,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "position": 4323,
+            "token_id": 2243,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.0453125,
+            "mean_fraction_state_pools_selected": 0.725,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 14,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 8,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 16,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "position": 4324,
+            "token_id": 369,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.0462890625,
+            "mean_fraction_state_pools_selected": 0.740625,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 14,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 11,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 30,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 23,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 21,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 27,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 15,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "position": 4325,
+            "token_id": 629,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.0509765625,
+            "mean_fraction_state_pools_selected": 0.815625,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 18,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 19,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 20,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 29,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 15,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 7,
+            "position": 4326,
+            "token_id": 12,
+            "top_pool": 512,
+            "n_pool": 1088,
+            "n_kv": 4352,
+            "kpool_inferred": 4,
+            "state_pools": 32,
+            "layers_captured": 10,
+            "layers_with_state_selected": 10,
+            "mean_fraction_topk_blocks_from_state": 0.04765625,
+            "mean_fraction_state_pools_selected": 0.7625,
+            "per_layer": [
+              {
+                "layer": 3,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "state_pools_selected": 15,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "state_pools_selected": 10,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "state_pools_selected": 31,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "state_pools_selected": 20,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "state_pools_selected": 32,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "state_pools_selected": 28,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "state_pools_selected": 22,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "cleanup": {
+        "ok": true,
+        "action": "isolated_release",
+        "session_id": "selection-4096-my5ma1cj",
+        "released_segments": 2
+      }
+    }
+  }
+}

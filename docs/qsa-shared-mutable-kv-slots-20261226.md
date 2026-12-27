@@ -247,6 +247,23 @@
 
 ---
 
+## 0.12 raw QSA indexer_top_k 选中率（4K）：图内探针成功（2026-12-27）
+
+绕开 eval callback 崩溃：在 `qwen4exp.cpp` 的 `ggml_top_k` 后加显式输出张量（`QSA_ROUTE_PROBE=1`），把最后一个 query token 的 `indexer_top_k` 池索引带出，`qd_decode` 后直接读取；不加 scheduler eval callback。新 build：server `d1025d94…`，libqsa_dual `b1ba2061…`，libllama `09489bec…`。
+
+4K 布局（state 0..128 只写一次，前缀真实 3492 tokens，prompt qpos=4224）：`kpool=4`、`n_pool=1088`、`n_kv=4352`、每层 **top-k 预算 512 个 pool（=2048 cells）**，状态块 32 pools，10 个 QSA 层。8 个生成步 raw top_k：
+
+- 每层每步都选中了至少一个状态 pool（10/10 层，8/8 步）；
+- 状态块 32 个 pool 平均 **80.6%（25.8/32）被选中**；均匀选 512/1088 时代仅 47.1%，实测高约 1.71×；
+- 状态块占选中 top-k 预算平均 **5.04%**（均匀 pool 占比 2.94%）；
+- 单步均值：步 0–7 状态 pool 选中率 78.1 / 86.3 / 88.8 / 87.5 / 72.5 / 74.1 / 81.6 / 76.3%。
+
+为什么选中概率这么高：4K 下 top-k 选 512/1088 = **47% 的全部 pool**，不是极稀疏预算；且 prompt 明确要求读取 tool result / canary 状态。短距离 192 对照：top-k=128/total 128，选中全部状态 pools。
+
+**这是 raw indexer_top_k 路由索引的实测数据，回答的是“选中概率”，不是 softmax attention weight，也不是 TVD 代理。** 输入文本仍是合成前缀/prompt，尚未用真实 agent trace；softmax 权重仍待导出。详见 [raw routing 报告](qsa-raw-routing-4k-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -347,7 +364,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `404801EFE4141381D1417D2E65FF0329E1C91FCA6DBBB4E229DECE1E4D349029`（加入 logits 探针/`state_influence_probe` 后的 build；此前持久 loop build 为 `43FC74B9…CCEBC6BC`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `D1025D94A976A932211DDAE03974C422987FA387F737E59075BAA9F72D9FFC46`（加入 graph-level raw routing probe 后的 build；此前 logits/influence build 为 `404801EF…`，持久 loop build 为 `43FC74B9…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
