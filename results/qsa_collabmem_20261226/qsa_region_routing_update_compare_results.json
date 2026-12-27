@@ -1,0 +1,1308 @@
+{
+  "created_at": "2026-12-27T15:31:11.998Z",
+  "kind": "raw QSA routing distribution after Task A -> Task B block update vs fresh Task B base",
+  "model": "qwen4-35b-a3b",
+  "layout": {
+    "system_capacity": 2048,
+    "task_capacity": 128
+  },
+  "results": {},
+  "persistent_workspace": "routing-persistent-my609z3z",
+  "persistent_initial_compile_ms": 231368,
+  "update_state_ms": 19722,
+  "persistent_round2_text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+  "fresh_workspace": "routing-freshb-my60gx4c",
+  "fresh_compile_ms": 195189,
+  "persistent": {
+    "agent_fields": {
+      "elapsed_ms": 13097,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 55,
+        "generated_text": "{\"task",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2231,
+            "token_id": 4754,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4568359375,
+            "mean_fraction_topk_state": 0.028515625,
+            "mean_fraction_topk_prompt": 0.5146484375,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 234,
+                "state_selected": 16,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 235,
+                "state_selected": 16,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 245,
+                "state_selected": 14,
+                "prompt_selected": 253,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 234,
+                "state_selected": 15,
+                "prompt_selected": 263,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 227,
+                "state_selected": 12,
+                "prompt_selected": 273,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 230,
+                "state_selected": 14,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 231,
+                "state_selected": 13,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 226,
+                "state_selected": 14,
+                "prompt_selected": 272,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 246,
+                "state_selected": 16,
+                "prompt_selected": 250,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 231,
+                "state_selected": 16,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2232,
+            "token_id": 7945,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.455859375,
+            "mean_fraction_topk_state": 0.0271484375,
+            "mean_fraction_topk_prompt": 0.5169921875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 240,
+                "state_selected": 14,
+                "prompt_selected": 258,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 237,
+                "state_selected": 14,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 242,
+                "state_selected": 12,
+                "prompt_selected": 258,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 234,
+                "state_selected": 14,
+                "prompt_selected": 264,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 231,
+                "state_selected": 13,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 229,
+                "state_selected": 13,
+                "prompt_selected": 270,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 233,
+                "state_selected": 14,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 227,
+                "state_selected": 15,
+                "prompt_selected": 270,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 230,
+                "state_selected": 15,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 231,
+                "state_selected": 15,
+                "prompt_selected": 266,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "agent_classify": {
+      "elapsed_ms": 11810,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 48,
+        "generated_text": "NORMAL",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2224,
+            "token_id": 65684,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4607421875,
+            "mean_fraction_topk_state": 0.0279296875,
+            "mean_fraction_topk_prompt": 0.511328125,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 237,
+                "state_selected": 16,
+                "prompt_selected": 259,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 239,
+                "state_selected": 16,
+                "prompt_selected": 257,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 242,
+                "state_selected": 16,
+                "prompt_selected": 254,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 237,
+                "state_selected": 15,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 230,
+                "state_selected": 13,
+                "prompt_selected": 269,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 234,
+                "state_selected": 13,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 234,
+                "state_selected": 12,
+                "prompt_selected": 266,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 232,
+                "state_selected": 13,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 241,
+                "state_selected": 15,
+                "prompt_selected": 256,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 233,
+                "state_selected": 14,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2225,
+            "token_id": 248046,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4701171875,
+            "mean_fraction_topk_state": 0.0275390625,
+            "mean_fraction_topk_prompt": 0.50234375,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 241,
+                "state_selected": 13,
+                "prompt_selected": 258,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 244,
+                "state_selected": 14,
+                "prompt_selected": 254,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 253,
+                "state_selected": 16,
+                "prompt_selected": 243,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 250,
+                "state_selected": 16,
+                "prompt_selected": 246,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 236,
+                "state_selected": 14,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 234,
+                "state_selected": 15,
+                "prompt_selected": 263,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 238,
+                "state_selected": 10,
+                "prompt_selected": 264,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 228,
+                "state_selected": 15,
+                "prompt_selected": 269,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 250,
+                "state_selected": 16,
+                "prompt_selected": 246,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 233,
+                "state_selected": 12,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "agent_window": {
+      "elapsed_ms": 6780,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 45,
+        "generated_text": "Marco |",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2221,
+            "token_id": 82433,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4595703125,
+            "mean_fraction_topk_state": 0.028125,
+            "mean_fraction_topk_prompt": 0.5123046875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 236,
+                "state_selected": 16,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 240,
+                "state_selected": 16,
+                "prompt_selected": 256,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 248,
+                "state_selected": 15,
+                "prompt_selected": 249,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 232,
+                "state_selected": 15,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 232,
+                "state_selected": 12,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 224,
+                "state_selected": 15,
+                "prompt_selected": 273,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 237,
+                "state_selected": 10,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 223,
+                "state_selected": 14,
+                "prompt_selected": 275,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 245,
+                "state_selected": 16,
+                "prompt_selected": 251,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 236,
+                "state_selected": 15,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2222,
+            "token_id": 735,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4703125,
+            "mean_fraction_topk_state": 0.0259765625,
+            "mean_fraction_topk_prompt": 0.5037109375,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 242,
+                "state_selected": 13,
+                "prompt_selected": 257,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 241,
+                "state_selected": 12,
+                "prompt_selected": 259,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 253,
+                "state_selected": 15,
+                "prompt_selected": 244,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 248,
+                "state_selected": 16,
+                "prompt_selected": 248,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 238,
+                "state_selected": 12,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 233,
+                "state_selected": 12,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 239,
+                "state_selected": 11,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 227,
+                "state_selected": 14,
+                "prompt_selected": 271,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 246,
+                "state_selected": 16,
+                "prompt_selected": 250,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 241,
+                "state_selected": 12,
+                "prompt_selected": 259,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fresh_round2_text": "{\"task_id\": \"TASK-BIRCH-62\", \"project_code\": \"VELVET-83\", \"priority_threshold\": 75, \"duty_desk\": \"East Boathouse\"}",
+  "fresh": {
+    "agent_fields": {
+      "elapsed_ms": 7880,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 55,
+        "generated_text": "{\"task",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2231,
+            "token_id": 4754,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.4548828125,
+            "mean_fraction_topk_state": 0.0283203125,
+            "mean_fraction_topk_prompt": 0.516796875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 234,
+                "state_selected": 16,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 236,
+                "state_selected": 16,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 243,
+                "state_selected": 15,
+                "prompt_selected": 254,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 234,
+                "state_selected": 15,
+                "prompt_selected": 263,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 228,
+                "state_selected": 12,
+                "prompt_selected": 272,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 231,
+                "state_selected": 14,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 230,
+                "state_selected": 12,
+                "prompt_selected": 270,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 224,
+                "state_selected": 14,
+                "prompt_selected": 274,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 240,
+                "state_selected": 16,
+                "prompt_selected": 256,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 229,
+                "state_selected": 15,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2232,
+            "token_id": 7945,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.455859375,
+            "mean_fraction_topk_state": 0.027734375,
+            "mean_fraction_topk_prompt": 0.51640625,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 240,
+                "state_selected": 14,
+                "prompt_selected": 258,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 237,
+                "state_selected": 14,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 241,
+                "state_selected": 12,
+                "prompt_selected": 259,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 231,
+                "state_selected": 14,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 232,
+                "state_selected": 14,
+                "prompt_selected": 266,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 230,
+                "state_selected": 14,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 230,
+                "state_selected": 14,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 228,
+                "state_selected": 15,
+                "prompt_selected": 269,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 236,
+                "state_selected": 16,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 229,
+                "state_selected": 15,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "agent_classify": {
+      "elapsed_ms": 6720,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 48,
+        "generated_text": "NORMAL",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2224,
+            "token_id": 65684,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.45859375,
+            "mean_fraction_topk_state": 0.027734375,
+            "mean_fraction_topk_prompt": 0.513671875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 237,
+                "state_selected": 16,
+                "prompt_selected": 259,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 239,
+                "state_selected": 16,
+                "prompt_selected": 257,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 242,
+                "state_selected": 16,
+                "prompt_selected": 254,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 236,
+                "state_selected": 15,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 229,
+                "state_selected": 12,
+                "prompt_selected": 271,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 230,
+                "state_selected": 14,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 232,
+                "state_selected": 12,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 231,
+                "state_selected": 13,
+                "prompt_selected": 268,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 243,
+                "state_selected": 14,
+                "prompt_selected": 255,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 229,
+                "state_selected": 14,
+                "prompt_selected": 269,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2225,
+            "token_id": 248046,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.471484375,
+            "mean_fraction_topk_state": 0.02734375,
+            "mean_fraction_topk_prompt": 0.501171875,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 241,
+                "state_selected": 13,
+                "prompt_selected": 258,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 244,
+                "state_selected": 14,
+                "prompt_selected": 254,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 254,
+                "state_selected": 15,
+                "prompt_selected": 243,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 251,
+                "state_selected": 16,
+                "prompt_selected": 245,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 237,
+                "state_selected": 14,
+                "prompt_selected": 261,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 235,
+                "state_selected": 15,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 238,
+                "state_selected": 10,
+                "prompt_selected": 264,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 227,
+                "state_selected": 15,
+                "prompt_selected": 270,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 252,
+                "state_selected": 16,
+                "prompt_selected": 244,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 235,
+                "state_selected": 12,
+                "prompt_selected": 265,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "agent_window": {
+      "elapsed_ms": 6798,
+      "qsa": {
+        "action": "region_selection_probe",
+        "method": "raw_indexer_topk_routing_by_region",
+        "prefix_range": [
+          0,
+          2048
+        ],
+        "state_range": [
+          2048,
+          2176
+        ],
+        "qpos": 2176,
+        "trailing_state": true,
+        "prompt_tokens": 45,
+        "generated_text": "Marco |",
+        "top_pool": 512,
+        "n_pool": 576,
+        "n_kv": 4608,
+        "kpool_inferred": 8,
+        "prefix_pools_total": 256,
+        "state_pools_total": 16,
+        "prompt_pools_total": 304,
+        "layers_captured": 10,
+        "steps": [
+          {
+            "step": 0,
+            "position": 2221,
+            "token_id": 82433,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.456640625,
+            "mean_fraction_topk_state": 0.028515625,
+            "mean_fraction_topk_prompt": 0.51484375,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 236,
+                "state_selected": 16,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 240,
+                "state_selected": 16,
+                "prompt_selected": 256,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 248,
+                "state_selected": 15,
+                "prompt_selected": 249,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 233,
+                "state_selected": 15,
+                "prompt_selected": 264,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 228,
+                "state_selected": 12,
+                "prompt_selected": 272,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 219,
+                "state_selected": 15,
+                "prompt_selected": 278,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 234,
+                "state_selected": 11,
+                "prompt_selected": 267,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 224,
+                "state_selected": 14,
+                "prompt_selected": 274,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 243,
+                "state_selected": 16,
+                "prompt_selected": 253,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 233,
+                "state_selected": 16,
+                "prompt_selected": 263,
+                "selected_pools": 512
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "position": 2222,
+            "token_id": 735,
+            "prefix_pools_total": 256,
+            "state_pools_total": 16,
+            "prompt_pools_total": 304,
+            "top_pool": 512,
+            "n_pool": 576,
+            "n_kv": 4608,
+            "kpool_inferred": 8,
+            "layers_captured": 10,
+            "mean_fraction_topk_prefix": 0.46953125,
+            "mean_fraction_topk_state": 0.0255859375,
+            "mean_fraction_topk_prompt": 0.5048828125,
+            "per_layer": [
+              {
+                "layer": 3,
+                "prefix_selected": 242,
+                "state_selected": 13,
+                "prompt_selected": 257,
+                "selected_pools": 512
+              },
+              {
+                "layer": 7,
+                "prefix_selected": 241,
+                "state_selected": 11,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              },
+              {
+                "layer": 11,
+                "prefix_selected": 253,
+                "state_selected": 15,
+                "prompt_selected": 244,
+                "selected_pools": 512
+              },
+              {
+                "layer": 15,
+                "prefix_selected": 248,
+                "state_selected": 15,
+                "prompt_selected": 249,
+                "selected_pools": 512
+              },
+              {
+                "layer": 19,
+                "prefix_selected": 238,
+                "state_selected": 12,
+                "prompt_selected": 262,
+                "selected_pools": 512
+              },
+              {
+                "layer": 23,
+                "prefix_selected": 232,
+                "state_selected": 11,
+                "prompt_selected": 269,
+                "selected_pools": 512
+              },
+              {
+                "layer": 27,
+                "prefix_selected": 237,
+                "state_selected": 11,
+                "prompt_selected": 264,
+                "selected_pools": 512
+              },
+              {
+                "layer": 31,
+                "prefix_selected": 226,
+                "state_selected": 15,
+                "prompt_selected": 271,
+                "selected_pools": 512
+              },
+              {
+                "layer": 35,
+                "prefix_selected": 247,
+                "state_selected": 16,
+                "prompt_selected": 249,
+                "selected_pools": 512
+              },
+              {
+                "layer": 39,
+                "prefix_selected": 240,
+                "state_selected": 12,
+                "prompt_selected": 260,
+                "selected_pools": 512
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "agent_fields": {
+      "persistent_step0": {
+        "prefix": 0.4568359375,
+        "state": 0.028515625,
+        "prompt": 0.5146484375
+      },
+      "fresh_step0": {
+        "prefix": 0.4548828125,
+        "state": 0.0283203125,
+        "prompt": 0.516796875
+      },
+      "diff_persistent_minus_fresh": {
+        "prefix": 0.001953125,
+        "state": 0.0001953124999999993,
+        "prompt": -0.0021484375000000444
+      },
+      "region_tvd": 0.002148437500000022
+    },
+    "agent_classify": {
+      "persistent_step0": {
+        "prefix": 0.4607421875,
+        "state": 0.0279296875,
+        "prompt": 0.511328125
+      },
+      "fresh_step0": {
+        "prefix": 0.45859375,
+        "state": 0.027734375,
+        "prompt": 0.513671875
+      },
+      "diff_persistent_minus_fresh": {
+        "prefix": 0.002148437499999989,
+        "state": 0.00019531250000000278,
+        "prompt": -0.002343749999999978
+      },
+      "region_tvd": 0.0023437499999999847
+    },
+    "agent_window": {
+      "persistent_step0": {
+        "prefix": 0.4595703125,
+        "state": 0.028125,
+        "prompt": 0.5123046875
+      },
+      "fresh_step0": {
+        "prefix": 0.456640625,
+        "state": 0.028515625,
+        "prompt": 0.51484375
+      },
+      "diff_persistent_minus_fresh": {
+        "prefix": 0.0029296875,
+        "state": -0.0003906249999999986,
+        "prompt": -0.002539062500000022
+      },
+      "region_tvd": 0.0029296875000000104
+    }
+  },
+  "passed": true
+}

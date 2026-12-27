@@ -381,6 +381,19 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.21 第二轮消融：Task A→B 更新后的 raw routing 分布 vs fresh Task B（2026-12-27）
+
+在重做效率实验的布局（system 固定前缀 1841 real tokens / task 块 95 real tokens）上，比较“持久 base 从 Task A 更新到 Task B 后的第二轮”与“fresh 只有 Task B”的 Qwen4 QSA raw `indexer_top_k` 区域分布。新增 `region_selection_probe`：对三个区域 prefix(0..2048) / state(2048..2176) / prompt 统计每层选中的 top-k pool 份额；上下文总体 n_pool=576、top_pool=512（88.9%）、kpool=8，10 层。
+
+- agent_fields：persistent 45.684% / 2.852% / 51.465% vs fresh 45.488% / 2.832% / 51.680%；区域 TVD **0.00215**。
+- agent_classify：46.074% / 2.793% / 51.133% vs fresh 45.859% / 2.773% / 51.367%；TVD **0.00234**。
+- agent_window：45.957% / 2.813% / 51.230% vs fresh 45.664% / 2.852% / 51.484%；TVD **0.00293**。
+- 三组差值：prefix +0.20~0.29pp，state ±0.04pp，prompt −0.22~−0.25pp。→ **更新后的路由分布与 fresh TaskB 差异只有 0.21–0.29% TVD，基本一致。**
+
+但必须注明：这是 raw indexer_top_k 选中分布，不是 Qwen4 QSA softmax attention weight；且 top-k 选 512/576=88.9% pools 几乎全覆盖，区域份额接近各 pool 数量比（prefix 256/576=44.4%，state16/576=2.78%，prompt304/576=52.8%），区分度很低。报告见 [第二轮 routing 比较](qsa-region-routing-update-compare-20261227.md)。当前 build SHA256 `d677ea2092dbc7f61d4dc7806bca36a7c13d4c3f8a786db5f353dccab1a15038`。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -481,7 +494,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `26ea86d262b4521c8046430738ee00aa2f2fd7fb3058f566a62ee68268d1bbdb`（加入 trailing-state persistent_state_query 的 build；此前 graph raw-routing build 为 `d1025d94…`，持久 loop build 为 `43FC74B9…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `d677ea2092dbc7f61d4dc7806bca36a7c13d4c3f8a786db5f353dccab1a15038`（加入 trailing-state persistent_state_query 与 region_selection_probe 的 build；此前 build 为 `26ea86d2…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 
