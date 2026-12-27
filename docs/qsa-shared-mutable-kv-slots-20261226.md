@@ -310,6 +310,22 @@
 
 ---
 
+## 0.16 Qwen3.5-0.8B 探针 attention 消融（2026-12-27）
+
+对上一轮真实 LongBench v2 / Qwen3.5-0.8B 的探针块做 full-attention 消融：在 6 个 full-attention 层的 causal mask 中把探针 30 tokens 的 key 列设为 -inf（softmax mass 变 0），其他不变。
+
+| 探针位置 p | top-1 baseline→abl | KL(base‖abl) | TVD | baseline top-1 概率 |
+|---:|---|---:|---:|---:|
+| 256 | A→A | 0.000077 | 0.00086 | .3141→.3138 |
+| 1024 | A→A | 0.001400 | 0.0217 | .2958→.3040 |
+| 2048 | A→A | 0.001998 | 0.0311 | .3224→.3049 |
+| 3072 | A→A | 0.000065 | 0.0010 | .2787→.2785 |
+| 3600 | A→A | 0.002029 | 0.0315 | .2961→.3144 |
+
+屏蔽后 probe attention mass 全部为 0。影响**很小但非零**：5 个位置 top-1 都是 A；TVD 0.09%–3.15%，KL 6.5e-5–2.03e-3；baseline top-1 概率最大变约 1.8 个百分点。限制：只屏蔽 6 个 full-attention 层的 probe keys，18 个 linear-attention 层没有 softmax key mask、仍读探针；未测生成质量。详见 [小模型消融报告](qsa-small-model-ablation-20261227.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
