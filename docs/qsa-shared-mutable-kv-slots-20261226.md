@@ -147,6 +147,30 @@
 
 ---
 
+## 0.6 多个小状态块独立 prefill 后直接拼接：单块可读，多块失败（2026-12-27）
+
+测试三个 24-token 小状态块，固定连续位置 `0..24`、`24..48`、`48..72`：
+
+- 用 `isolated_compile` 真实 prefill（非 metadata-only），每块在**自己的 source sequence**里只解码自己；三块均 24 cells、位置连续、`isolated_prefill=true`；
+- 新增 `isolated_assemble_query`：把 source sequence 的 QSA KV/indexer cells 用 `qd_share` 直接拼入新的 query sequence 同绝对位置，prompt 在 qpos=72 解码，**不重新 prefill 三个状态块**；
+- 对照：同批块同 prompt 用 `isolated_query` + `qsa_joint_prefill=true` 联合 prefill。
+
+结果：
+
+| 路径 | 模型输出 | 判定 |
+|---|---|---|
+| 拼接 3 个独立块，问 first/second/third（替换前） | `alpha / bravo / charlie`（真实应为 amber / BRAVO-52 / NightDesk），finish=stop | ❌ |
+| 对照：联合 prefill 同三块 | `amber / BRAVO-52 / NightDesk` | ✅ |
+| 替换 state:b 后（位置 24..48、gen 2、cells 24），再拼 3 块 | 三格都答 `amber`，没有 COBALT-77 / NightDesk | ❌ |
+| **只拼接 state:b（1 个独立块）** | `{"value":"COBALT-77"}` | ✅ |
+
+→ **独立 prefill 本身可行，位置元数据也正确（每块 24 cells，最终 extent 连续）；只拼一个独立块时主模型能读到；但多个独立 prefill 的 QSA cells 直接拼到同一 query sequence 时，主模型读不出三个块。** 当前 `qd_share` 汇总多源 QSA blocks 的实现不工作，根因可能是 QSA indexer/pool/块归属等序列级元数据未合并（或缺少跨源共同前置状态），不是简单的 pos_start 错。联合 prefill 对照组正确，排除了数据和 prompt 问题。  
+在修好 `isolated_assemble_query`/QSA 多源合并索引前，不能宣称“多个状态独立 prefill 后拼接给主智能体”已经可用；只拼单块可用。完整数据、输出与脚本见 [多状态独立 prefill 报告](qsa-multi-state-independent-prefill-20261227.md)。
+
+当前最新 build（含 `isolated_assemble_query`，本轮负结果）SHA256 `575210BECBF065AA0826283F41EE71E1B1C4B88D91A8F0F95290E9AC3775BA05`。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -247,7 +271,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `BFCA1F4595B0F7382F2064E13727172174BD7F53017D570F4C1C98DEA06C25B5`（加入独立 thinking / answer budget 与强制收敛后的 build；GDN-view build 为 `88731F75…D9D05211A8`，joint-prefill 对照 build 为 `0637FA6D…983075DE84`，late-fill probe build 为 `2DFDE85D…27811266`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `575210BECBF065AA0826283F41EE71E1B1C4B88D91A8F0F95290E9AC3775BA05`（加入 `isolated_assemble_query` 后的 build；此前强制收敛 build 为 `BFCA1F45…DEA06C25B5`，GDN-view build 为 `88731F75…D9D05211A8`，late-fill probe build 为 `2DFDE85D…27811266`，均保留在历史结果中）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 

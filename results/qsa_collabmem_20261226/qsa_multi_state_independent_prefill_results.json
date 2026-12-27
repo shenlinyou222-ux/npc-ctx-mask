@@ -1,0 +1,606 @@
+{
+  "created_at": "2026-12-27T03:48:25.989Z",
+  "kind": "multiple independently prefilled state blocks -> direct QSA assembly -> main query",
+  "workspace": "multistate-my5b67lx",
+  "model": "qwen4-35b-a3b",
+  "config": {
+    "capacity": 24,
+    "positions": [
+      0,
+      24,
+      48
+    ],
+    "qpos": 72,
+    "thinking": "off",
+    "max_tokens": 300
+  },
+  "blocks_initial": [
+    {
+      "id": "state:a",
+      "pos_start": 0,
+      "text": "The stored value is amber."
+    },
+    {
+      "id": "state:b",
+      "pos_start": 24,
+      "text": "The stored value is BRAVO-52."
+    },
+    {
+      "id": "state:c",
+      "pos_start": 48,
+      "text": "The stored value is NightDesk."
+    }
+  ],
+  "updated_b": {
+    "id": "state:b",
+    "text": "The stored value is COBALT-77."
+  },
+  "stages": {
+    "compile_three_independent": {
+      "elapsed_ms": 2253,
+      "inspect": {
+        "ok": true,
+        "action": "isolated_inspect",
+        "session_id": "multistate-my5b67lx",
+        "epoch": 1,
+        "version": 4,
+        "next_pos": 72,
+        "segment_count": 3,
+        "segments": [
+          {
+            "id": "state:a",
+            "pos_start": 0,
+            "pos_end": 24,
+            "capacity_tokens": 24,
+            "real_tokens": 6,
+            "generation": 1,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          },
+          {
+            "id": "state:b",
+            "pos_start": 24,
+            "pos_end": 48,
+            "capacity_tokens": 24,
+            "real_tokens": 10,
+            "generation": 1,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          },
+          {
+            "id": "state:c",
+            "pos_start": 48,
+            "pos_end": 72,
+            "capacity_tokens": 24,
+            "real_tokens": 7,
+            "generation": 1,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          }
+        ],
+        "view_count": 0,
+        "views": [],
+        "gd_coverage_note": "prepared role views carry QSA attention KV + indexer cells AND GDN recurrent state; isolated segment sequences remain QSA-only"
+      },
+      "source_cells": {
+        "state:a": 24,
+        "state:b": 24,
+        "state:c": 24
+      },
+      "next_pos": 72
+    },
+    "assemble_before_update": {
+      "elapsed_ms": 9965,
+      "raw": "{\"first\":\"The stored value is alpha.\",\"second\":\"The stored value is bravo.\",\"third\":\"The stored value is charlie.\"}",
+      "checks": {
+        "parsed": {
+          "first": "The stored value is alpha.",
+          "second": "The stored value is bravo.",
+          "third": "The stored value is charlie."
+        },
+        "first_amber": false,
+        "second_bravo": false,
+        "third_nightdesk": false
+      },
+      "passed": false,
+      "qsa": {
+        "action": "isolated_assemble_query",
+        "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 4,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 111,
+        "completion_tokens": 28,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "assembled_segments": [
+          {
+            "id": "state:a",
+            "source_seq": 0,
+            "pos_start": 0,
+            "pos_end": 24,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 6
+          },
+          {
+            "id": "state:b",
+            "source_seq": 1,
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 10
+          },
+          {
+            "id": "state:c",
+            "source_seq": 2,
+            "pos_start": 48,
+            "pos_end": 72,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 7
+          }
+        ],
+        "assembled_segment_count": 3,
+        "assembled_cells": 72,
+        "assembled_real_tokens": 23,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "finish_reason": "stop",
+        "source_prefill_independent": true,
+        "no_reprefill_of_state_blocks": true,
+        "positions_preserved": true,
+        "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+      },
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 28
+      }
+    },
+    "assemble_all_values_before": {
+      "elapsed_ms": 56648,
+      "raw": "{\"values\":[\"The capital of France is Paris.\",\"The capital of Germany is Berlin.\",\"The capital of Italy is Rome.\",\"The capital of Japan is Tokyo.\",\"The capital of Spain is Madrid.\",\"The capital of Brazil is Brasília.\",\"The capital of Canada is Ottawa.\",\"The capital of Australia is Canberra.\",\"The capital of Egypt is Cairo.\",\"The capital of India is New Delhi.\",\"The capital of Russia is Moscow.\",\"The capital of China is Beijing.\",\"The capital of South Korea is Seoul.\",\"The capital of Argentina is Buenos Aires.\",\"The capital of Mexico is Mexico City.\",\"The capital of Thailand is Bangkok.\",\"The capital of Turkey is Ankara.\",\"The capital of Kenya is Nairobi.\",\"The capital of Norway is Oslo.\",\"The capital of Portugal is Lisbon.\",\"The capital of Greece is Athens.\",\"The capital of Sweden is Stockholm.\",\"The capital of Switzerland is Bern.\",\"The capital of Netherlands is Amsterdam.\",\"The capital of Poland is Warsaw.\",\"The capital of Vietnam is Hanoi.\",\"The capital of Chile is Santiago.\",\"The capital of New Zealand is Wellington.\",\"The capital of Ireland is Dublin.\",\"The capital of Morocco is Rabat.\",\"The capital of Peru is Lima.\",\"The capital of Saudi Arabia is Riyadh.\",\"The capital of South Africa is Pretoria.\",\"The capital of Ukraine is Kyiv.\",\"The capital of Colombia is Bogotá.\",\"The capital of Finland is Helsinki.\",\"The capital of Denmark is Copenhagen.\",\"The capital of Austria is Vienna.\",\"The capital of Hungary is Budapest.\",\"The capital of Czech Republic is Prague.\",\"The capital of Philippines is",
+      "parsed": null,
+      "contains_amber": false,
+      "contains_bravo": false,
+      "contains_nightdesk": false,
+      "qsa": {
+        "action": "isolated_assemble_query",
+        "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 4,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 91,
+        "completion_tokens": 300,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "assembled_segments": [
+          {
+            "id": "state:a",
+            "source_seq": 0,
+            "pos_start": 0,
+            "pos_end": 24,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 6
+          },
+          {
+            "id": "state:b",
+            "source_seq": 1,
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 10
+          },
+          {
+            "id": "state:c",
+            "source_seq": 2,
+            "pos_start": 48,
+            "pos_end": 72,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 7
+          }
+        ],
+        "assembled_segment_count": 3,
+        "assembled_cells": 72,
+        "assembled_real_tokens": 23,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "finish_reason": "length",
+        "source_prefill_independent": true,
+        "no_reprefill_of_state_blocks": true,
+        "positions_preserved": true,
+        "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+      }
+    },
+    "joint_control_before_update": {
+      "elapsed_ms": 10594,
+      "raw": "{\"first\":\"amber\",\"second\":\"BRAVO-52\",\"third\":\"NightDesk\"}",
+      "checks": {
+        "parsed": {
+          "first": "amber",
+          "second": "BRAVO-52",
+          "third": "NightDesk"
+        },
+        "first_amber": true,
+        "second_bravo": true,
+        "third_nightdesk": true
+      },
+      "passed": true,
+      "qsa": {
+        "action": "isolated_query",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 4,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 111,
+        "completion_tokens": 19,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "shared_segments": [
+          {
+            "id": "state:a",
+            "pos_start": 0,
+            "pos_end": 24,
+            "cells": 24
+          },
+          {
+            "id": "state:b",
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24
+          },
+          {
+            "id": "state:c",
+            "pos_start": 48,
+            "pos_end": 72,
+            "cells": 24
+          }
+        ],
+        "shared_segment_count": 3,
+        "shared_cells": 72,
+        "view_cache_hit": false,
+        "view_segment_count": 3,
+        "view_cells": 72,
+        "shared_base": false,
+        "masked_qsa_count": 0,
+        "masked_qsa_cells": 0,
+        "masked_qsa_segments": [],
+        "view_prefill_mode": "joint_prefill_control",
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "missing_segments": [],
+        "finish_reason": "stop",
+        "gd_coverage_note": "joint-prefill control: visible segments decoded sequentially in ONE sequence with joint QSA attention and continuous GDN state (no per-segment isolation); query uses a full qd_clone_seq and ephemeral answer suffix"
+      },
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 19
+      }
+    },
+    "replace_b": {
+      "elapsed_ms": 721,
+      "inspect": {
+        "ok": true,
+        "action": "isolated_inspect",
+        "session_id": "multistate-my5b67lx",
+        "epoch": 1,
+        "version": 5,
+        "next_pos": 72,
+        "segment_count": 3,
+        "segments": [
+          {
+            "id": "state:a",
+            "pos_start": 0,
+            "pos_end": 24,
+            "capacity_tokens": 24,
+            "real_tokens": 6,
+            "generation": 1,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          },
+          {
+            "id": "state:b",
+            "pos_start": 24,
+            "pos_end": 48,
+            "capacity_tokens": 24,
+            "real_tokens": 11,
+            "generation": 2,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          },
+          {
+            "id": "state:c",
+            "pos_start": 48,
+            "pos_end": 72,
+            "capacity_tokens": 24,
+            "real_tokens": 7,
+            "generation": 1,
+            "roles": [
+              "Attending"
+            ],
+            "cells": 24,
+            "isolated_prefill": true
+          }
+        ],
+        "view_count": 0,
+        "views": [],
+        "gd_coverage_note": "prepared role views carry QSA attention KV + indexer cells AND GDN recurrent state; isolated segment sequences remain QSA-only"
+      },
+      "positions_unchanged": true,
+      "generation": 2,
+      "a_pos_end": 24,
+      "c_pos_start": 48,
+      "b_cells": 24,
+      "view_count": 0
+    },
+    "assemble_after_update": {
+      "elapsed_ms": 11781,
+      "raw": "{\n  \"first\": \"The stored value is amber.\",\n  \"second\": \"The stored value is amber.\",\n  \"third\": \"The stored value is amber.\"\n}",
+      "checks": {
+        "parsed": {
+          "first": "The stored value is amber.",
+          "second": "The stored value is amber.",
+          "third": "The stored value is amber."
+        },
+        "first_amber": true,
+        "second_cobalt": false,
+        "third_nightdesk": false
+      },
+      "passed": false,
+      "qsa": {
+        "action": "isolated_assemble_query",
+        "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 5,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 111,
+        "completion_tokens": 40,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "assembled_segments": [
+          {
+            "id": "state:a",
+            "source_seq": 0,
+            "pos_start": 0,
+            "pos_end": 24,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 6
+          },
+          {
+            "id": "state:b",
+            "source_seq": 3,
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24,
+            "generation": 2,
+            "real_tokens": 11
+          },
+          {
+            "id": "state:c",
+            "source_seq": 2,
+            "pos_start": 48,
+            "pos_end": 72,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 7
+          }
+        ],
+        "assembled_segment_count": 3,
+        "assembled_cells": 72,
+        "assembled_real_tokens": 24,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "finish_reason": "stop",
+        "source_prefill_independent": true,
+        "no_reprefill_of_state_blocks": true,
+        "positions_preserved": true,
+        "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+      },
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 40
+      }
+    },
+    "assemble_all_values_after": {
+      "elapsed_ms": 57271,
+      "raw": "{\"values\":[\"amber\",\"42\",\"hello world\",\"7\",\"3.14\",\"true\",\"false\",\"null\",\"[1,2,3]\",\"{\\\"key\\\":\\\"value\\\"}\",\"2024-01-15T00:00:00Z\",\"user_12345\",\"session_abc\",\"token_xyz\",\"enabled\",\"disabled\",\"pending\",\"completed\",\"failed\",\"active\",\"inactive\",\"draft\",\"published\",\"archived\",\"high\",\"medium\",\"low\",\"critical\",\"info\",\"debug\",\"warning\",\"error\",\"success\",\"utf-8\",\"ascii\",\"base64\",\"hex\",\"sha256\",\"md5\",\"AES-256\",\"RSA\",\"TLS 1.3\",\"HTTP/2\",\"WebSocket\",\"gRPC\",\"REST\",\"GraphQL\",\"JSON\",\"XML\",\"YAML\",\"CSV\",\"Parquet\",\"Avro\",\"Protobuf\",\"UTF-16\",\"ISO-8859-1\",\"Windows-1252\",\"Shift_JIS\",\"EBCDIC\",\"Big5\",\"GB2312\",\"KOI8-R\",\"macintosh\",\"x-user-id\",\"x-request-id\",\"x-api-key\",\"authorization\",\"content-type\",\"accept\",\"cache-control\",\"pragma\",\"expires\",\"etag\",\"last-modified\",\"location\",\"retry-after\",\"server\",\"set-cookie\",\"www-authenticate\",\"x-forwarded-for\",\"x-real-ip\",\"via\",\"upgrade\",\"connection\",\"host\",\"origin\",\"referer\",\"user-agent\",\"te\",\"dnt\",\"",
+      "parsed": null,
+      "contains_amber": false,
+      "contains_cobalt": false,
+      "contains_nightdesk": false,
+      "qsa": {
+        "action": "isolated_assemble_query",
+        "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 5,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 91,
+        "completion_tokens": 300,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "assembled_segments": [
+          {
+            "id": "state:a",
+            "source_seq": 0,
+            "pos_start": 0,
+            "pos_end": 24,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 6
+          },
+          {
+            "id": "state:b",
+            "source_seq": 3,
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24,
+            "generation": 2,
+            "real_tokens": 11
+          },
+          {
+            "id": "state:c",
+            "source_seq": 2,
+            "pos_start": 48,
+            "pos_end": 72,
+            "cells": 24,
+            "generation": 1,
+            "real_tokens": 7
+          }
+        ],
+        "assembled_segment_count": 3,
+        "assembled_cells": 72,
+        "assembled_real_tokens": 24,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "finish_reason": "length",
+        "source_prefill_independent": true,
+        "no_reprefill_of_state_blocks": true,
+        "positions_preserved": true,
+        "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+      }
+    },
+    "assemble_only_b": {
+      "elapsed_ms": 5592,
+      "raw": "{\"value\":\"COBALT-77\"}",
+      "qsa": {
+        "action": "isolated_assemble_query",
+        "assembly_mode": "direct_qsa_cells_from_independent_source_sequences",
+        "target_role": "Attending",
+        "epoch": 1,
+        "workspace_version": 5,
+        "query_position": 72,
+        "next_segment_position": 72,
+        "prompt_tokens": 67,
+        "completion_tokens": 11,
+        "max_tokens": 300,
+        "think_budget": -1,
+        "answer_budget": -1,
+        "thinking_forced": false,
+        "thinking_ended": false,
+        "visible_answer_tokens": 0,
+        "assembled_segments": [
+          {
+            "id": "state:b",
+            "source_seq": 3,
+            "pos_start": 24,
+            "pos_end": 48,
+            "cells": 24,
+            "generation": 2,
+            "real_tokens": 11
+          }
+        ],
+        "assembled_segment_count": 1,
+        "assembled_cells": 24,
+        "assembled_real_tokens": 11,
+        "role_skipped_segments": [],
+        "role_skipped_count": 0,
+        "finish_reason": "stop",
+        "source_prefill_independent": true,
+        "no_reprefill_of_state_blocks": true,
+        "positions_preserved": true,
+        "gdn_note": "source sequences' QSA KV/indexer cells are copied directly with qd_share at their final absolute positions; source GDN states are not combined into the fresh query sequence, whose GDN sees only the prompt tokens"
+      },
+      "contains_cobalt": true,
+      "contains_other_values": false
+    }
+  },
+  "passed": false,
+  "summary": {
+    "passed": false,
+    "assemble_before": {
+      "parsed": {
+        "first": "The stored value is alpha.",
+        "second": "The stored value is bravo.",
+        "third": "The stored value is charlie."
+      },
+      "first_amber": false,
+      "second_bravo": false,
+      "third_nightdesk": false
+    },
+    "joint_control_before": {
+      "parsed": {
+        "first": "amber",
+        "second": "BRAVO-52",
+        "third": "NightDesk"
+      },
+      "first_amber": true,
+      "second_bravo": true,
+      "third_nightdesk": true
+    },
+    "assemble_after": {
+      "parsed": {
+        "first": "The stored value is amber.",
+        "second": "The stored value is amber.",
+        "third": "The stored value is amber."
+      },
+      "first_amber": true,
+      "second_cobalt": false,
+      "third_nightdesk": false
+    },
+    "all_values_before": {
+      "amber": false,
+      "bravo": false,
+      "nightdesk": false
+    },
+    "all_values_after": {
+      "amber": false,
+      "cobalt": false,
+      "nightdesk": false
+    }
+  },
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "multistate-my5b67lx",
+    "released_segments": 3
+  }
+}
