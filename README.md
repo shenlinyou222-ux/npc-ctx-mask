@@ -9,6 +9,8 @@ A small patch for **vLLM 0.30 + FlexAttention** that lets each request declare *
 > **New (2026-12-28): [总结 PDF · 引擎向 Agent 暴露 QSA 接口](docs/qsa-agent-kv-interfaces-summary-20261228.pdf)**（[Markdown 源](docs/qsa-agent-kv-interfaces-summary-20261228.md) / [DOCX](docs/qsa-agent-kv-interfaces-summary-20261228.docx)）。
 > 总结单机多历史/多上下文、system prompt 后的预留空白 KV 槽广播事实/时序参数、多 Agent 共享；以及 Agent 用结构性先验 mask 历史（隐藏 CoT）的收益与代价。明确区分 **已验证**（长固定前缀+可变块更新、15.01×）与 **待验证**（空白槽占位→替换→同时广播、并发 generation/ACL）。
 
+> **QSA engine fork (2026-12-28): [llama.cpp-qsa](https://github.com/shenlinyou222-ux/llama.cpp-qsa)** — experimental fork of llama.cpp **b12977** (`1579b02`) with `libqsa_dual`, persistent multi-agent KV workspaces, mutable state/task blocks, mask/routing/logit probes, and Qwen4-35B-A3B reproduction scripts. **Start here: [fork reproduction guide](https://github.com/shenlinyou222-ux/llama.cpp-qsa/blob/master/qsa/REPRODUCE.md)** · [fork notes in this repo](docs/qsa-llama-fork.md).
+
 > **New: the full pipeline doc — [docs/PIPELINE.md](docs/PIPELINE.md).**
 > 已知知识库上的「标签匹配 + 重旋转」：按标签选块 → 用紧凑坐标重旋转 → 正常 decode。
 > 含全部脚本入口、实测数字（Qwen3-1.7B）和踩过的四个坑。
