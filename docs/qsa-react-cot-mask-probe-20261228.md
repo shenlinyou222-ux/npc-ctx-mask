@@ -56,6 +56,7 @@
 - 在关键的 answer entity 位置（` Shirley`），CoT masked 后概率从 92.56% 降到 62.82%，TVD 0.299、KL 0.246——这是明显的不确定性增加/分布偏移；
 - 整体平均 TVD 0.052，说明平均只是小幅，但某些关键位置变化很大；
 - 所以在这条真实多层 ReAct 任务上，**行为/答案 token 没变，不能说输出分布完全不受影响；屏蔽 CoT 会让关键答案 token 的置信度明显下降**。
+- **答案事实并不依赖 Thought**：Observation 0 已写明 *Kiss and Tell (1945 film) ... starring Shirley Temple as Corliss Archer*；Observation 1 也写明 *Shirley Temple ... served as Chief of Protocol of the United States*；Action 查询本身也保留了检索线索。因此 masked 分支仍能从 Observations/Actions 得到答案，top-1 不变正说明这一点。`Shirley` 概率下降是去掉两段 Thought 对关键实体的重复/摘要强调后的置信度变化，不是“事实被删了”。另注意本次只 mask QSA attention，GDN 状态仍在两条分支中保留全量上下文。
 
 ## 限制
 
