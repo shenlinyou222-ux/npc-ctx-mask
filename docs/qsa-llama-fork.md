@@ -7,8 +7,9 @@
 - **Fork 仓库**：<https://github.com/shenlinyou222-ux/llama.cpp-qsa>
 - 基线：上游 [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) tag **`b12977`**，commit `1579b02545274244eb159d204218d8dfab37baf0`
 - 目标模型：**Qwen4-35B-A3B GGUF Q4_K_M**（三个 shard；模型权重不随仓库分发）
-- 当前 master：`6a4d8e8`
+- 当前 master：`a90fe6f`
 - Release：<https://github.com/shenlinyou222-ux/llama.cpp-qsa/releases/tag/v0.1-qwen4-b12977>
+- **第一版定位：masking-only**。已重新从 fork 目录对运行中的 Qwen4 服务执行 `node experiments/react_reasoning_cot_mask_probe.mjs`，复现隐藏 reasoning_content 屏蔽的结果：12 token 中 10 个 top-1 一致、核心答案不变，差异集中在 ` (Black)`。详见 fork [MASK_ONLY_V1.md](https://github.com/shenlinyou222-ux/llama.cpp-qsa/blob/master/qsa/MASK_ONLY_V1.md)。
 
 ## 包含什么
 
