@@ -1,7 +1,7 @@
 # 引擎向 Agent 暴露 QSA 接口
 ## 自主屏蔽与更新 KV 缓存块：单机多上下文、空槽广播与结构性先验
 
-**总结报告 · v1.0 · 2026-12-28**  
+**总结报告 · v1.1 · 2026-12-28**  
 项目：Context-Mask / QSA Shared Mutable KV Slots
 
 > **核心结论**：把 QSA 的持久前缀、可变 KV 块、块级 mask、分支 clone、状态 generation 以及路由/注意力探针暴露给 Agent 层，由 Agent 按任务阶段与数据类型先验决定“预留、更新、广播、屏蔽”哪些块，是一条经实验支持的正确工程方向。关键收益来自“长固定前缀只 prefill 一次 + 小可变块局部更新 + 多 Agent 共享 base”，而不是假设模型会自然忘掉旧信息。
@@ -196,7 +196,62 @@ Qwen4 QSA 的真实 `indexer_top_k` 选中率：
 5. **真实任务多样性**：当前为 LongBench / HotpotQA 少量样本；需要多模型、多数据集、多轮并发；
 6. **mask 策略的收益/代价**：结构化屏蔽需要以“任务正确率 + 置信度 + token 成本 + 隐私/审计”综合目标评估，而不是追求零分布变化。
 
-## 10. 结语
+## 10. 第一版交付与验收：masking-only 已经跑通
+
+第一版公开交付仓库是 [`llama.cpp-qsa`](https://github.com/shenlinyou222-ux/llama.cpp-qsa)（fork 自 llama.cpp `b12977`）。第一版明确只做**主动屏蔽（masking-only）**：替换、预留广播槽、块表别名和前缀哈希扩展都放到后续，不在本版承诺内。
+
+### 10.1 第一版说明
+
+**第一版能够跑通，说明的是：主动屏蔽可以作为一个由引擎开放给 Agent 的接口。** Agent 根据任务的“结构性先验”（而不是靠模型自然遗忘）选择历史上下文中哪些块参与当前请求的 QSA 注意力：保留 system 规则、当前指令、可见阶段回答、Action、Observation，把隐藏思维链或其他被判定为过期/干扰的块按请求屏蔽。引擎负责执行、隔离与记录 generation，Agent 负责按数据类型与任务阶段决定屏蔽集合。
+
+### 10.2 代码复现验收
+
+在 fork 根目录执行：
+
+```bash
+node experiments/react_reasoning_cot_mask_probe.mjs
+```
+
+已在运行中的 Qwen4-35B-A3B 服务上重新验证通过：
+
+- 真实 HotpotQA bridge 两层 ReAct trace，8 个上下文段共 852 QSA cells；
+- 只 mask 两段隐藏 `reasoning_content`；可见阶段回答、Action、Observation、system、question 全部保留；
+- 12 个 greedy token 中 **10 个 top-1 一致**；核心答案 **Shirley Temple 不变**；
+- 差异集中在可选中间名 ` (Black)`：` (` 概率 0.5909→0.0081（TVD 0.6326），`Black` 概率 0.3049→0.0002（TVD 0.8054），这两步 top-1 翻转；
+- 平均 TVD **0.1297**、平均 KL **0.6166**（由上述两步主导）；
+- 已新增 [MASK_ONLY_V1.md](https://github.com/shenlinyou222-ux/llama.cpp-qsa/blob/master/qsa/MASK_ONLY_V1.md) 固定说明；fork master `a90fe6f`；
+- 同一 fork 的 `qsa/smoke_qwen4.mjs` 已验证：`prefix:system` + trailing `state:task`，读 BLUE → replace → 读 RED，`SMOKE_OK`；
+- 在干净源码树上完成 Linux 原生 CPU build（194/194 targets）；Windows 参考服务使用同一套源码进行 Qwen4 CUDA offload 实测。
+
+### 10.3 报告与数据验收
+
+- **报告完整**：`llama.cpp-qsa` 的 `qsa/README.md`、`qsa/REPRODUCE.md`、`qsa/API_QSA.md`、`qsa/MASK_ONLY_V1.md` 说明了构建、启动、复现步骤、实测输出与边界；主仓库的总结 PDF、主报告与全部实验报告保留原始测试设置、结果、修正记录和限制。
+- **数据完整**：fork 内含 `experiments/` 复现数据和脚本；主仓库内含各实验原始 JSON、真实 HotpotQA item、LongBench 文本与修正版 ReAct 结果。
+- **论述完整**：我们明确区分了 raw top-k 与 softmax attention、QSA-only mask 与 GDN state、已验证的 trailing state update 与尚未实现的空白槽广播；修正了“把可见阶段回答一起 mask”的早期混合效应；结论边界写入了主报告与总结。
+- **第一版结论**：就“主动屏蔽作为引擎开放给 Agent 的接口”这一目标，代码可复现、数据与论述完整，第一版验收通过。
+
+## 11. 后续路线：vLLM 改进
+
+下一步为了更强的**实用性、适配性**，主引擎计划切到 **vLLM**（SGLang 作为备选；llama.cpp 第一版保留为已验证的 masking-only 基线）。
+
+### 11.1 为什么是 vLLM
+
+- vLLM 有显式的 `block_table`、`BlockPool`、物理 block id、`ref_cnt`、copy-on-write 和 block 级 prefix cache hash，适合把“KV 块”做成 Agent 可操作对象；
+- 已有 `patch/npc_ctx_mask.patch` 是 vLLM 0.30 + FlexAttention 的请求级块可见性补丁：`request_id="scope=<name>|..."` + `NPC_VIS_BLOCKS` 黑名单，构建 `BlockMask` 前从 `kv_indices` 剔除被屏蔽块，token 序列不变，prefix cache 继续命中；
+- 生态与文档更成熟，其他研究者更容易复现与贡献。
+
+### 11.2 首要 gate：Qwen4 支持验证
+
+在写任何新补丁前，先确认某个固定 vLLM 版本能加载 Qwen4-35B-A3B（QSA + GDN 混合架构）并完成短生成；同时确认 QSA/GDN 层是否走 FlexAttention 的 block mask 路径。若 vLLM 当前不支持该模型，模型适配（或选用能直接加载该模型的 SGLang）成为第一项任务，不能假设 mask 补丁自动适用于 QSA 层。
+
+### 11.3 vLLM 路线图
+
+1. **v0: masking-only（近期目标）**：固定 vLLM 版本 + FlexAttention；把原 `npc_ctx_mask.patch` 移植到该版本；提供安装/补丁/启动脚本；复现 canary mask exactness、真实多跳/干扰实验以及 prefix cache 命中/TTFT 对比。**不做替换。**
+2. **v1: 块共享/别名**：在 `KVCacheManager`/`BlockPool` 上增加按显式 block id 的 alias/引用计数入口，支持保留槽位与写入；补 generation、ACL、COW 与 in-flight 旧版本读取。
+3. **v2: 广播/可变槽**：预留空白槽（prefill 时不可读）→ 局部 prefill 新事实/时序参数 → 原子替换 → 多 Agent 共享；需要 generation-aware 的前缀哈希 key、后代缓存失效/回收和并发读写协议。
+4. **验收原则**：每层都先给出最小可复现实验；不把 SGLang/其他引擎的承诺提前写进已验证结论。
+
+## 12. 结语
 
 **引擎向 Agent 暴露 QSA 接口是正确的方向。** 正确分层不是让模型自己管理隐式缓存，而是：
 
