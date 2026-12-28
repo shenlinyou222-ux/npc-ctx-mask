@@ -7,7 +7,8 @@
 - **Fork 仓库**：<https://github.com/shenlinyou222-ux/llama.cpp-qsa>
 - 基线：上游 [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) tag **`b12977`**，commit `1579b02545274244eb159d204218d8dfab37baf0`
 - 目标模型：**Qwen4-35B-A3B GGUF Q4_K_M**（三个 shard；模型权重不随仓库分发）
-- 当前 master：`96c1e15`
+- 当前 master：`6a4d8e8`
+- Release：<https://github.com/shenlinyou222-ux/llama.cpp-qsa/releases/tag/v0.1-qwen4-b12977>
 
 ## 包含什么
 
