@@ -402,6 +402,18 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.23 真实多层 ReAct 任务：屏蔽上下文全部 Thought 前后的输出分布（2026-12-28）
+
+用 Qwen4 实跑 HotpotQA validation row 1（bridge，答案 Chief of Protocol）：本地 `search[query]` 从该题 10 个真实段落检索，模型实际完成 **2 次 search** 后进入 Final Answer。把 trace 编译为 608 cells（system+question+2 Thought+2 Action+2 Observation），对比 full 与把两段 Thought（全部 22/27 tokens）从 QSA KV attention mask 掉（Actions/Observations 保留），同一 final-answer prompt、同一 greedy token 强制 8 步。
+
+- 8 个生成 token：`Final Answer: Shirley Temple, who played`；**8/8 步 top-1 完全一致**；
+- 但分布不是零变化：**answer entity token ` Shirley` 的 TVD=0.2992、KL=0.2459，top-1 概率从 92.56% 掉到 62.82%**；step0 `Final` TVD 0.0638（.9977→.9341）；
+- 8 步平均 KL 0.0424、TVD 0.0517、JS 0.0568；多数语法 token 几乎无变化，关键实体 token 明显不确定性上升。
+
+结论：**屏蔽真实 ReAct 的既往 Thought 后，前 8 token 决策未翻转，但输出分布在关键 answer token 处有明显变化（概率大幅下降/不确定性上升），不能说分布完全不受影响。** 限制：1 个任务、2 个 Thought、8 tokens；只 mask QSA attention，GDN state 仍含全量上下文（非彻底 GDN 删除）。当前 build SHA256 `929071676a4b686ed0fd69aa9fd7aa118afdca5215f3a40df4b41d85a7571d8b`。详见 [真实 ReAct CoT mask 报告](qsa-react-cot-mask-probe-20261228.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state
@@ -502,7 +514,7 @@ query:
   - 返回 `shared_segments`、`shared_cells`、`role_skipped_segments`、`view_cache_hit` 等审计字段；
 - `isolated_inspect`、`isolated_release`。
 
-最新编译产物：`llama-server.exe` SHA256 `d677ea2092dbc7f61d4dc7806bca36a7c13d4c3f8a786db5f353dccab1a15038`（加入 trailing-state persistent_state_query 与 region_selection_probe 的 build；此前 build 为 `26ea86d2…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
+最新编译产物：`llama-server.exe` SHA256 `929071676a4b686ed0fd69aa9fd7aa118afdca5215f3a40df4b41d85a7571d8b`（加入 `cot_mask_logit_probe` 的 build；此前 build 为 `d677ea20…`）。源码和二进制目前是本地开发快照，尚未打包为公开 patch（下一步会整理成可复现 patch/release）。
 
 ---
 

@@ -1,0 +1,312 @@
+{
+  "created_at": "2026-12-28T02:39:13.215Z",
+  "kind": "real ReAct multi-hop trace: full context vs all previous Thought blocks masked from QSA attention",
+  "model": "qwen4-35b-a3b",
+  "dataset": {
+    "source": "HotpotQA validation row 1 (local tmp_hotpot/val.parquet)",
+    "id": "5a8c7595554299585d9e36b6",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "answer": "Chief of Protocol",
+    "type": "bridge",
+    "level": "hard"
+  },
+  "segments": [
+    {
+      "id": "ctx_system",
+      "role": "system",
+      "chars": 492
+    },
+    {
+      "id": "ctx_question",
+      "role": "user",
+      "chars": 102
+    },
+    {
+      "id": "thought_0",
+      "role": "assistant",
+      "chars": 82
+    },
+    {
+      "id": "action_0",
+      "role": "assistant",
+      "chars": 57
+    },
+    {
+      "id": "obs_0",
+      "role": "user",
+      "chars": 822
+    },
+    {
+      "id": "thought_1",
+      "role": "assistant",
+      "chars": 119
+    },
+    {
+      "id": "action_1",
+      "role": "assistant",
+      "chars": 57
+    },
+    {
+      "id": "obs_1",
+      "role": "user",
+      "chars": 711
+    }
+  ],
+  "hidden_segments": [
+    "thought_0",
+    "thought_1"
+  ],
+  "workspace": "react-cot-mask-my6o51z4",
+  "compile_ms": 25872,
+  "layout": [
+    {
+      "id": "ctx_system",
+      "pos_start": 0,
+      "pos_end": 108,
+      "capacity_tokens": 108,
+      "real_tokens": 108,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 108,
+      "isolated_prefill": true
+    },
+    {
+      "id": "ctx_question",
+      "pos_start": 108,
+      "pos_end": 132,
+      "capacity_tokens": 24,
+      "real_tokens": 21,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 24,
+      "isolated_prefill": true
+    },
+    {
+      "id": "thought_0",
+      "pos_start": 132,
+      "pos_end": 156,
+      "capacity_tokens": 24,
+      "real_tokens": 22,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 24,
+      "isolated_prefill": true
+    },
+    {
+      "id": "action_0",
+      "pos_start": 156,
+      "pos_end": 172,
+      "capacity_tokens": 16,
+      "real_tokens": 14,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 16,
+      "isolated_prefill": true
+    },
+    {
+      "id": "obs_0",
+      "pos_start": 172,
+      "pos_end": 388,
+      "capacity_tokens": 216,
+      "real_tokens": 213,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 216,
+      "isolated_prefill": true
+    },
+    {
+      "id": "thought_1",
+      "pos_start": 388,
+      "pos_end": 416,
+      "capacity_tokens": 28,
+      "real_tokens": 27,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 28,
+      "isolated_prefill": true
+    },
+    {
+      "id": "action_1",
+      "pos_start": 416,
+      "pos_end": 428,
+      "capacity_tokens": 12,
+      "real_tokens": 12,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 12,
+      "isolated_prefill": true
+    },
+    {
+      "id": "obs_1",
+      "pos_start": 428,
+      "pos_end": 608,
+      "capacity_tokens": 180,
+      "real_tokens": 177,
+      "generation": 1,
+      "roles": [
+        "Attending"
+      ],
+      "cells": 180,
+      "isolated_prefill": true
+    }
+  ],
+  "probe": {
+    "action": "cot_mask_logit_probe",
+    "method": "teacher_forced_full_vs_qsa_masked_context",
+    "note": "same prompt and same greedy tokens from full branch forced into both branches; CoT segments masked only from QSA KV attention; GDN state remains full prefilled in both branches (clone of common view)",
+    "hidden_segments": [
+      "thought_0",
+      "thought_1"
+    ],
+    "hidden_cells": 52,
+    "view_cells": 608,
+    "qpos": 608,
+    "prompt_tokens": 71,
+    "n_vocab": 248320,
+    "generated_text": "Final Answer: Shirley Temple, who played",
+    "n_steps": 8,
+    "top1_agree_count": 8,
+    "sum_kl": 0.3392890960217371,
+    "sum_js": 0.45421938882065965,
+    "sum_tvd": 0.4136522593351085,
+    "mean_kl": 0.04241113700271714,
+    "mean_js": 0.05677742360258246,
+    "mean_tvd": 0.051706532416888565,
+    "steps": [
+      {
+        "step": 0,
+        "position": 679,
+        "token_id": 18770,
+        "piece": "Final",
+        "top1_full": 18770,
+        "top1_masked": 18770,
+        "top1_agree": true,
+        "p_full_top1": 0.9976536239183469,
+        "p_masked_top1": 0.9341124646626279,
+        "kl_full_to_masked": 0.059528645766161986,
+        "js_divergence": 0.115617305839911,
+        "tvd": 0.06376048716836998
+      },
+      {
+        "step": 1,
+        "position": 680,
+        "token_id": 21134,
+        "piece": " Answer",
+        "top1_full": 21134,
+        "top1_masked": 21134,
+        "top1_agree": true,
+        "p_full_top1": 0.999969059205428,
+        "p_masked_top1": 0.9998797085640948,
+        "kl_full_to_masked": 0.000048050004772032625,
+        "js_divergence": 0.00006212037609946709,
+        "tvd": 0.00008943598974148323
+      },
+      {
+        "step": 2,
+        "position": 681,
+        "token_id": 25,
+        "piece": ":",
+        "top1_full": 25,
+        "top1_masked": 25,
+        "top1_agree": true,
+        "p_full_top1": 0.9999320724643262,
+        "p_masked_top1": 0.9999328561440839,
+        "kl_full_to_masked": 0.000008687050697163098,
+        "js_divergence": 0.000009552117016538392,
+        "tvd": 0.00001435204070689454
+      },
+      {
+        "step": 3,
+        "position": 682,
+        "token_id": 72674,
+        "piece": " Shirley",
+        "top1_full": 72674,
+        "top1_masked": 72674,
+        "top1_agree": true,
+        "p_full_top1": 0.9255610696161777,
+        "p_masked_top1": 0.6281638301730557,
+        "kl_full_to_masked": 0.24584834697195873,
+        "js_divergence": 0.30913836652701676,
+        "tvd": 0.29921996020387326
+      },
+      {
+        "step": 4,
+        "position": 683,
+        "token_id": 18097,
+        "piece": " Temple",
+        "top1_full": 18097,
+        "top1_masked": 18097,
+        "top1_agree": true,
+        "p_full_top1": 0.9999651120699238,
+        "p_masked_top1": 0.9998485397128418,
+        "kl_full_to_masked": 0.00007603458103799835,
+        "js_divergence": 0.00011873862849047905,
+        "tvd": 0.00011657235708352331
+      },
+      {
+        "step": 5,
+        "position": 684,
+        "token_id": 11,
+        "piece": ",",
+        "top1_full": 11,
+        "top1_masked": 11,
+        "top1_agree": true,
+        "p_full_top1": 0.812777218104678,
+        "p_masked_top1": 0.8387277672090757,
+        "kl_full_to_masked": 0.02860431210654059,
+        "js_divergence": 0.02472036724950616,
+        "tvd": 0.03973497703633631
+      },
+      {
+        "step": 6,
+        "position": 685,
+        "token_id": 852,
+        "piece": " who",
+        "top1_full": 852,
+        "top1_masked": 852,
+        "top1_agree": true,
+        "p_full_top1": 0.9820482880403021,
+        "p_masked_top1": 0.9921315578187285,
+        "kl_full_to_masked": 0.004806651530495633,
+        "js_divergence": 0.004236666902679756,
+        "tvd": 0.01009456582264397
+      },
+      {
+        "step": 7,
+        "position": 686,
+        "token_id": 6141,
+        "piece": " played",
+        "top1_full": 6141,
+        "top1_masked": 6141,
+        "top1_agree": true,
+        "p_full_top1": 0.998948643024904,
+        "p_masked_top1": 0.9995631702269102,
+        "kl_full_to_masked": 0.0003683680100730265,
+        "js_divergence": 0.0003162711799394259,
+        "tvd": 0.0006219087163530735
+      }
+    ]
+  },
+  "probe_ms": 33947,
+  "passed": true,
+  "cleanup": {
+    "ok": true,
+    "action": "isolated_release",
+    "session_id": "react-cot-mask-my6o51z4",
+    "released_segments": 8
+  }
+}
