@@ -414,6 +414,18 @@ GDN 层确实读到了 probe（gdn_only TVD 约 2.1%–3.3%）；但 combined �
 
 ---
 
+## 0.24 修正版真实 ReAct：只 mask 隐藏 reasoning_content，保留可见回答/动作/观察（2026-12-28）
+
+上一轮把整个 `Thought:` 段（模型可见的浓缩阶段回答）也 mask 了；修正后用 Qwen4 thinking 原生分开的 `reasoning_content`（隐藏 CoT）与 `content`（可见回答，含阶段结论 + Action）重跑真实 HotpotQA row1 两层 ReAct。Mask 仅针对两段 reasoning_content（176 + 12 capacity），visible_0/1、obs_0/1、system、question 全保留；852 cells，12 个 greedy token。
+
+- 生成 `Final Answer: Shirley Temple (Black), who played Corl`；**10/12 步 top-1 相同**；
+- 主要差异集中在中间名括注：full 在 step5/6 更倾向 ` (` (p .5909) / `Black` (.3049)，masked 分别只有 .0081/.0002 → 这两步 top-1 翻转，TVD .6326/.8054；其他多数步近零；
+- `Shirley` 概率仅 .8167→.7601（TVD .0938）；平均 TVD .1297、平均 KL .6166 但高度由上述两步主导。
+
+结论（修正上一轮）：**只屏蔽隐藏 CoT、保留可见阶段回答后，核心答案仍是 Shirley Temple，12 token 中 10 个 top-1 不变；屏蔽会让模型显著更少写中间名 `Black`（该处 top-1 翻转），但不会改变核心答案。** 仍为 QSA-only mask、GDN 保留全量；1 个任务/12 token。详见 [修正版报告](qsa-react-reasoning-cot-mask-20261228.md)。
+
+---
+
 ## 1. 研究问题与定位
 
 ### 1.1 从 context mask 到 shared mutable state

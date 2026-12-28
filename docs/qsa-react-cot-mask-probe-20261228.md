@@ -1,5 +1,7 @@
 # 真实多层 ReAct 任务：屏蔽上下文全部思维链前后的输出分布
 
+> **修正说明（见 [修正版报告](QSA_REACT_REASONING_COT_MASK_2026-12-28.md)）**：本报告用 thinking off 的 ReAct 文本，将整个 `Thought:` 段（其中含浓缩的阶段回答）全部当 CoT mask 掉了；因此 `Shirley` 概率 92.6%→62.8% 不是“只屏蔽隐藏 CoT、保留可见回答”的效果。已用 Qwen4 原生分离的 `reasoning_content` / 可见 `content` 重跑，修正结论见新报告。
+
 日期：2026-12-28  
 模型：Qwen4-35B-A3B，本地 8081；thinking off；greedy  
 引擎：`llama-server.exe` SHA256 `929071676a4b686ed0fd69aa9fd7aa118afdca5215f3a40df4b41d85a7571d8b`（新增 `cot_mask_logit_probe`）  
